@@ -265,6 +265,64 @@ canvas.fuegos { position: absolute; inset: 0; width: 100%; height: 100%; touch-a
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ===== Estilo brillante 3D, cielo azul ===== */
+:root { --coral: #F23B55; --pasto: #37B92B; --uva: #8A3FE0; --naranja: #FF8A0A; --rosa: #F23AAE; --mar: #1E9DE8; --sol: #FFC400; --azulo: #14307A; }
+body[data-fondo] { --f1: #3E9EFF; --f2: #CFEBFF; --h1: #8BE05A; --h2: #3DB24B; }
+#fondo .sol-d, #fondo .confeti { display: none; }
+#fondo .nube { opacity: 1; }
+#fondo .nube.n3 { opacity: .85; }
+
+.logo span, .logo span:nth-child(n) {
+  color: #fff;
+  text-shadow: 3px 0 0 var(--azulo), -3px 0 0 var(--azulo), 0 3px 0 var(--azulo), 0 -3px 0 var(--azulo),
+    2px 2px 0 var(--azulo), -2px 2px 0 var(--azulo), 2px -2px 0 var(--azulo), -2px -2px 0 var(--azulo),
+    0 7px 0 var(--azulo), 0 11px 10px rgba(0,0,0,.3);
+}
+.titulo.logo span, .titulo.logo span:nth-child(n) {
+  text-shadow: 2px 0 0 var(--azulo), -2px 0 0 var(--azulo), 0 2px 0 var(--azulo), 0 -2px 0 var(--azulo),
+    1px 1px 0 var(--azulo), -1px 1px 0 var(--azulo), 1px -1px 0 var(--azulo), -1px -1px 0 var(--azulo),
+    0 5px 0 var(--azulo), 0 8px 8px rgba(0,0,0,.28);
+}
+
+.cat {
+  position: relative; overflow: hidden; border: 3px solid rgba(255,255,255,.6); border-radius: 34px;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,.16) 100%);
+  box-shadow: 0 8px 0 rgba(20,48,122,.38), 0 15px 18px rgba(20,48,122,.25), inset 0 3px 0 rgba(255,255,255,.55), inset 0 -8px 14px rgba(0,0,0,.12);
+}
+.cat::before { content: ""; position: absolute; left: 8%; right: 8%; top: 4px; height: 36%; border-radius: 50%; background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,0)); pointer-events: none; }
+.cat:active { box-shadow: 0 2px 0 rgba(20,48,122,.38), 0 5px 8px rgba(20,48,122,.25), inset 0 3px 0 rgba(255,255,255,.55); }
+.cat .e { filter: drop-shadow(0 7px 5px rgba(0,0,0,.32)); position: relative; }
+.cat .n { position: relative; font-size: 1.45rem; text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 8px rgba(0,0,0,.18); }
+
+.pal, .hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAF1FB 100%);
+  box-shadow: 0 8px 0 rgba(20,48,122,.3), 0 14px 16px rgba(20,48,122,.2), inset 0 4px 0 #fff, inset 0 -10px 16px rgba(20,48,122,.07);
+  text-shadow: 0 8px 7px rgba(20,48,122,.28);
+}
+.pal .big, .hero .big { text-shadow: 0 5px 0 rgba(20,48,122,.22); }
+.fig { filter: drop-shadow(0 8px 6px rgba(20,48,122,.3)); }
+.escena-c { background: linear-gradient(180deg, #FFFFFF, #EAF1FB); box-shadow: 0 8px 0 rgba(20,48,122,.3), 0 14px 16px rgba(20,48,122,.2), inset 0 4px 0 #fff; }
+.actor, .cuenta-obj, .objetivo { text-shadow: 0 8px 7px rgba(20,48,122,.28); }
+.op { background: linear-gradient(180deg, #FFFFFF, #EAF1FB); box-shadow: 0 8px 0 rgba(20,48,122,.3), inset 0 4px 0 #fff; }
+
+.pill { background: linear-gradient(180deg, #FFFFFF, #D3E7FF); border: 3px solid #fff; color: var(--azulo);
+  box-shadow: 0 5px 0 rgba(20,48,122,.32), 0 9px 10px rgba(20,48,122,.18), inset 0 2px 0 #fff; }
+.small-btn { background: radial-gradient(circle at 35% 25%, #8AD0FF, #2279E0 72%); border: 3px solid #fff; color: #fff;
+  box-shadow: 0 5px 0 rgba(20,48,122,.38), 0 9px 10px rgba(20,48,122,.2), inset 0 2px 0 rgba(255,255,255,.5); }
+.small-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(20,48,122,.38); }
+.nav a, .nav span { background: linear-gradient(180deg, #FFFFFF, #D3E7FF); box-shadow: 0 5px 0 rgba(20,48,122,.3), inset 0 2px 0 #fff; color: var(--azulo); }
+
+.acc, .listo, .jugar, .guardar, .continuar, .nav .fin {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 52%, rgba(0,0,0,.14) 100%);
+  border: 3px solid rgba(255,255,255,.55);
+  box-shadow: 0 8px 0 rgba(20,48,122,.38), 0 14px 16px rgba(20,48,122,.22), inset 0 3px 0 rgba(255,255,255,.5);
+}
+.jugar { background-color: #2FC24A; }
+.acc:active, .listo:active, .guardar:active, .continuar:active { box-shadow: 0 2px 0 rgba(20,48,122,.38), inset 0 3px 0 rgba(255,255,255,.5); }
+
+.burbuja { box-shadow: 0 6px 0 rgba(20,48,122,.25), inset 0 3px 0 #fff; color: var(--azulo); }
+.marcador { background: linear-gradient(180deg, #fff, #D3E7FF); box-shadow: 0 4px 0 rgba(20,48,122,.3); color: var(--azulo); }
 </style>
 </head>
 <body>
@@ -606,6 +664,7 @@ function guardarProgreso() {
   catch (e) { return false; }
 }
 function leerGuardado() { try { return JSON.parse(localStorage.getItem(CLAVE_G) || "null"); } catch (e) { return null; } }
+const GEAR = `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="fill:#fff;filter:drop-shadow(0 2px 0 rgba(20,48,122,.5))"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>`;
 function arcoiris(t) { return [...t].map((l, i) => `<span style="--k:${i}">${l === " " ? "&nbsp;" : l}</span>`).join(""); }
 const FRASES = ["¡Hola! Soy Chispa.", "¡Vamos a jugar!", "¡Qué divertido!", "¡Tú puedes!", "¡Muy bien!", "¡Aprendamos juntos!"];
 
@@ -664,7 +723,7 @@ function vistaPortada() {
       <div class="fila">
         <button class="guardar" id="guardar" type="button">💾 Guardar</button>
         ${g ? `<button class="continuar" id="continuar" type="button">⏩ Continuar</button>` : ""}
-        <button class="small-btn" id="abrir-hoja" type="button" aria-label="Para adultos">ⓘ</button>
+        <button class="small-btn" id="abrir-hoja" type="button" aria-label="Para adultos">${GEAR}</button>
       </div>
     </section>`;
   const burb = document.getElementById("burb");
@@ -697,7 +756,7 @@ function vistaInicio() {
       ${chispa()}
       <div class="bts">
         <button class="small-btn" id="guardar-m" type="button" aria-label="Guardar">💾</button>
-        <button class="small-btn" id="abrir-hoja" type="button" aria-label="Para adultos">ⓘ</button>
+        <button class="small-btn" id="abrir-hoja" type="button" aria-label="Para adultos">${GEAR}</button>
       </div>
     </div>
     <h1 class="titulo logo">${arcoiris("¡Hablemos!")}</h1>
