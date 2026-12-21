@@ -323,6 +323,35 @@ body[data-fondo] { --f1: #3E9EFF; --f2: #CFEBFF; --h1: #8BE05A; --h2: #3DB24B; }
 
 .burbuja { box-shadow: 0 6px 0 rgba(20,48,122,.25), inset 0 3px 0 #fff; color: var(--azulo); }
 .marcador { background: linear-gradient(180deg, #fff, #D3E7FF); box-shadow: 0 4px 0 rgba(20,48,122,.3); color: var(--azulo); }
+
+/* ===== Niveles, memoria, premios ===== */
+.puntos[hidden] { display: none; }
+.palabra .acc { min-height: 60px; font-size: 1.2rem; border-radius: 24px; }
+.niveles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.nv { background: linear-gradient(180deg, #fff, #D3E7FF); border: 3px solid #fff; border-radius: 999px; padding: 10px 14px; font-size: 1.1rem; color: var(--azulo); box-shadow: 0 4px 0 rgba(20,48,122,.3); }
+.nv.on { background: linear-gradient(180deg, #FFE066, #FFB300); transform: translateY(2px); box-shadow: 0 2px 0 rgba(20,48,122,.3); }
+.tablero { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 420px; }
+.carta { position: relative; aspect-ratio: 1 / 1.05; background: none; padding: 0; }
+.cara { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 24px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .35s ease; font-size: clamp(2.4rem, 12vw, 3.6rem); }
+.dorso { background: linear-gradient(160deg, #B79CFF, #7B54F0); color: #fff; box-shadow: 0 6px 0 rgba(20,48,122,.35), inset 0 3px 0 rgba(255,255,255,.4); }
+.frente { background: linear-gradient(180deg, #fff, #EAF1FB); transform: rotateY(180deg); box-shadow: 0 6px 0 rgba(20,48,122,.3); text-shadow: 0 6px 6px rgba(20,48,122,.25); }
+.carta.volteada .dorso { transform: rotateY(180deg); }
+.carta.volteada .frente { transform: rotateY(0); }
+.carta.par .frente { box-shadow: 0 0 0 6px var(--pasto), 0 6px 0 rgba(20,48,122,.3); }
+.op.grande { min-height: 130px; font-size: 4rem; }
+.oir-b { background: linear-gradient(180deg, #8AD0FF, #2279E0); color: #fff; border: 3px solid #fff; border-radius: 999px; min-width: 84px; height: 64px; font-size: 2rem; box-shadow: 0 5px 0 rgba(20,48,122,.35); }
+.album { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sticker { background: linear-gradient(180deg, #fff, #EAF1FB); border: 4px solid var(--sol); border-radius: 26px; aspect-ratio: 1; display: grid; place-items: center; align-content: center; text-align: center; font-size: clamp(2.4rem, 12vw, 3.4rem); padding: 6px; box-shadow: 0 6px 0 rgba(20,48,122,.28); line-height: 1.1; }
+.sticker small { font-size: .85rem; color: var(--azulo); }
+.sticker.bloq { filter: grayscale(1); opacity: .6; border-color: #fff; }
+.estado { background: var(--blanco); border-radius: 28px; padding: 12px 16px; text-align: center; font-size: 1.25rem; box-shadow: 0 6px 0 rgba(20,48,122,.25); color: var(--azulo); display: grid; gap: 8px; }
+.progreso { height: 22px; border-radius: 999px; background: #D3E7FF; overflow: hidden; border: 3px solid #fff; }
+.progreso i { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(180deg, #FFE066, #FFB300); border-radius: 999px; }
+.premio-ov { position: fixed; inset: 0; background: rgba(20,48,122,.72); display: grid; place-items: center; z-index: 60; padding: 16px; animation: entra .25s ease; }
+.premio { background: linear-gradient(180deg, #fff, #FFF3C4); border: 6px solid var(--sol); border-radius: 40px; padding: 22px 26px; text-align: center; display: grid; gap: 10px; max-width: 92vw; box-shadow: 0 10px 0 rgba(20,48,122,.35); color: var(--azulo); }
+.premio .e { font-size: 7rem; line-height: 1; display: block; animation: salto .9s ease infinite; }
+.premio h2 { margin: 0; font-size: 2rem; }
+.premio .ok { background: var(--pasto); color: #fff; border-radius: 999px; min-height: 64px; font-size: 1.6rem; border: 3px solid rgba(255,255,255,.6); box-shadow: 0 7px 0 rgba(20,48,122,.35); }
 </style>
 </head>
 <body>
@@ -548,6 +577,51 @@ function visual(p) {
   return p.e;
 }
 
+/* ---------- Niveles y premios ---------- */
+const CLAVE_N = "hablemos.nivel";
+function leerNivel() { try { const v = parseInt(localStorage.getItem(CLAVE_N) || "1", 10); return [1, 2, 3].includes(v) ? v : 1; } catch (e) { return 1; } }
+function fijarNivel(v) { try { localStorage.setItem(CLAVE_N, String(v)); } catch (e) {} }
+function chipsNivel() {
+  const n = leerNivel();
+  return `<div class="niveles" role="radiogroup" aria-label="Nivel">${[[1, "🟢", "Fácil"], [2, "🟡", "Medio"], [3, "🔴", "Difícil"]].map(([v, i, t]) =>
+    `<button class="nv${v === n ? " on" : ""}" type="button" data-v="${v}" role="radio" aria-checked="${v === n}">${i} ${t}</button>`).join("")}</div>`;
+}
+function activarChips() {
+  document.querySelectorAll(".nv").forEach(b => {
+    b.onclick = () => {
+      fijarNivel(parseInt(b.dataset.v, 10));
+      document.querySelectorAll(".nv").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); });
+      decir(["Fácil", "Medio", "Difícil"][parseInt(b.dataset.v, 10) - 1], { rate: 0.8, pitch: 1.4 });
+    };
+  });
+}
+
+const PREMIOS = [
+  { n: 3, e: "🐣", t: "Pollito" }, { n: 6, e: "🦋", t: "Mariposa" }, { n: 10, e: "🐬", t: "Delfín" },
+  { n: 15, e: "🦁", t: "León" }, { n: 20, e: "🚀", t: "Cohete" }, { n: 30, e: "🌈", t: "Arcoíris" },
+  { n: 40, e: "🦄", t: "Unicornio" }, { n: 50, e: "🏆", t: "Trofeo" }, { n: 70, e: "👑", t: "Corona" },
+  { n: 100, e: "🏅", t: "Medalla de oro" }
+];
+function mostrarPremio(pr) {
+  if (document.querySelector(".premio-ov")) return;
+  const ov = document.createElement("div");
+  ov.className = "premio-ov";
+  ov.innerHTML = `<div class="premio" role="dialog" aria-label="Nuevo premio">
+    <h2>¡Nuevo premio!</h2><span class="e">${pr.e}</span><div style="font-size:1.6rem">${pr.t}</div>
+    <div>${pr.n} estrellas</div><button class="ok" type="button">¡Genial!</button></div>`;
+  document.body.appendChild(ov);
+  SFX.fanfarria(); celebrar(undefined, undefined, ["⭐", "✨", "🎉", "🎈"], 18);
+  decir(`¡Nuevo premio! Ganaste: ${pr.t}`, { rate: 0.8, pitch: 1.4 });
+  ov.querySelector(".ok").onclick = () => ov.remove();
+}
+function banco() {
+  const vistos = new Set();
+  return CATEGORIAS.flatMap(c => c.palabras).filter(p => {
+    if (!p.e || p.big || p.forma || vistos.has(p.e)) return false;
+    vistos.add(p.e); return true;
+  });
+}
+
 /* ---------- Efectos de sonido (sin archivos, con WebAudio) ---------- */
 let ac = null;
 function audio() {
@@ -654,7 +728,13 @@ function callarVoz() {
 /* ---------- Estrellas ---------- */
 const CLAVE = "hablemos.estrellas";
 function leerEstrellas() { try { return parseInt(localStorage.getItem(CLAVE) || "0", 10) || 0; } catch (e) { return 0; } }
-function sumarEstrella() { const n = leerEstrellas() + 1; try { localStorage.setItem(CLAVE, String(n)); } catch (e) {} return n; }
+function sumarEstrella() {
+  const n = leerEstrellas() + 1;
+  try { localStorage.setItem(CLAVE, String(n)); } catch (e) {}
+  const pr = PREMIOS.find(x => x.n === n);
+  if (pr) setTimeout(() => mostrarPremio(pr), 1500);
+  return n;
+}
 
 const CLAVE_G = "hablemos.guardado";
 const CLAVE_U = "hablemos.ultima";
@@ -765,6 +845,9 @@ function vistaInicio() {
         <a class="cat${(CATEGORIAS.length % 2 && c === CATEGORIAS[CATEGORIAS.length - 1]) ? " ancho" : ""}" href="#/c/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.nombre}">
           <span class="e" aria-hidden="true">${c.emoji}</span><span class="n">${c.nombre}</span>
         </a>`).join("")}
+      <a class="cat ancho" href="#/p" style="--c:var(--sol)" aria-label="Mis premios">
+        <span class="e" aria-hidden="true">🏆</span><span class="n">Mis premios</span>
+      </a>
       <a class="cat ancho" href="#/k" style="--c:var(--rosa)" aria-label="Cuentos interactivos">
         <span class="e" aria-hidden="true">📚</span><span class="n">Cuentos interactivos</span>
       </a>
@@ -820,9 +903,12 @@ function vistaPalabra(id, i) {
       <button class="hero" id="hero" type="button" aria-label="Escuchar ${p.cap || p.w}">${hero}</button>
       ${pie}
       <div class="acciones">
-        <button class="acc ${p.snd ? "" : "solo"}" id="oir" type="button" aria-label="Escuchar">🔊 Escuchar</button>
+        <button class="acc" id="oir" type="button" aria-label="Escuchar">🔊 Escuchar</button>
+        <button class="acc" id="lento" type="button" aria-label="Despacio">🐢 Despacio</button>
+        <button class="acc ${p.snd ? "" : "solo"}" id="rep" type="button" aria-label="Repite conmigo">🔁 Repite</button>
         ${p.snd ? `<button class="acc" id="sonido" type="button" aria-label="Sonido">${p.lbl || "🎵 Sonido"}</button>` : ""}
       </div>
+      <div class="puntos" id="rep-p" hidden aria-hidden="true"><i></i><i></i><i></i></div>
       <button class="listo" id="listo" type="button">¡Lo dije! ⭐</button>
       <div class="nav">${prev}${sig}</div>
     </section>`;
@@ -850,6 +936,35 @@ function vistaPalabra(id, i) {
 
   hero_.onclick = pronunciar;
   document.getElementById("oir").onclick = pronunciar;
+  document.getElementById("lento").onclick = () => {
+    limpiarTemporizadores();
+    hero_.classList.remove("salta"); void hero_.offsetWidth; hero_.classList.add("salta");
+    if (spans.length) {
+      spans.forEach((sp, k) => temporizadores.push(setTimeout(() => {
+        spans.forEach(x => x.classList.remove("on")); sp.classList.add("on");
+        decir(p.s[k], { rate: 0.45 });
+      }, k * 1000)));
+      temporizadores.push(setTimeout(() => { spans.forEach(x => x.classList.remove("on")); decir(p.w, { rate: 0.4 }); }, spans.length * 1000 + 300));
+    } else decir(p.say || p.w, { rate: 0.4 });
+  };
+  document.getElementById("rep").onclick = () => {
+    limpiarTemporizadores();
+    const cont = document.getElementById("rep-p");
+    const dots = [...cont.querySelectorAll("i")];
+    cont.hidden = false; dots.forEach(d => d.classList.remove("on"));
+    const palabra = p.say || p.w;
+    for (let r = 0; r < 3; r++) {
+      const t0 = r * 4600;
+      temporizadores.push(setTimeout(() => { hero_.classList.remove("salta"); void hero_.offsetWidth; hero_.classList.add("salta"); decir(palabra, { rate: 0.55 }); }, t0));
+      temporizadores.push(setTimeout(() => decir("¡Ahora tú!", { rate: 0.8, pitch: 1.4 }), t0 + 1900));
+      temporizadores.push(setTimeout(() => { dots[r].classList.add("on"); SFX.ding(r); }, t0 + 4000));
+    }
+    temporizadores.push(setTimeout(() => {
+      const n = sumarEstrella(); document.getElementById("n-est").textContent = n;
+      SFX.fanfarria(); celebrar(); cont.hidden = true;
+      decir("¡Muy bien! ¡Lo repetiste tres veces!", { rate: 0.85, pitch: 1.4 });
+    }, 3 * 4600 + 200));
+  };
   if (p.snd) document.getElementById("sonido").onclick = () => { decir(p.snd, { rate: 0.8, pitch: 1.5 }); };
   document.getElementById("listo").onclick = () => {
     const n = sumarEstrella();
@@ -891,14 +1006,18 @@ function vistaJuegos() {
       <span class="pill" aria-label="Estrellas">⭐ ${leerEstrellas()}</span>
     </div>
     <h1 class="titulo logo">${arcoiris("¡A jugar!")}</h1>
+    ${chipsNivel()}
     <nav class="grid-cat corto" aria-label="Juegos">
       <a class="cat" href="#/j/globos" style="--c:var(--mar)" aria-label="Globos"><span class="e" aria-hidden="true">🎈</span><span class="n">Globos</span></a>
       <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas"><span class="e" aria-hidden="true">⭐</span><span class="n">Estrellas</span></a>
+      <a class="cat" href="#/j/memoria" style="--c:var(--rosa)" aria-label="Memoria"><span class="e" aria-hidden="true">🃏</span><span class="n">Memoria</span></a>
+      <a class="cat" href="#/j/encuentra" style="--c:var(--pasto)" aria-label="Encuentra"><span class="e" aria-hidden="true">🔍</span><span class="n">Encuentra</span></a>
       <a class="cat ancho" href="#/j/fuegos" style="--c:var(--uva)" aria-label="Fuegos artificiales"><span class="e" aria-hidden="true">🎆</span><span class="n">Fuegos artificiales</span></a>
     </nav>`;
+  activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
@@ -931,6 +1050,8 @@ function juegoGlobos(area) {
   area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0</div>`);
   const marc = document.getElementById("marc");
   const colores = ["#FF6B6B", "#FFD23F", "#3FBF7F", "#8E7DFF", "#FF9F43", "#4DB6FF", "#FF7FB0"];
+  const nivel = leerNivel();
+  const META_G = [5, 10, 10][nivel - 1], DUR = [8, 6, 4][nivel - 1];
   let cuenta = 0, vivo = true, celebrando = false;
 
   function soltar() {
@@ -939,7 +1060,7 @@ function juegoGlobos(area) {
     b.type = "button"; b.className = "globo"; b.setAttribute("aria-label", "Globo");
     b.style.setProperty("--g", colores[Math.floor(Math.random() * colores.length)]);
     b.style.left = 4 + Math.random() * 76 + "%";
-    b.style.animationDuration = 6 + Math.random() * 3 + "s";
+    b.style.animationDuration = DUR + Math.random() * 3 + "s";
     b.innerHTML = "<i></i>";
     b.addEventListener("pointerdown", ev => { ev.preventDefault(); reventar(b); });
     b.addEventListener("animationend", () => b.remove());
@@ -955,7 +1076,7 @@ function juegoGlobos(area) {
     cuenta++;
     marc.textContent = cuenta;
     decir(NUM[cuenta], { rate: 0.8, pitch: 1.4 });
-    if (cuenta === 10) {
+    if (cuenta === META_G) {
       celebrando = true;
       temporizadores.push(setTimeout(() => {
         SFX.fanfarria(); celebrar(); darEstrella();
@@ -964,13 +1085,13 @@ function juegoGlobos(area) {
       }, 1000));
     }
   }
-  const t = setInterval(soltar, 1000);
+  const t = setInterval(soltar, [1300, 1000, 650][nivel - 1]);
   limpiezas.push(() => { vivo = false; clearInterval(t); });
   soltar();
 }
 
 function juegoEstrellas(area) {
-  const TOTAL = 5;
+  const TOTAL = [3, 5, 6][leerNivel() - 1];
   area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${TOTAL}</div>`);
   const marc = document.getElementById("marc");
   const sitios = [[10, 8], [62, 10], [36, 36], [10, 58], [62, 56], [36, 72]];
@@ -1127,10 +1248,12 @@ function vistaAprender() {
   app.innerHTML = `
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("¡A aprender!")}</h1>
+    ${chipsNivel()}
     <nav class="grid-cat corto" aria-label="Contar y asociar">
       <a class="cat" href="#/j/contar" style="--c:var(--mar)" aria-label="Contar"><span class="e" aria-hidden="true">🍎</span><span class="n">Contar</span></a>
       <a class="cat" href="#/j/asociar" style="--c:var(--naranja)" aria-label="Asociar"><span class="e" aria-hidden="true">🐶</span><span class="n">Asociar</span></a>
     </nav>`;
+  activarChips();
 }
 
 function aleatorio(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
@@ -1138,16 +1261,17 @@ function barajar(lista) { return lista.slice().sort(() => Math.random() - 0.5); 
 
 function juegoContar(area) {
   const META = 3;
+  const MAXN = [3, 6, 10][leerNivel() - 1];
   let aciertos = 0, tocados = 0, n = 0, bloqueado = false;
   area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${META}</div><div class="escenario" id="esc2"></div>`);
   const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
 
   function ronda() {
     bloqueado = false; tocados = 0;
-    n = 1 + Math.floor(Math.random() * 6);
+    n = 1 + Math.floor(Math.random() * MAXN);
     const e = aleatorio(OBJETOS);
     const set = new Set([n]);
-    while (set.size < 3) set.add(1 + Math.floor(Math.random() * 7));
+    while (set.size < 3) set.add(1 + Math.floor(Math.random() * Math.min(10, MAXN + 1)));
     esc.innerHTML = `
       <div class="preg">¿Cuántos hay?</div>
       <div class="cuenta-obj">${Array.from({ length: n }, () => `<button class="obj" type="button" aria-label="${e}">${e}</button>`).join("")}</div>
@@ -1192,6 +1316,7 @@ function juegoContar(area) {
 
 function juegoAsociar(area) {
   const META = 3;
+  const NOPC = [2, 3, 4][leerNivel() - 1];
   let aciertos = 0, par = null, bloqueado = false, cola = [];
   area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${META}</div><div class="escenario" id="esc2"></div>`);
   const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
@@ -1200,11 +1325,11 @@ function juegoAsociar(area) {
     bloqueado = false;
     if (!cola.length) cola = barajar(PARES);
     par = cola.pop();
-    const otras = barajar(PARES.filter(x => x !== par)).slice(0, 2).map(x => x.b);
+    const otras = barajar(PARES.filter(x => x !== par)).slice(0, NOPC - 1).map(x => x.b);
     esc.innerHTML = `
       <div class="preg">${par.q}</div>
       <div class="objetivo" aria-hidden="true">${par.a}</div>
-      <div class="opciones">${barajar([par.b, ...otras]).map(o => `<button class="op" type="button" data-o="${o}">${o}</button>`).join("")}</div>`;
+      <div class="opciones" style="grid-template-columns:repeat(${NOPC === 3 ? 3 : 2},minmax(0,1fr))">${barajar([par.b, ...otras]).map(o => `<button class="op" type="button" data-o="${o}">${o}</button>`).join("")}</div>`;
     decir(par.q, { rate: 0.75, pitch: 1.4 });
     esc.querySelectorAll(".op").forEach(b => b.addEventListener("pointerdown", ev => {
       ev.preventDefault(); responder(b, b.dataset.o);
@@ -1234,6 +1359,124 @@ function juegoAsociar(area) {
   ronda();
 }
 
+/* ---------- Memoria y reconocimiento de imágenes ---------- */
+function juegoMemoria(area) {
+  const nivel = leerNivel();
+  const pares = [2, 4, 6][nivel - 1], cols = [2, 2, 3][nivel - 1];
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${pares}</div><div class="escenario" id="esc2"></div>`);
+  const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
+
+  function ronda() {
+    const elegidas = barajar(banco()).slice(0, pares);
+    const cartas = barajar([...elegidas, ...elegidas]);
+    let abiertas = [], hechos = 0, bloqueo = false;
+    marc.textContent = `0 / ${pares}`;
+    esc.innerHTML = `<div class="preg">Encuentra las parejas</div>
+      <div class="tablero" style="--cols:${cols}">${cartas.map((p, i) =>
+        `<button class="carta" type="button" data-i="${i}" aria-label="Carta"><span class="cara dorso">❓</span><span class="cara frente">${p.e}</span></button>`).join("")}</div>`;
+    decir("Encuentra las parejas", { rate: 0.8, pitch: 1.4 });
+    esc.querySelectorAll(".carta").forEach(c => c.addEventListener("pointerdown", ev => {
+      ev.preventDefault();
+      if (bloqueo || c.classList.contains("volteada")) return;
+      c.classList.add("volteada"); SFX.pop();
+      abiertas.push(c);
+      if (abiertas.length < 2) return;
+      bloqueo = true;
+      const [a, b] = abiertas, pa = cartas[+a.dataset.i], pb = cartas[+b.dataset.i];
+      if (pa.e === pb.e) {
+        a.classList.add("par"); b.classList.add("par");
+        hechos++; marc.textContent = `${hechos} / ${pares}`;
+        SFX.ding(hechos - 1); decir(pa.w, { rate: 0.7, pitch: 1.4 });
+        abiertas = []; bloqueo = false;
+        if (hechos === pares) {
+          temporizadores.push(setTimeout(() => {
+            SFX.fanfarria(); celebrar();
+            for (let k = 0; k < nivel; k++) darEstrella();
+            decir("¡Muy bien! ¡Las encontraste todas!", { rate: 0.85, pitch: 1.4 });
+          }, 900));
+          temporizadores.push(setTimeout(ronda, 3200));
+        }
+      } else {
+        temporizadores.push(setTimeout(() => {
+          a.classList.remove("volteada"); b.classList.remove("volteada");
+          abiertas = []; bloqueo = false;
+        }, 1000));
+      }
+    }));
+  }
+  ronda();
+}
+
+function juegoEncuentra(area) {
+  const nivel = leerNivel(), N = [2, 3, 4][nivel - 1], META = 3;
+  let aciertos = 0, objetivo = null, bloqueado = false;
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${META}</div><div class="escenario" id="esc2"></div>`);
+  const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
+
+  function ronda() {
+    bloqueado = false;
+    const pool = barajar(banco());
+    objetivo = pool[0];
+    const opciones = barajar(pool.slice(0, N));
+    esc.innerHTML = `
+      <div class="preg">${nivel === 1 ? `Encuentra: ${objetivo.w}` : "¡Escucha y encuentra!"}</div>
+      <button class="oir-b" id="oir2" type="button" aria-label="Escuchar">🔊</button>
+      <div class="opciones" style="grid-template-columns:repeat(${N === 3 ? 3 : 2},minmax(0,1fr))">${opciones.map(o => `<button class="op grande" type="button" data-w="${o.w}" aria-label="Imagen">${o.e}</button>`).join("")}</div>`;
+    const decirObjetivo = () => decir(`Encuentra... ${objetivo.w}`, { rate: 0.7, pitch: 1.3 });
+    document.getElementById("oir2").onclick = decirObjetivo;
+    decirObjetivo();
+    esc.querySelectorAll(".op").forEach(b => b.addEventListener("pointerdown", ev => {
+      ev.preventDefault(); responder(b);
+    }));
+  }
+  function responder(b) {
+    if (bloqueado) return;
+    if (b.dataset.w === objetivo.w) {
+      bloqueado = true; b.classList.add("bien");
+      const r = b.getBoundingClientRect();
+      SFX.ding(2); celebrar(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨"], 8);
+      aciertos++; marc.textContent = `${aciertos} / ${META}`;
+      decir(`${objetivo.w}. ¡Muy bien!`, { rate: 0.8, pitch: 1.4 });
+      if (aciertos >= META) {
+        temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); aciertos = 0; marc.textContent = `0 / ${META}`; }, 1300));
+        temporizadores.push(setTimeout(ronda, 2700));
+      } else temporizadores.push(setTimeout(ronda, 1900));
+    } else {
+      b.classList.add("mal"); SFX.mal();
+      decir("Intenta otra vez", { rate: 0.8, pitch: 1.3 });
+      temporizadores.push(setTimeout(() => b.classList.remove("mal"), 500));
+    }
+  }
+  ronda();
+}
+
+/* ---------- Premios ---------- */
+function vistaPremios() {
+  const n = leerEstrellas();
+  const sig = PREMIOS.find(x => x.n > n);
+  const ant = [...PREMIOS].reverse().find(x => x.n <= n);
+  const base = ant ? ant.n : 0;
+  const pct = sig ? Math.round(((n - base) / (sig.n - base)) * 100) : 100;
+  app.innerHTML = `
+    ${barraSuperior("#/m")}
+    <h1 class="titulo logo">${arcoiris("¡Mis premios!")}</h1>
+    <div class="estado">
+      <div>⭐ ${n} ${n === 1 ? "estrella" : "estrellas"}</div>
+      <div class="progreso" aria-hidden="true"><i style="--p:${pct}%"></i></div>
+      <div>${sig ? `Te faltan ${sig.n - n} para ganar ${sig.e} ${sig.t}` : "¡Tienes todos los premios! 🎉"}</div>
+    </div>
+    <div class="album" aria-label="Pegatinas">
+      ${PREMIOS.map((p, i) => n >= p.n
+        ? `<button class="sticker" type="button" data-i="${i}" aria-label="${p.t}"><span>${p.e}</span><small>${p.t}</small></button>`
+        : `<div class="sticker bloq" aria-label="Bloqueado, ${p.n} estrellas"><span>🔒</span><small>${p.n} ⭐</small></div>`).join("")}
+    </div>`;
+  document.querySelectorAll(".sticker[data-i]").forEach(b => b.onclick = () => {
+    const p = PREMIOS[parseInt(b.dataset.i, 10)];
+    SFX.pop(); celebrar(undefined, undefined, ["⭐", "✨"], 8);
+    decir(`¡Tienes el premio de ${p.t}!`, { rate: 0.8, pitch: 1.4 });
+  });
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -1247,6 +1490,7 @@ function ruta() {
   else if (t === "j") fondo = (partes[1] === "contar" || partes[1] === "asociar") ? "aprender" : "juegos";
   else if (t === "k") fondo = "cuentos";
   else if (t === "a") fondo = "aprender";
+  else if (t === "p") fondo = "premios";
   else if (t === "m") fondo = "menu";
   document.body.dataset.fondo = fondo;
   if (t) { try { localStorage.setItem(CLAVE_U, location.hash); } catch (e) {} }
@@ -1255,6 +1499,7 @@ function ruta() {
   else if (t === "j") { if (partes[1]) vistaJuego(partes[1]); else vistaJuegos(); }
   else if (t === "k") { if (partes[1]) vistaCuento(partes[1], parseInt(partes[2] || "0", 10)); else vistaCuentos(); }
   else if (t === "a") vistaAprender();
+  else if (t === "p") vistaPremios();
   else if (t === "m") vistaInicio();
   else vistaPortada();
   animarChispa();
