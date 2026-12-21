@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#BFE6FF">
+<title>Hablemos</title>
+<style>
+/* Concepto: botones enormes y redondos, una palabra por pantalla, voz primero. */
+:root {
+  --cielo: #BFE6FF;
+  --sol: #FFD23F;
+  --coral: #FF6B6B;
+  --pasto: #3FBF7F;
+  --uva: #8E7DFF;
+  --tinta: #23315A;
+  --blanco: #FFFFFF;
+  --c: var(--coral);
+  --fuente: ui-rounded, "Arial Rounded MT Bold", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--cielo);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-weight: 800;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-bottom, 0px));
+  user-select: none; -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+button, a { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; }
+a { text-decoration: none; }
+:focus-visible { outline: 4px solid var(--tinta); outline-offset: 3px; }
+
+#app { min-height: 100%; display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 0 auto; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.pill { background: var(--blanco); border-radius: 999px; padding: 8px 18px; font-size: 1.35rem; display: inline-flex; gap: 8px; align-items: center; }
+.small-btn { background: var(--blanco); border-radius: 999px; min-width: 56px; height: 56px; display: inline-grid; place-items: center; font-size: 1.6rem; padding: 0 16px; }
+.titulo { font-size: clamp(2rem, 9vw, 3rem); margin: 0; text-align: center; letter-spacing: .01em; }
+
+/* Inicio: categorías */
+.grid-cat { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: stretch; }
+.cat {
+  background: var(--c); border-radius: 36px; display: grid; place-items: center; align-content: center; gap: 6px;
+  min-height: 150px; color: var(--blanco); box-shadow: 0 8px 0 rgba(35,49,90,.22);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.cat:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(35,49,90,.22); }
+.cat .e { font-size: clamp(3.6rem, 18vw, 5.4rem); line-height: 1; }
+.cat .n { font-size: 1.35rem; text-shadow: 0 2px 0 rgba(35,49,90,.25); }
+
+/* Categoría: palabras */
+.grid-pal { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; }
+.pal {
+  background: var(--blanco); border-radius: 32px; border: 6px solid var(--c);
+  display: grid; place-items: center; aspect-ratio: 1 / 1; font-size: clamp(3.8rem, 20vw, 6rem);
+  box-shadow: 0 8px 0 rgba(35,49,90,.18); transition: transform .12s ease;
+}
+.pal:active { transform: scale(.95); }
+
+/* Palabra */
+.palabra { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.hero {
+  flex: 1; min-height: 220px; background: var(--blanco); border-radius: 48px; border: 8px solid var(--c);
+  display: grid; place-items: center; font-size: clamp(8rem, 42vw, 15rem); line-height: 1;
+  box-shadow: 0 10px 0 rgba(35,49,90,.2);
+}
+.hero.salta .e { animation: salto .5s ease; }
+.hero .e { display: inline-block; }
+@keyframes salto { 0% { transform: scale(1); } 40% { transform: scale(1.14) rotate(-4deg); } 100% { transform: scale(1); } }
+.silabas { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; font-size: clamp(2.6rem, 14vw, 4.4rem); }
+.silabas span { padding: 2px 14px; border-radius: 20px; transition: background .12s ease, transform .12s ease; }
+.silabas span.on { background: var(--sol); transform: scale(1.12); }
+.acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.acc { background: var(--uva); color: var(--blanco); border-radius: 28px; min-height: 72px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 6px 0 rgba(35,49,90,.22); }
+.acc:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(35,49,90,.22); }
+.acc.solo { grid-column: 1 / -1; }
+.listo { background: var(--pasto); color: var(--blanco); border-radius: 32px; min-height: 84px; font-size: 1.9rem; box-shadow: 0 8px 0 rgba(35,49,90,.22); }
+.listo:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(35,49,90,.22); }
+.nav { display: flex; justify-content: space-between; gap: 12px; }
+.nav a, .nav span { background: var(--blanco); border-radius: 999px; min-width: 84px; height: 60px; display: grid; place-items: center; font-size: 2rem; }
+.nav span { opacity: .35; }
+
+/* Estrellas al celebrar */
+.estallido { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.estallido i { position: absolute; left: 50%; top: 45%; font-style: normal; font-size: 2.6rem; animation: vuela 1.1s ease-out forwards; }
+@keyframes vuela { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.6); opacity: 0; } }
+
+/* Hoja para adultos */
+.hoja { position: fixed; inset: 0; background: rgba(35,49,90,.55); display: grid; align-items: end; z-index: 30; }
+.hoja[hidden] { display: none; }
+.hoja .panel {
+  background: var(--blanco); border-radius: 32px 32px 0 0; padding: 22px max(20px, env(safe-area-inset-left, 0px)) max(22px, env(safe-area-inset-bottom, 0px));
+  font-weight: 600; font-size: 1.05rem; line-height: 1.5; max-width: 760px; width: 100%; margin: 0 auto;
+}
+.hoja h2 { margin: 0 0 8px; font-size: 1.4rem; font-weight: 800; }
+.hoja ul { padding-left: 1.2rem; margin: 0 0 16px; display: grid; gap: 8px; }
+.hoja .cerrar { background: var(--tinta); color: var(--blanco); border-radius: 999px; min-height: 52px; width: 100%; font-size: 1.1rem; }
+
+@media (min-width: 560px) and (orientation: landscape) {
+  .grid-cat, .grid-pal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .palabra { flex-direction: row; flex-wrap: wrap; }
+  .hero { flex: 1 1 55%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<div class="hoja" id="hoja" hidden>
+  <div class="panel" role="dialog" aria-labelledby="hoja-t">
+    <h2 id="hoja-t">Para adultos</h2>
+    <ul>
+      <li>Muestre el dibujo, diga la palabra despacio y espere unos segundos a que el niño o la niña lo intente.</li>
+      <li>Celebre cualquier intento, aunque suene distinto. Pulse «¡Lo dije!» para dar la estrella.</li>
+      <li>Bastan sesiones de 5 a 10 minutos, acompañadas.</li>
+      <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
+      <li>La app funciona sin internet y no recoge ningún dato.</li>
+    </ul>
+    <button class="cerrar" id="cerrar-hoja" type="button">Cerrar</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Contenido ---------- */
+const CATEGORIAS = [
+  { id: "animales", nombre: "Animales", emoji: "🐶", color: "--coral", palabras: [
+    { w: "perro",  s: ["pe","rro"],   e: "🐶", snd: "guau, guau" },
+    { w: "gato",   s: ["ga","to"],    e: "🐱", snd: "miau, miau" },
+    { w: "vaca",   s: ["va","ca"],    e: "🐮", snd: "muuu, muuu" },
+    { w: "pollito",s: ["po","lli","to"], e: "🐥", snd: "pío, pío" },
+    { w: "pato",   s: ["pa","to"],    e: "🦆", snd: "cuac, cuac" },
+    { w: "chancho",s: ["chan","cho"], e: "🐷", snd: "oink, oink" },
+    { w: "oveja",  s: ["o","ve","ja"],e: "🐑", snd: "beee, beee" },
+    { w: "caballo",s: ["ca","ba","llo"], e: "🐴", snd: "iiiju, iiiju" }
+  ]},
+  { id: "comida", nombre: "Comida", emoji: "🍎", color: "--pasto", palabras: [
+    { w: "agua",    s: ["a","gua"],    e: "💧" },
+    { w: "leche",   s: ["le","che"],   e: "🥛" },
+    { w: "pan",     s: ["pan"],        e: "🍞" },
+    { w: "manzana", s: ["man","za","na"], e: "🍎" },
+    { w: "plátano", s: ["plá","ta","no"], e: "🍌" },
+    { w: "huevo",   s: ["hue","vo"],   e: "🥚" },
+    { w: "queso",   s: ["que","so"],   e: "🧀" },
+    { w: "galleta", s: ["ga","lle","ta"], e: "🍪" }
+  ]},
+  { id: "cuerpo", nombre: "Mi cuerpo", emoji: "👀", color: "--uva", palabras: [
+    { w: "ojo",    s: ["o","jo"],     e: "👁️" },
+    { w: "nariz",  s: ["na","riz"],   e: "👃" },
+    { w: "boca",   s: ["bo","ca"],    e: "👄" },
+    { w: "oreja",  s: ["o","re","ja"],e: "👂" },
+    { w: "mano",   s: ["ma","no"],    e: "✋" },
+    { w: "pie",    s: ["pie"],        e: "🦶" },
+    { w: "diente", s: ["dien","te"],  e: "🦷" },
+    { w: "lengua", s: ["len","gua"],  e: "👅" }
+  ]},
+  { id: "cosas", nombre: "Cosas", emoji: "⚽", color: "--sol", palabras: [
+    { w: "pelota", s: ["pe","lo","ta"], e: "⚽" },
+    { w: "auto",   s: ["au","to"],    e: "🚗" },
+    { w: "casa",   s: ["ca","sa"],    e: "🏠" },
+    { w: "libro",  s: ["li","bro"],   e: "📖" },
+    { w: "zapato", s: ["za","pa","to"], e: "👟" },
+    { w: "sol",    s: ["sol"],        e: "☀️" },
+    { w: "luna",   s: ["lu","na"],    e: "🌙" },
+    { w: "globo",  s: ["glo","bo"],   e: "🎈" }
+  ]},
+  { id: "familia", nombre: "Familia", emoji: "👩", color: "--coral", palabras: [
+    { w: "mamá",   s: ["ma","má"],    e: "👩" },
+    { w: "papá",   s: ["pa","pá"],    e: "👨" },
+    { w: "bebé",   s: ["be","bé"],    e: "👶" },
+    { w: "abuela", s: ["a","bue","la"], e: "👵" },
+    { w: "abuelo", s: ["a","bue","lo"], e: "👴" },
+    { w: "hola",   s: ["ho","la"],    e: "👋" },
+    { w: "beso",   s: ["be","so"],    e: "😘" },
+    { w: "chao",   s: ["chao"],       e: "🌈" }
+  ]},
+  { id: "sonidos", nombre: "Sonidos", emoji: "🚂", color: "--pasto", palabras: [
+    { w: "tren",   s: ["tren"],       e: "🚂", snd: "chu chu, chu chu" },
+    { w: "auto",   s: ["au","to"],    e: "🚗", snd: "brum, brum" },
+    { w: "avión",  s: ["a","vión"],   e: "✈️", snd: "iiiuuum" },
+    { w: "campana",s: ["cam","pa","na"], e: "🔔", snd: "ding, dong" },
+    { w: "reloj",  s: ["re","loj"],   e: "⏰", snd: "tic, tac" },
+    { w: "teléfono", s: ["te","lé","fo","no"], e: "📞", snd: "riiing, riiing" }
+  ]}
+];
+
+/* ---------- Voz ---------- */
+const TTS = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+let voz = null;
+function elegirVoz() {
+  if (!TTS) return;
+  const v = TTS.getVoices();
+  const pref = ["es-CL", "es-419", "es-US", "es-MX", "es-AR", "es-ES"];
+  for (const p of pref) { const f = v.find(x => x.lang && x.lang.replace("_", "-") === p); if (f) { voz = f; return; } }
+  voz = v.find(x => x.lang && x.lang.toLowerCase().startsWith("es")) || null;
+}
+if (TTS) { elegirVoz(); TTS.addEventListener && TTS.addEventListener("voiceschanged", elegirVoz); }
+
+function decir(texto, { rate = 0.7, pitch = 1.2 } = {}) {
+  if (!TTS) return;
+  try {
+    TTS.cancel();
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = (voz && voz.lang) || "es-CL";
+    if (voz) u.voice = voz;
+    u.rate = rate; u.pitch = pitch; u.volume = 1;
+    TTS.speak(u);
+  } catch (e) { /* sin voz disponible */ }
+}
+
+/* ---------- Estrellas ---------- */
+const CLAVE = "hablemos.estrellas";
+function leerEstrellas() { try { return parseInt(localStorage.getItem(CLAVE) || "0", 10) || 0; } catch (e) { return 0; } }
+function sumarEstrella() { const n = leerEstrellas() + 1; try { localStorage.setItem(CLAVE, String(n)); } catch (e) {} return n; }
+
+/* ---------- Vistas ---------- */
+const app = document.getElementById("app");
+const colorVar = c => `var(${c})`;
+
+function vistaInicio() {
+  app.innerHTML = `
+    <div class="top">
+      <span class="pill" aria-label="Estrellas">⭐ <b id="n-est">${leerEstrellas()}</b></span>
+      <button class="small-btn" id="abrir-hoja" type="button" aria-label="Para adultos">ⓘ</button>
+    </div>
+    <h1 class="titulo">¡Hablemos!</h1>
+    <nav class="grid-cat" aria-label="Categorías">
+      ${CATEGORIAS.map(c => `
+        <a class="cat" href="#/c/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.nombre}">
+          <span class="e" aria-hidden="true">${c.emoji}</span><span class="n">${c.nombre}</span>
+        </a>`).join("")}
+    </nav>`;
+  document.getElementById("abrir-hoja").onclick = () => { document.getElementById("hoja").hidden = false; };
+}
+
+function vistaCategoria(id) {
+  const c = CATEGORIAS.find(x => x.id === id);
+  if (!c) return irInicio();
+  app.innerHTML = `
+    <div class="top">
+      <a class="small-btn" href="#/" aria-label="Inicio">🏠</a>
+      <span class="pill" aria-label="Estrellas">⭐ ${leerEstrellas()}</span>
+    </div>
+    <div class="grid-pal" style="--c:${colorVar(c.color)}">
+      ${c.palabras.map((p, i) => `<a class="pal" href="#/w/${c.id}/${i}" aria-label="${p.w}">${p.e}</a>`).join("")}
+    </div>`;
+}
+
+let temporizadores = [];
+function limpiarTemporizadores() { temporizadores.forEach(clearTimeout); temporizadores = []; }
+
+function vistaPalabra(id, i) {
+  const c = CATEGORIAS.find(x => x.id === id);
+  const p = c && c.palabras[i];
+  if (!p) return irInicio();
+  const prev = i > 0 ? `<a href="#/w/${c.id}/${i - 1}" aria-label="Anterior">◀</a>` : `<span aria-hidden="true">◀</span>`;
+  const sig  = i < c.palabras.length - 1 ? `<a href="#/w/${c.id}/${i + 1}" aria-label="Siguiente">▶</a>` : `<span aria-hidden="true">▶</span>`;
+  app.innerHTML = `
+    <div class="top">
+      <a class="small-btn" href="#/c/${c.id}" aria-label="Volver">⬅️</a>
+      <span class="pill" aria-label="Estrellas">⭐ <b id="n-est">${leerEstrellas()}</b></span>
+    </div>
+    <section class="palabra" style="--c:${colorVar(c.color)}">
+      <button class="hero" id="hero" type="button" aria-label="Escuchar ${p.w}"><span class="e">${p.e}</span></button>
+      <div class="silabas" id="sil" aria-label="${p.w}">${p.s.map(s => `<span>${s}</span>`).join("")}</div>
+      <div class="acciones">
+        <button class="acc ${p.snd ? "" : "solo"}" id="oir" type="button" aria-label="Escuchar">🔊 Escuchar</button>
+        ${p.snd ? `<button class="acc" id="sonido" type="button" aria-label="Sonido">🎵 Sonido</button>` : ""}
+      </div>
+      <button class="listo" id="listo" type="button">¡Lo dije! ⭐</button>
+      <div class="nav">${prev}${sig}</div>
+    </section>`;
+
+  const spans = [...document.querySelectorAll("#sil span")];
+  const hero = document.getElementById("hero");
+
+  function pronunciar() {
+    limpiarTemporizadores();
+    hero.classList.remove("salta"); void hero.offsetWidth; hero.classList.add("salta");
+    decir(p.w, { rate: 0.55 });
+    const paso = Math.max(380, 1100 / spans.length);
+    spans.forEach((sp, k) => {
+      temporizadores.push(setTimeout(() => { spans.forEach(x => x.classList.remove("on")); sp.classList.add("on"); }, 250 + k * paso));
+    });
+    temporizadores.push(setTimeout(() => spans.forEach(x => x.classList.remove("on")), 250 + spans.length * paso + 200));
+  }
+
+  hero.onclick = pronunciar;
+  document.getElementById("oir").onclick = pronunciar;
+  if (p.snd) document.getElementById("sonido").onclick = () => { decir(p.snd, { rate: 0.8, pitch: 1.5 }); };
+  document.getElementById("listo").onclick = () => {
+    const n = sumarEstrella();
+    document.getElementById("n-est").textContent = n;
+    celebrar();
+    decir("¡Muy bien!", { rate: 0.85, pitch: 1.4 });
+  };
+  temporizadores.push(setTimeout(pronunciar, 300));
+}
+
+function celebrar() {
+  const caja = document.createElement("div");
+  caja.className = "estallido";
+  const formas = ["⭐", "✨", "🌟", "🎉"];
+  for (let k = 0; k < 14; k++) {
+    const e = document.createElement("i");
+    e.textContent = formas[k % formas.length];
+    const ang = (Math.PI * 2 * k) / 14;
+    const d = 120 + Math.random() * 140;
+    e.style.setProperty("--dx", Math.cos(ang) * d + "px");
+    e.style.setProperty("--dy", Math.sin(ang) * d + "px");
+    e.style.setProperty("--r", (Math.random() * 360 - 180) + "deg");
+    caja.appendChild(e);
+  }
+  document.body.appendChild(caja);
+  setTimeout(() => caja.remove(), 1300);
+}
+
+function irInicio() { if (location.hash !== "#/" && location.hash !== "") location.hash = "#/"; else vistaInicio(); }
+
+/* ---------- Rutas ---------- */
+function ruta() {
+  limpiarTemporizadores();
+  if (TTS) { try { TTS.cancel(); } catch (e) {} }
+  const partes = location.hash.replace(/^#\/?/, "").split("/");
+  if (partes[0] === "c") vistaCategoria(partes[1]);
+  else if (partes[0] === "w") vistaPalabra(partes[1], parseInt(partes[2], 10));
+  else vistaInicio();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", ruta);
+document.getElementById("cerrar-hoja").onclick = () => { document.getElementById("hoja").hidden = true; };
+document.getElementById("hoja").addEventListener("click", e => { if (e.target.id === "hoja") e.currentTarget.hidden = true; });
+ruta();
+</script>
+</body>
+</html>

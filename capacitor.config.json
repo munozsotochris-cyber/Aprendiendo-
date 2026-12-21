@@ -1,0 +1,9 @@
+{
+  "appId": "app.hablemos.ninos",
+  "appName": "Hablemos",
+  "webDir": "www",
+  "backgroundColor": "#BFE6FF",
+  "android": {
+    "allowMixedContent": false
+  }
+}
