@@ -358,6 +358,59 @@ body[data-fondo] { --f1: #3E9EFF; --f2: #CFEBFF; --h1: #8BE05A; --h2: #3DB24B; }
 .chispa-grande { height: min(42vh, 320px); }
 .chispa.habla { animation: habla .24s ease-in-out infinite alternate; }
 @keyframes habla { from { transform: scale(1) rotate(-2.5deg); } to { transform: scale(1.06) rotate(2.5deg); } }
+
+/* ===== Pestañas, dibujo, encaje, canciones ===== */
+#tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; display: flex; gap: 4px; justify-content: space-around;
+  padding: 8px max(10px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, #FFFFFF, #CFE3FA); border-top: 3px solid #fff; border-radius: 26px 26px 0 0; box-shadow: 0 -6px 14px rgba(20,48,122,.28); }
+#tabs[hidden] { display: none; }
+#tabs a { flex: 1; min-width: 0; display: grid; place-items: center; gap: 1px; padding: 6px 2px; border-radius: 18px; font-size: 1.5rem; line-height: 1.1; color: var(--azulo); }
+#tabs a span { font-size: .68rem; }
+#tabs a.on { background: linear-gradient(180deg, #FFE066, #FFB300); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 3px 0 rgba(20,48,122,.25); }
+body.con-tabs #app { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+
+.dibujo { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.papel { position: relative; flex: 1; min-height: 300px; background: #fff; border: 6px solid #fff; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 8px 0 rgba(20,48,122,.3), 0 14px 16px rgba(20,48,122,.2); }
+canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none; }
+.herr { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.hb { background: linear-gradient(180deg, #fff, #D3E7FF); border: 3px solid #fff; border-radius: 20px; min-width: 56px; height: 56px; display: grid; place-items: center; font-size: 1.6rem; padding: 0 8px; box-shadow: 0 4px 0 rgba(20,48,122,.3); }
+.hb:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(20,48,122,.3); }
+.hb.on { background: linear-gradient(180deg, #FFE066, #FFB300); }
+.tamanos { display: flex; gap: 6px; }
+.tamanos .hb { min-width: 50px; }
+.tamanos i { display: block; border-radius: 50%; background: var(--azulo); }
+.lapices { display: flex; gap: 6px; overflow-x: auto; padding: 16px 4px 6px; align-items: flex-end; scrollbar-width: none; scroll-snap-type: x proximity; }
+.lapices::-webkit-scrollbar { display: none; }
+.lapiz { position: relative; flex: 0 0 42px; height: 106px; background: none; padding: 0; transition: transform .12s ease; scroll-snap-align: center; }
+.lapiz::before { content: ""; position: absolute; left: 5px; right: 5px; top: 0; height: 28px; background: #F3D3A1; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lapiz::after { content: ""; position: absolute; left: 15px; right: 15px; top: 0; height: 12px; background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lapiz i { position: absolute; left: 5px; right: 5px; top: 27px; bottom: 0; border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg, rgba(255,255,255,.4), transparent 32%, rgba(0,0,0,.2)), var(--c); box-shadow: 0 3px 0 rgba(20,48,122,.3); }
+.lapiz.on { transform: translateY(-14px); }
+
+.huecos, .piezas { display: grid; grid-template-columns: repeat(var(--cols, 3), 92px); gap: 12px; justify-content: center; }
+.piezas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hueco { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 24px; background: rgba(20,48,122,.12); border: 4px dashed rgba(20,48,122,.35); font-size: 92px; }
+.hueco.lleno { border-style: solid; border-color: var(--pasto); background: rgba(55,185,43,.15); }
+.pieza { position: relative; z-index: 2; width: 92px; height: 92px; display: grid; place-items: center; background: none; padding: 0; font-size: 92px; touch-action: none; cursor: grab; }
+.pieza.arrastrando { z-index: 30; filter: drop-shadow(0 12px 8px rgba(20,48,122,.35)); }
+.hueco .fig { --col: rgba(20,48,122,.3) !important; box-shadow: none; filter: none; }
+.emo { font-size: 62px; line-height: 1; }
+.sombra { filter: brightness(0) opacity(.3); }
+.tablero-p { display: grid; gap: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 8px 0 rgba(20,48,122,.25); }
+.hp { opacity: .25; outline: 2px dashed rgba(20,48,122,.55); outline-offset: -2px; }
+.hp.lleno { opacity: 1; outline: none; }
+.piezas-p { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 100%; }
+.pz { position: relative; z-index: 2; padding: 0; border-radius: 10px; box-shadow: 0 5px 0 rgba(20,48,122,.35); touch-action: none; }
+.pz.arrastrando { z-index: 30; filter: drop-shadow(0 12px 8px rgba(20,48,122,.35)); }
+
+.cancion { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.letra { flex: 1; display: grid; gap: 10px; align-content: center; background: rgba(255,255,255,.9); border: 6px solid var(--c); border-radius: 36px; padding: 16px; box-shadow: 0 8px 0 rgba(20,48,122,.3); }
+.linea { margin: 0; text-align: center; font-size: 1.5rem; line-height: 1.25; padding: 8px 10px; border-radius: 22px; color: var(--azulo); transition: transform .15s ease, background .15s ease; }
+.linea.on { background: linear-gradient(180deg, #FFE066, #FFB300); transform: scale(1.05); }
+.cancion-wichi { display: grid; justify-items: center; }
+.cancion-wichi .chispa { height: 130px; }
 </style>
 </head>
 <body>
@@ -370,6 +423,13 @@ body[data-fondo] { --f1: #3E9EFF; --f2: #CFEBFF; --h1: #8BE05A; --h2: #3DB24B; }
     <path d="M0 112 C90 70 170 122 260 92 S360 72 400 100 L400 160 L0 160 Z" style="fill:var(--h2)"/>
   </svg>
 </div>
+<nav id="tabs" hidden aria-label="Secciones">
+  <a href="#/m" data-t="m">🏠<span>Inicio</span></a>
+  <a href="#/d" data-t="d">🎨<span>Dibujar</span></a>
+  <a href="#/s" data-t="s">🎵<span>Canciones</span></a>
+  <a href="#/j" data-t="j">🎮<span>Juegos</span></a>
+  <a href="#/p" data-t="p">🏆<span>Premios</span></a>
+</nav>
 <main id="app" aria-live="polite"></main>
 
 <div class="hoja" id="hoja" hidden>
@@ -1004,12 +1064,15 @@ function vistaJuegos() {
       <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas"><span class="e" aria-hidden="true">⭐</span><span class="n">Estrellas</span></a>
       <a class="cat" href="#/j/memoria" style="--c:var(--rosa)" aria-label="Memoria"><span class="e" aria-hidden="true">🃏</span><span class="n">Memoria</span></a>
       <a class="cat" href="#/j/encuentra" style="--c:var(--pasto)" aria-label="Encuentra"><span class="e" aria-hidden="true">🔍</span><span class="n">Encuentra</span></a>
+      <a class="cat" href="#/j/formas" style="--c:var(--sol)" aria-label="Encaja formas"><span class="e" aria-hidden="true">🔷</span><span class="n">Encaja formas</span></a>
+      <a class="cat" href="#/j/sombras" style="--c:var(--mar)" aria-label="Sombras"><span class="e" aria-hidden="true">🌓</span><span class="n">Sombras</span></a>
+      <a class="cat ancho" href="#/j/puzle" style="--c:var(--rosa)" aria-label="Rompecabezas"><span class="e" aria-hidden="true">🧩</span><span class="n">Rompecabezas</span></a>
       <a class="cat ancho" href="#/j/fuegos" style="--c:var(--uva)" aria-label="Fuegos artificiales"><span class="e" aria-hidden="true">🎆</span><span class="n">Fuegos artificiales</span></a>
     </nav>`;
   activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
@@ -1469,6 +1532,336 @@ function vistaPremios() {
   });
 }
 
+/* ---------- Dibujar ---------- */
+const COLORES_L = [
+  ["rojo", "#E53935"], ["naranja", "#FB8C00"], ["amarillo", "#FDD835"], ["limón", "#9CCC65"],
+  ["verde", "#43A047"], ["turquesa", "#00ACC1"], ["celeste", "#4FC3F7"], ["azul", "#1E88E5"],
+  ["azul oscuro", "#283593"], ["morado", "#8E24AA"], ["fucsia", "#E91E63"], ["rosado", "#F48FB1"],
+  ["durazno", "#FFCC80"], ["café", "#8D6E63"], ["gris", "#9E9E9E"], ["negro", "#212121"]
+];
+let trazos = [];
+let dibColor = 0, dibTam = 14, dibGoma = false;
+const ICONO_GOMA = `<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g transform="rotate(-35 20 20)"><rect x="5" y="12" width="30" height="16" rx="3.5" fill="#FF8FA3"/><rect x="5" y="12" width="12" height="16" rx="3.5" fill="#4DA3FF"/><rect x="5" y="12" width="30" height="16" rx="3.5" fill="none" stroke="#14307A" stroke-width="1.6"/></g></svg>`;
+
+function vistaDibujo() {
+  app.innerHTML = `
+    ${barraSuperior("#/m")}
+    <section class="dibujo">
+      <div class="papel" id="papel"><canvas class="lienzo" id="lienzo" aria-label="Hoja para dibujar"></canvas></div>
+      <div class="herr">
+        <button class="hb" id="deshacer" type="button" aria-label="Deshacer">↩️</button>
+        <button class="hb${dibGoma ? " on" : ""}" id="goma" type="button" aria-label="Goma">${ICONO_GOMA}</button>
+        <div class="tamanos" role="radiogroup" aria-label="Grosor">
+          ${[[6, "fino"], [14, "medio"], [28, "grueso"]].map(([t, n]) => `<button class="hb${dibTam === t ? " on" : ""}" type="button" data-t="${t}" aria-label="${n}"><i style="width:${Math.max(8, t * .8)}px;height:${Math.max(8, t * .8)}px"></i></button>`).join("")}
+        </div>
+        <button class="hb" id="limpiar" type="button" aria-label="Hoja nueva">🗑️</button>
+      </div>
+      <div class="lapices" id="lapices" role="radiogroup" aria-label="Lápices de colores">
+        ${COLORES_L.map(([n, c], i) => `<button class="lapiz${!dibGoma && i === dibColor ? " on" : ""}" type="button" data-i="${i}" style="--c:${c}" aria-label="${n}"><i></i></button>`).join("")}
+      </div>
+    </section>`;
+  const papel = document.getElementById("papel"), cv = document.getElementById("lienzo");
+  const ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let actual = null, hechos = 0, premiado = false;
+
+  function seg(t, a, b) {
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = t.s;
+    if (t.e) { ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000"; } else ctx.strokeStyle = t.c;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore();
+  }
+  function trazar(t) {
+    const p = t.p;
+    if (p.length === 1) { seg(t, p[0], [p[0][0] + 0.01, p[0][1]]); return; }
+    for (let i = 1; i < p.length; i++) seg(t, p[i - 1], p[i]);
+  }
+  function redibujar() { ctx.clearRect(0, 0, cv.width, cv.height); trazos.forEach(trazar); }
+  function ajustar() {
+    const r = papel.getBoundingClientRect();
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    cv.style.width = r.width + "px"; cv.style.height = r.height + "px";
+    redibujar();
+  }
+  ajustar();
+
+  const punto = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  cv.addEventListener("pointerdown", ev => {
+    ev.preventDefault(); cv.setPointerCapture(ev.pointerId);
+    actual = { c: COLORES_L[dibColor][1], s: dibGoma ? dibTam * 2 : dibTam, e: dibGoma, p: [punto(ev)] };
+    trazos.push(actual); trazar(actual);
+  });
+  cv.addEventListener("pointermove", ev => {
+    if (!actual) return;
+    const a = actual.p[actual.p.length - 1], b = punto(ev);
+    actual.p.push(b); seg(actual, a, b);
+  });
+  const fin = () => {
+    if (!actual) return;
+    actual = null; hechos++;
+    if (hechos === 10 && !premiado) {
+      premiado = true; SFX.fanfarria(); celebrar(); darEstrella();
+      decir("¡Qué lindo dibujo!", { rate: 0.85, pitch: 1.4 });
+    }
+  };
+  cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
+
+  const lapices = [...document.querySelectorAll(".lapiz")], gomaB = document.getElementById("goma");
+  lapices.forEach(b => b.onclick = () => {
+    dibColor = parseInt(b.dataset.i, 10); dibGoma = false;
+    lapices.forEach(x => x.classList.toggle("on", x === b)); gomaB.classList.remove("on");
+    SFX.pop(); decir(COLORES_L[dibColor][0], { rate: 0.8, pitch: 1.4 });
+  });
+  gomaB.onclick = () => {
+    dibGoma = !dibGoma; gomaB.classList.toggle("on", dibGoma);
+    lapices.forEach(x => x.classList.toggle("on", !dibGoma && parseInt(x.dataset.i, 10) === dibColor));
+    if (dibGoma) decir("Goma", { rate: 0.8, pitch: 1.4 });
+  };
+  document.querySelectorAll(".tamanos .hb").forEach(b => b.onclick = () => {
+    dibTam = parseInt(b.dataset.t, 10);
+    document.querySelectorAll(".tamanos .hb").forEach(x => x.classList.toggle("on", x === b));
+  });
+  document.getElementById("deshacer").onclick = () => { trazos.pop(); redibujar(); SFX.pop(); };
+  document.getElementById("limpiar").onclick = () => { trazos.length = 0; redibujar(); SFX.pop(); decir("¡Hoja nueva!", { rate: 0.85, pitch: 1.4 }); };
+  limpiezas.push(() => { actual = null; });
+}
+
+/* ---------- Juegos de encaje ---------- */
+function arrastrar(el, alSoltar) {
+  let sx = 0, sy = 0, tx = 0, ty = 0, arr = false;
+  el.addEventListener("pointerdown", ev => {
+    if (el.dataset.listo) return;
+    ev.preventDefault(); el.setPointerCapture(ev.pointerId);
+    arr = true; sx = ev.clientX - tx; sy = ev.clientY - ty;
+    el.classList.add("arrastrando"); el.style.transition = "none";
+  });
+  el.addEventListener("pointermove", ev => {
+    if (!arr) return;
+    tx = ev.clientX - sx; ty = ev.clientY - sy;
+    el.style.transform = `translate(${tx}px,${ty}px)`;
+  });
+  const fin = () => {
+    if (!arr) return;
+    arr = false; el.classList.remove("arrastrando");
+    const r = alSoltar(el);
+    el.style.transition = "transform .25s ease";
+    if (r && r.ok) { tx += r.dx; ty += r.dy; el.style.transform = `translate(${tx}px,${ty}px)`; el.dataset.listo = "1"; }
+    else { tx = 0; ty = 0; el.style.transform = ""; }
+  };
+  el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
+}
+const centro = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+function juegoEncaje(area, generar) {
+  const nivel = leerNivel();
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0</div><div class="escenario" id="esc2"></div>`);
+  const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
+
+  function ronda() {
+    const g = generar(nivel);
+    let puestos = 0; marc.textContent = `0 / ${g.items.length}`;
+    esc.innerHTML = `<div class="preg">${g.titulo}</div>
+      <div class="huecos" style="--cols:${g.cols}">${barajar(g.items).map(it => `<div class="hueco" data-k="${it.k}">${it.hueco}</div>`).join("")}</div>
+      <div class="piezas">${barajar(g.items).map(it => `<button class="pieza" type="button" data-k="${it.k}" aria-label="${it.nombre}">${it.pieza}</button>`).join("")}</div>`;
+    decir(g.titulo, { rate: 0.8, pitch: 1.4 });
+    esc.querySelectorAll(".pieza").forEach(pz => arrastrar(pz, el => {
+      const c = centro(el);
+      const cerca = [...esc.querySelectorAll(".hueco:not(.lleno)")].find(hu => { const h2 = centro(hu); return Math.hypot(h2[0] - c[0], h2[1] - c[1]) < 56; });
+      if (!cerca) return null;
+      if (cerca.dataset.k !== el.dataset.k) { SFX.mal(); return null; }
+      const hc = centro(cerca);
+      cerca.classList.add("lleno"); puestos++; marc.textContent = `${puestos} / ${g.items.length}`;
+      SFX.ding(puestos - 1);
+      decir(g.items.find(i => i.k === el.dataset.k).nombre, { rate: 0.75, pitch: 1.4 });
+      if (puestos === g.items.length) {
+        temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Muy bien!", { rate: 0.85, pitch: 1.4 }); }, 900));
+        temporizadores.push(setTimeout(ronda, 3000));
+      }
+      return { ok: true, dx: hc[0] - c[0], dy: hc[1] - c[1] };
+    }));
+  }
+  ronda();
+}
+
+function juegoEncajaFormas(area) {
+  const FORMAS = [
+    ["circulo", "círculo", "#FF6B6B"], ["cuadrado", "cuadrado", "#4DB6FF"], ["triangulo", "triángulo", "#FFB300"],
+    ["estrella", "estrella", "#FF9F43"], ["rombo", "rombo", "#8E7DFF"], ["rectangulo", "rectángulo", "#3FBF7F"]
+  ];
+  juegoEncaje(area, nivel => {
+    const n = [3, 4, 6][nivel - 1];
+    const items = barajar(FORMAS).slice(0, n).map(([k, nombre, col]) => ({
+      k, nombre,
+      pieza: `<span class="fig f-${k}" style="--col:${col}"></span>`,
+      hueco: `<span class="fig f-${k}"></span>`
+    }));
+    return { titulo: "Encaja cada forma", items, cols: n === 4 ? 2 : 3 };
+  });
+}
+
+function juegoSombras(area) {
+  juegoEncaje(area, nivel => {
+    const n = [2, 3, 4][nivel - 1];
+    const items = barajar(banco()).slice(0, n).map(p => ({
+      k: p.e, nombre: p.w,
+      pieza: `<span class="emo">${p.e}</span>`,
+      hueco: `<span class="emo sombra">${p.e}</span>`
+    }));
+    return { titulo: "Encaja cada dibujo en su sombra", items, cols: n === 4 ? 2 : n };
+  });
+}
+
+function emojiUrl(e, w, h) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#BFE6FF"); g.addColorStop(1, "#FFE9A8");
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const s = Math.min(w, h) * 0.82;
+  x.font = `${s}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(e, w / 2, h / 2 + s * 0.06);
+  return c.toDataURL("image/png");
+}
+
+function juegoPuzle(area) {
+  const nivel = leerNivel();
+  const [cols, rows] = [[2, 2], [3, 2], [4, 2]][nivel - 1];
+  const total = cols * rows;
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${total}</div><div class="escenario" id="esc2"></div>`);
+  const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
+
+  function ronda() {
+    const p = aleatorio(banco());
+    const cell = Math.floor(Math.min(120, (area.clientWidth - 40) / cols));
+    const url = emojiUrl(p.e, cols * 200, rows * 200);
+    const pos = i => { const c = i % cols, r = Math.floor(i / cols); return `${cols > 1 ? c / (cols - 1) * 100 : 0}% ${rows > 1 ? r / (rows - 1) * 100 : 0}%`; };
+    const estilo = i => `width:${cell}px;height:${cell}px;background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${pos(i)};`;
+    const idx = Array.from({ length: total }, (_, i) => i);
+    let puestos = 0; marc.textContent = `0 / ${total}`;
+    esc.innerHTML = `<div class="preg">Arma el rompecabezas</div>
+      <div class="tablero-p" style="width:${cell * cols}px;height:${cell * rows}px;grid-template-columns:repeat(${cols},${cell}px);grid-template-rows:repeat(${rows},${cell}px)">
+        ${idx.map(i => `<div class="hp" data-k="${i}" style="${estilo(i)}"></div>`).join("")}</div>
+      <div class="piezas-p">${barajar(idx).map(i => `<button class="pz" type="button" data-k="${i}" aria-label="Pieza" style="${estilo(i)}"></button>`).join("")}</div>`;
+    decir("Arma el rompecabezas", { rate: 0.8, pitch: 1.4 });
+    esc.querySelectorAll(".pz").forEach(pz => arrastrar(pz, el => {
+      const c = centro(el);
+      const hu = esc.querySelector(`.hp[data-k="${el.dataset.k}"]`);
+      const hc = centro(hu);
+      if (Math.hypot(hc[0] - c[0], hc[1] - c[1]) >= Math.max(40, cell * 0.5)) return null;
+      hu.classList.add("lleno"); el.style.opacity = "1";
+      puestos++; marc.textContent = `${puestos} / ${total}`; SFX.ding(puestos - 1);
+      if (puestos === total) {
+        temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); decir(`${p.w}. ¡Muy bien!`, { rate: 0.8, pitch: 1.4 }); }, 700));
+        temporizadores.push(setTimeout(ronda, 3200));
+      }
+      return { ok: true, dx: hc[0] - c[0], dy: hc[1] - c[1] };
+    }));
+  }
+  ronda();
+}
+
+/* ---------- Canciones (letra y melodía propias) ---------- */
+const CANCIONES = [
+  { id: "dias", titulo: "Buenos días", emoji: "☀️", color: "--naranja", beat: 0.62, lineas: [
+    { t: "Buenos días, sol brillante", m: "E4 E4 G4 G4 A4 - G4 -", b: "C3" },
+    { t: "Hoy vamos a jugar", m: "A4 G4 E4 G4 A4 - - -", b: "A2" },
+    { t: "Con Wichi y con mis amigos", m: "G4 G4 A4 A4 C5 - A4 -", b: "C3" },
+    { t: "¡Vamos todos a cantar!", m: "A4 G4 E4 D4 C4 - - -", b: "C3" } ] },
+  { id: "colores", titulo: "Los colores", emoji: "🌈", color: "--rosa", beat: 0.62, lineas: [
+    { t: "Rojo como la manzana", m: "C4 E4 G4 G4 A4 - G4 -", b: "C3" },
+    { t: "Azul como el mar", m: "A4 G4 E4 G4 A4 - - -", b: "A2" },
+    { t: "Verde como el pasto", m: "G4 A4 C5 C5 A4 - G4 -", b: "C3" },
+    { t: "¡Todos los colores son bonitos!", m: "E4 G4 A4 G4 E4 D4 C4 -", b: "C3" } ] },
+  { id: "contar", titulo: "Contamos juntos", emoji: "🔢", color: "--mar", beat: 0.6, lineas: [
+    { t: "Uno, dos, tres, cuatro, cinco", m: "C4 D4 E4 G4 A4 - - -", b: "C3" },
+    { t: "Contamos sin parar", m: "A4 G4 E4 G4 E4 - - -", b: "A2" },
+    { t: "Seis, siete, ocho, nueve, diez", m: "A4 C5 A4 G4 E4 - D4 -", b: "C3" },
+    { t: "¡Qué bien sabemos contar!", m: "E4 G4 A4 G4 E4 D4 C4 -", b: "C3" } ] },
+  { id: "manos", titulo: "Lavo mis manos", emoji: "🧼", color: "--pasto", beat: 0.58, lineas: [
+    { t: "Agua y jabón, agua y jabón", m: "G4 G4 E4 E4 G4 G4 E4 -", b: "C3" },
+    { t: "Mis manitas limpias están", m: "A4 A4 G4 E4 G4 - - -", b: "A2" },
+    { t: "Froto, froto, enjuago, enjuago", m: "E4 G4 E4 G4 A4 G4 E4 -", b: "C3" },
+    { t: "¡Listas para jugar!", m: "A4 C5 A4 G4 E4 - - -", b: "C3" } ] },
+  { id: "luna", titulo: "Buenas noches", emoji: "🌙", color: "--uva", beat: 0.78, lineas: [
+    { t: "La luna ya salió", m: "E4 G4 A4 G4 E4 - - -", b: "C3" },
+    { t: "Las estrellas brillan ya", m: "G4 A4 C5 A4 G4 - E4 -", b: "C3" },
+    { t: "Cierro mis ojitos", m: "A4 G4 E4 D4 C4 - - -", b: "A2" },
+    { t: "Buenas noches, hasta mañana", m: "E4 D4 C4 D4 E4 G4 E4 -", b: "C3" } ] }
+];
+const NOTA_BASE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function midi(tok) { const m = /^([A-G])(#?)(\d)$/.exec(tok); return m ? 12 * (parseInt(m[3], 10) + 1) + NOTA_BASE[m[1]] + (m[2] ? 1 : 0) : null; }
+function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+let maestro = null;
+function notaSuave(f, t0, dur, vol = 0.22, tipo = "triangle") {
+  const a = audio(); if (!a || !maestro) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = tipo; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(maestro); o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function silenciarMusica() {
+  if (maestro) { try { maestro.gain.cancelScheduledValues(0); maestro.gain.value = 0; maestro.disconnect(); } catch (e) {} maestro = null; }
+}
+function tocarLinea(lin, t0, beat) {
+  const toks = lin.m.split(" ");
+  for (let i = 0; i < toks.length;) {
+    let len = 1; while (i + len < toks.length && toks[i + len] === "-") len++;
+    const mm = midi(toks[i]); if (mm != null) notaSuave(hz(mm), t0 + i * beat, len * beat * 0.95);
+    i += len;
+  }
+  const bb = midi(lin.b);
+  if (bb != null) { notaSuave(hz(bb), t0, beat * 3.8, 0.16, "sine"); notaSuave(hz(bb), t0 + beat * 4, beat * 3.8, 0.16, "sine"); }
+}
+
+function vistaCanciones() {
+  app.innerHTML = `
+    ${barraSuperior("#/m")}
+    <h1 class="titulo logo">${arcoiris("¡Canciones!")}</h1>
+    <nav class="grid-cat corto" aria-label="Canciones">
+      ${CANCIONES.map(c => `
+        <a class="cat${CANCIONES.length % 2 && c === CANCIONES[CANCIONES.length - 1] ? " ancho" : ""}" href="#/s/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.titulo}">
+          <span class="e" aria-hidden="true">${c.emoji}</span><span class="n">${c.titulo}</span>
+        </a>`).join("")}
+    </nav>`;
+}
+
+function vistaCancion(id) {
+  const c = CANCIONES.find(x => x.id === id);
+  if (!c) { location.hash = "#/s"; return; }
+  app.innerHTML = `
+    ${barraSuperior("#/s")}
+    <section class="cancion" style="--c:${colorVar(c.color)}">
+      <div class="letra" id="letra">${c.lineas.map((l, k) => `<p class="linea" data-k="${k}">${l.t}</p>`).join("")}</div>
+      <div class="acciones"><button class="acc solo" id="cantar" type="button">▶ Cantar</button></div>
+    </section>`;
+  const lineas = [...document.querySelectorAll(".linea")], boton = document.getElementById("cantar");
+  let sonando = false;
+  function parar() {
+    sonando = false; limpiarTemporizadores(); callarVoz(); silenciarMusica();
+    lineas.forEach(l => l.classList.remove("on")); boton.textContent = "▶ Cantar";
+  }
+  function cantar() {
+    const a = audio(); if (!a) return;
+    parar(); sonando = true; boton.textContent = "⏹ Parar";
+    maestro = a.createGain(); maestro.gain.value = 1; maestro.connect(a.destination);
+    const beat = c.beat, linea = beat * 8, t0 = a.currentTime + 0.4;
+    c.lineas.forEach((lin, k) => {
+      tocarLinea(lin, t0 + k * linea, beat);
+      temporizadores.push(setTimeout(() => {
+        lineas.forEach(l => l.classList.toggle("on", l === lineas[k]));
+        decir(lin.t, { rate: 0.6, pitch: 1.35 });
+      }, 400 + k * linea * 1000));
+    });
+    temporizadores.push(setTimeout(() => {
+      lineas.forEach(l => l.classList.remove("on")); sonando = false; boton.textContent = "▶ Cantar";
+      silenciarMusica(); SFX.fanfarria(); celebrar(); darEstrella();
+      decir("¡Qué linda canción!", { rate: 0.85, pitch: 1.4 });
+    }, 400 + c.lineas.length * linea * 1000 + 300));
+  }
+  boton.onclick = () => (sonando ? parar() : cantar());
+  limpiezas.push(() => { callarVoz(); silenciarMusica(); });
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -1483,6 +1876,8 @@ function ruta() {
   else if (t === "k") fondo = "cuentos";
   else if (t === "a") fondo = "aprender";
   else if (t === "p") fondo = "premios";
+  else if (t === "d") fondo = "dibujo";
+  else if (t === "s") fondo = "canciones";
   else if (t === "m") fondo = "menu";
   document.body.dataset.fondo = fondo;
   if (t) { try { localStorage.setItem(CLAVE_U, location.hash); } catch (e) {} }
@@ -1492,8 +1887,14 @@ function ruta() {
   else if (t === "k") { if (partes[1]) vistaCuento(partes[1], parseInt(partes[2] || "0", 10)); else vistaCuentos(); }
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
+  else if (t === "d") vistaDibujo();
+  else if (t === "s") { if (partes[1]) vistaCancion(partes[1]); else vistaCanciones(); }
   else if (t === "m") vistaInicio();
   else vistaPortada();
+  const tab = (t === "m" || t === "c" || t === "a" || (t === "k" && !partes[1])) ? "m" : t === "d" ? "d" : t === "s" ? "s" : (t === "j" && !partes[1]) ? "j" : t === "p" ? "p" : null;
+  const barra = document.getElementById("tabs");
+  barra.hidden = !tab; document.body.classList.toggle("con-tabs", !!tab);
+  barra.querySelectorAll("a").forEach(x => x.classList.toggle("on", x.dataset.t === tab));
   animarWichi();
   window.scrollTo(0, 0);
 }
