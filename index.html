@@ -411,6 +411,9 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
 .linea.on { background: linear-gradient(180deg, #FFE066, #FFB300); transform: scale(1.05); }
 .cancion-wichi { display: grid; justify-items: center; }
 .cancion-wichi .chispa { height: 130px; }
+.voces { display: grid; gap: 8px; margin: 0 0 16px; }
+.voces select { width: 100%; min-height: 48px; border-radius: 14px; border: 2px solid var(--tinta); font-size: 1rem; padding: 0 10px; background: #fff; color: var(--tinta); }
+.voces button { min-height: 48px; border-radius: 999px; background: #FFB300; color: var(--tinta); font-size: 1.05rem; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -442,6 +445,11 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
       <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
       <li>La app funciona sin internet y no recoge ningún dato.</li>
     </ul>
+    <div class="voces" id="voces" hidden>
+      <label for="sel-voz"><b>Voz de Wichi</b> (elija la que suene más suave)</label>
+      <select id="sel-voz"></select>
+      <button id="probar-voz" type="button">🔊 Probar voz</button>
+    </div>
     <button class="cerrar" id="cerrar-hoja" type="button">Cerrar</button>
   </div>
 </div>
@@ -737,15 +745,62 @@ const norm = x => String(x).replace("_", "-");
 let voz = null;
 let idioma = "es-CL";
 
+const CLAVE_V = "hablemos.voz";
+let vocesN = [], vozN = -1;
+const BUENAS = /natural|neural|network|wavenet|google|paulina|monica|m[óo]nica|sabina|dalia|lupe|female|mujer|salome|catalina|elena|helena|marisol|luciana|lucia|isabela/i;
+const leerVozGuardada = () => { try { return localStorage.getItem(CLAVE_V); } catch (e) { return null; } };
+function puntuar(v) {
+  let s = 0; const n = (v.name || "") + " " + (v.voiceURI || "");
+  if (/^es/i.test(norm(v.lang || ""))) s += 10; else return -1;
+  if (BUENAS.test(n)) s += 5;
+  if (/male\b|hombre|jorge|diego|pablo|carlos|enrique/i.test(n) && !/female/i.test(n)) s -= 4;
+  if (/es-(CL|419|US|MX|AR)/i.test(norm(v.lang))) s += 2;
+  return s;
+}
 function elegirVoz() {
   if (!TTS) return;
   const v = TTS.getVoices();
+  const g = leerVozGuardada();
+  const gv = g && v.find(x => (x.voiceURI || x.name) === g);
+  if (gv) { voz = gv; return; }
+  const mejor = v.map(x => [puntuar(x), x]).filter(a => a[0] >= 0).sort((a, b) => b[0] - a[0])[0];
+  if (mejor) { voz = mejor[1]; return; }
   for (const p of PREFERIDOS) { const f = v.find(x => x.lang && norm(x.lang) === p); if (f) { voz = f; return; } }
   voz = v.find(x => x.lang && x.lang.toLowerCase().startsWith("es")) || null;
 }
 if (TTS) { elegirVoz(); TTS.addEventListener && TTS.addEventListener("voiceschanged", elegirVoz); }
 
+function cargarVocesNativas() {
+  if (!NATIVA || !NATIVA.getSupportedVoices) return;
+  NATIVA.getSupportedVoices().then(r => {
+    const l = ((r && r.voices) || []).map((v, i) => ({ ...v, i })).filter(v => puntuar(v) >= 0);
+    vocesN = l.sort((a, b) => puntuar(b) - puntuar(a));
+    const g = leerVozGuardada();
+    const f = vocesN.find(v => v.voiceURI === g) || vocesN[0];
+    if (f) { vozN = f.i; if (f.lang) idioma = norm(f.lang); }
+  }).catch(() => {});
+}
+function listaVoces() {
+  if (NATIVA) return vocesN.map(v => ({ id: v.voiceURI, nombre: v.name || v.voiceURI, sel: v.i === vozN }));
+  if (!TTS) return [];
+  return TTS.getVoices().filter(v => puntuar(v) >= 0).sort((a, b) => puntuar(b) - puntuar(a)).map(v => ({ id: v.voiceURI || v.name, nombre: v.name + " (" + v.lang + ")", sel: voz === v }));
+}
+function elegirVozPorId(id) {
+  try { localStorage.setItem(CLAVE_V, id); } catch (e) {}
+  if (NATIVA) { const f = vocesN.find(v => v.voiceURI === id); if (f) { vozN = f.i; if (f.lang) idioma = norm(f.lang); } }
+  else if (TTS) { const f = TTS.getVoices().find(v => (v.voiceURI || v.name) === id); if (f) voz = f; }
+}
+function prepararSelectorVoz() {
+  const caja = document.getElementById("voces"), sel = document.getElementById("sel-voz");
+  const l = listaVoces();
+  caja.hidden = l.length < 1;
+  sel.innerHTML = l.map(v => `<option value="${v.id}"${v.sel ? " selected" : ""}>${v.nombre}</option>`).join("");
+  sel.onchange = () => { elegirVozPorId(sel.value); decir("Hola, soy Wichi. ¿Jugamos?"); };
+  document.getElementById("probar-voz").onclick = () => decir("Hola, soy Wichi. ¡Vamos a jugar juntos!");
+}
+
 if (NATIVA) {
+  cargarVocesNativas();
   try {
     NATIVA.getSupportedLanguages().then(r => {
       const l = ((r && r.languages) || []).map(norm);
@@ -775,14 +830,21 @@ function moverBoca(texto, rate) {
   tBoca = setTimeout(() => document.querySelectorAll(".chispa").forEach(c => c.classList.remove("habla")), ms);
 }
 
+function suavizar(rate, pitch) {
+  // Ritmo y tono más naturales: menos agudo y sin arrastrar las palabras.
+  const r = rate < 0.5 ? rate : Math.min(0.95, 0.78 + (rate - 0.6) * 0.5);
+  const p = 1 + (Math.min(pitch, 1.5) - 1) * 0.35;
+  return [r, p];
+}
 function decir(texto, { rate = 0.7, pitch = 1.2 } = {}) {
-  texto = String(texto).replace(/Wichi/g, "Güichi");
+  texto = String(texto).replace(/Wichi/g, "Güichi").replace(/([!?])\s*/g, "$1 ").replace(/\.\s*/g, ". ");
+  [rate, pitch] = suavizar(rate, pitch);
   moverBoca(texto, rate);
   if (NATIVA) {
     Promise.resolve()
       .then(() => NATIVA.stop())
       .catch(() => {})
-      .then(() => NATIVA.speak({ text: texto, lang: idioma, rate, pitch, volume: 1.0, category: "ambient" }))
+      .then(() => NATIVA.speak(Object.assign({ text: texto, lang: idioma, rate, pitch, volume: 1.0, category: "ambient" }, vozN >= 0 ? { voice: vozN } : {})))
       .catch(() => decirWeb(texto, rate, pitch));
     return;
   }
@@ -860,7 +922,7 @@ function vistaPortada() {
     </section>`;
   const burb = document.getElementById("burb");
   const decirBurbuja = (t, o) => { burb.textContent = t; decir(t, o || { rate: 0.8, pitch: 1.4 }); };
-  document.getElementById("abrir-hoja").onclick = () => { document.getElementById("hoja").hidden = false; };
+  document.getElementById("abrir-hoja").onclick = () => { prepararSelectorVoz(); document.getElementById("hoja").hidden = false; };
   document.getElementById("jugar").onclick = () => { decir("¡Vamos a jugar!", { rate: 0.8, pitch: 1.4 }); location.hash = "#/m"; };
   document.getElementById("guardar").onclick = () => {
     const ok = guardarProgreso();
@@ -910,7 +972,7 @@ function vistaInicio() {
         <span class="e" aria-hidden="true">🎈</span><span class="n">Juegos</span>
       </a>
     </nav>`;
-  document.getElementById("abrir-hoja").onclick = () => { document.getElementById("hoja").hidden = false; };
+  document.getElementById("abrir-hoja").onclick = () => { prepararSelectorVoz(); document.getElementById("hoja").hidden = false; };
   document.getElementById("guardar-m").onclick = () => {
     const ok = guardarProgreso();
     decir(ok ? "¡Guardado!" : "No pude guardar", { rate: 0.8, pitch: 1.4 });
