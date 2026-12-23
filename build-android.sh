@@ -12,6 +12,9 @@ npx cap add android
 # Pantalla siempre vertical
 sed -i 's|android:name=".MainActivity"|&\n            android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
 
+# Permiso de micrófono (grabar voces y juego «Hazme ruido»)
+sed -i 's|</manifest>|    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
+
 # Ícono de la app: Wichi (mascota.png). Si falta el archivo, se usa el ícono de respaldo.
 RES=android/app/src/main/res
 TMP="$(mktemp -d)"

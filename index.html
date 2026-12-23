@@ -484,7 +484,31 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
 .chispa, .chispa.habla, .chispa.sonrie.habla { animation: none; }
 .chispa.sonrie { animation: brinco .6s ease 1; }
 .chispa.salta, .chispa.sonrie.salta, .chispa.habla.salta { animation: wi-salto .8s cubic-bezier(.3,.7,.4,1) 1; }
+
+/* ===== Voz grabada, micrófono, clave e informe ===== */
+.medidor { height: 26px; border-radius: 999px; background: rgba(255,255,255,.7); border: 4px solid #fff; overflow: hidden; box-shadow: inset 0 3px 0 rgba(20,48,122,.2); }
+.medidor i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #37B92B, #FFC400, #F23B55); transition: width .08s linear; }
+.pin .panel { text-align: center; display: grid; gap: 12px; max-width: 340px; margin: 0 auto 16px; }
+.pin .puntos { display: flex; gap: 14px; justify-content: center; min-height: 28px; }
+.pin .puntos i { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--tinta); }
+.pin .puntos i.on { background: var(--tinta); }
+.pin .teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin .teclas button { min-height: 58px; border-radius: 18px; font-size: 1.5rem; font-weight: 800; background: #E6EEFA; color: var(--tinta); }
+.pin .msg { min-height: 1.3em; margin: 0; font-weight: 700; color: #A01030; }
+.pin .peq { font-size: .78rem; opacity: .75; margin: 0; }
+.rep { display: grid; gap: 12px; }
+.rep .tarjeta { background: rgba(255,255,255,.95); border: 4px solid #fff; border-radius: 24px; padding: 12px 14px; box-shadow: 0 5px 0 rgba(20,48,122,.25); color: var(--azulo); }
+.rep h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.rep .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.rep .cifras b { display: block; font-size: 1.7rem; line-height: 1.1; }
+.rep .cifras span { font-size: .72rem; }
+.rep .fila-b { display: grid; grid-template-columns: 74px 1fr 34px; gap: 8px; align-items: center; font-size: .85rem; }
+.rep .fila-b .bar { height: 14px; border-radius: 999px; background: #E6EEFA; overflow: hidden; }
+.rep .fila-b .bar i { display: block; height: 100%; background: var(--mar); border-radius: 999px; }
+.rep textarea { width: 100%; min-height: 150px; border-radius: 12px; border: 2px solid var(--tinta); padding: 8px; font-size: .85rem; font-family: inherit; color: var(--tinta); background: #fff; }
+.rep .btns { display: flex; gap: 8px; flex-wrap: wrap; }
 </style>
+
 </head>
 <body>
 <div id="fondo" aria-hidden="true">
@@ -514,13 +538,14 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
       <li>Celebre cualquier intento, aunque suene distinto. Pulse «¡Lo dije!» para dar la estrella.</li>
       <li>Bastan sesiones de 5 a 10 minutos, acompañadas.</li>
       <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
-      <li>La app funciona sin internet y no recoge ningún dato.</li>
+      <li>La app funciona sin internet y no envía nada a ningún lado. El micrófono solo se usa en el juego «Hazme ruido» y al grabar voces; no se guarda nada salvo las voces que usted grabe.</li>
     </ul>
     <div class="voces" id="voces" hidden>
       <label for="sel-voz"><b>Voz de Wichi</b> (elija la que suene más suave)</label>
       <select id="sel-voz"></select>
       <button id="probar-voz" type="button">🔊 Probar voz</button>
     </div>
+    <button class="btn-ed" id="abrir-informe" type="button" style="width:100%;margin-bottom:10px">📊 Informe para adultos</button>
     <button class="cerrar" id="cerrar-hoja" type="button">Cerrar</button>
   </div>
 </div>
@@ -922,7 +947,9 @@ function decir(texto, { rate = 0.7, pitch = 1.2 } = {}) {
   decirWeb(texto, rate, pitch);
 }
 
+let audioAct = null;
 function callarVoz() {
+  try { if (audioAct) audioAct.pause(); } catch (e) {}
   clearTimeout(tBoca);
   document.querySelectorAll(".chispa").forEach(c => c.classList.remove("habla"));
   if (NATIVA) { try { Promise.resolve(NATIVA.stop()).catch(() => {}); } catch (e) {} }
@@ -1301,12 +1328,13 @@ function vistaJuegos() {
       <a class="cat" href="#/j/formas" style="--c:var(--sol)" aria-label="Encaja formas"><span class="e" aria-hidden="true">🔷</span><span class="n">Encaja formas</span></a>
       <a class="cat" href="#/j/sombras" style="--c:var(--mar)" aria-label="Sombras"><span class="e" aria-hidden="true">🌓</span><span class="n">Sombras</span></a>
       <a class="cat ancho" href="#/j/puzle" style="--c:var(--rosa)" aria-label="Rompecabezas"><span class="e" aria-hidden="true">🧩</span><span class="n">Rompecabezas</span></a>
+      <a class="cat ancho" href="#/j/voz" style="--c:var(--coral)" aria-label="Hazme ruido"><span class="e" aria-hidden="true">🎤</span><span class="n">Hazme ruido</span></a>
       <a class="cat ancho" href="#/j/fuegos" style="--c:var(--uva)" aria-label="Fuegos artificiales"><span class="e" aria-hidden="true">🎆</span><span class="n">Fuegos artificiales</span></a>
     </nav>`;
   activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
@@ -2097,6 +2125,113 @@ function vistaCancion(id) {
   limpiezas.push(() => { callarVoz(); silenciarMusica(); });
 }
 
+/* ---------- Registro de uso (para el informe) ---------- */
+const CLAVE_R = "hablemos.reg";
+function leerReg() { try { return JSON.parse(localStorage.getItem(CLAVE_R) || "[]"); } catch (e) { return []; } }
+function registrar(k, n) {
+  try {
+    const a = leerReg(); a.push({ t: Date.now(), k, n: n || "" });
+    if (a.length > 3000) a.splice(0, a.length - 3000);
+    localStorage.setItem(CLAVE_R, JSON.stringify(a));
+  } catch (e) { /* sin espacio: se ignora */ }
+}
+
+/* ---------- Clave de adultos ---------- */
+const CLAVE_PIN = "hablemos.pin";
+let adultoHasta = 0;
+const hashPin = p => btoa("hablemos|" + p);
+const hayPin = () => { try { return !!localStorage.getItem(CLAVE_PIN); } catch (e) { return false; } };
+const adultoOk = () => !hayPin() || Date.now() < adultoHasta;
+function tecladoPin({ titulo, sub, largo = 4, alCompletar, alCancelar }) {
+  const div = document.createElement("div");
+  div.className = "hoja pin";
+  div.innerHTML = `<div class="panel" role="dialog" aria-label="${esc(titulo)}">
+    <h2>${esc(titulo)}</h2>
+    <p class="peq">${esc(sub || "")}</p>
+    <div class="puntos" aria-hidden="true">${"<i></i>".repeat(largo)}</div>
+    <p class="msg" aria-live="polite"></p>
+    <div class="teclas">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join("")}
+      <button type="button" data-n="x" aria-label="Borrar">⌫</button><button type="button" data-n="0">0</button><button type="button" data-n="c" aria-label="Cancelar">✖</button></div>
+    </div>`;
+  document.body.appendChild(div);
+  let val = "";
+  const pts = [...div.querySelectorAll(".puntos i")], msg = div.querySelector(".msg");
+  const pintar = () => pts.forEach((p, i) => p.classList.toggle("on", i < val.length));
+  const cerrar = () => div.remove();
+  div.querySelectorAll(".teclas button").forEach(b => b.onclick = () => {
+    const n = b.dataset.n;
+    if (n === "c") { cerrar(); alCancelar && alCancelar(); return; }
+    if (n === "x") val = val.slice(0, -1);
+    else if (val.length < largo) val += n;
+    pintar();
+    if (val.length === largo) {
+      const r = alCompletar(val);
+      if (r === true) cerrar();
+      else { msg.textContent = r || ""; val = ""; setTimeout(pintar, 250); }
+    }
+  });
+  return div;
+}
+function crearPin(alOk) {
+  let primero = null;
+  const d = tecladoPin({ titulo: "Crear clave", sub: "4 números. Evita que el niño cambie fotos o vea el informe.", alCompletar: v => {
+    if (!primero) { primero = v; d.querySelector("h2").textContent = "Repita la clave"; return "Repítala para confirmar"; }
+    if (v !== primero) { primero = null; d.querySelector("h2").textContent = "Crear clave"; return "No coincide. Empiece de nuevo."; }
+    try { localStorage.setItem(CLAVE_PIN, hashPin(v)); } catch (e) { return "No pude guardar la clave."; }
+    adultoHasta = Date.now() + 5 * 60000; alOk && alOk(); return true;
+  } });
+}
+function pedirPin(alOk, alCancelar) {
+  if (adultoOk()) { alOk(); return; }
+  tecladoPin({ titulo: "Clave de adultos", sub: "Si la olvidó, borre los datos de la app en Ajustes de Android (se pierden fotos, voces y registro).",
+    alCompletar: v => { let g = null; try { g = localStorage.getItem(CLAVE_PIN); } catch (e) {} if (hashPin(v) === g) { adultoHasta = Date.now() + 5 * 60000; setTimeout(alOk, 0); return true; } return "Clave incorrecta"; },
+    alCancelar });
+}
+
+/* ---------- Voces grabadas (guardadas en el teléfono) ---------- */
+const IDB = (() => {
+  let dbp = null;
+  const abrir = () => dbp || (dbp = new Promise((ok, mal) => {
+    try { const r = indexedDB.open("hablemos", 1); r.onupgradeneeded = () => r.result.createObjectStore("voz"); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); } catch (e) { mal(e); }
+  }));
+  const tx = (modo, fn) => abrir().then(db => new Promise((ok, mal) => {
+    const t = db.transaction("voz", modo); const r = fn(t.objectStore("voz"));
+    t.oncomplete = () => ok(r && r.result); t.onerror = () => mal(t.error);
+  }));
+  return { set: (k, v) => tx("readwrite", s => s.put(v, k)), get: k => tx("readonly", s => s.get(k)), del: k => tx("readwrite", s => s.delete(k)), keys: () => tx("readonly", s => s.getAllKeys()) };
+})();
+const AUDIOS = new Set();
+IDB.keys().then(k => (k || []).forEach(x => AUDIOS.add(x))).catch(() => {});
+function tocarBlob(b) {
+  try {
+    if (audioAct) audioAct.pause();
+    const u = URL.createObjectURL(b), a = new Audio(u); audioAct = a;
+    a.onended = () => URL.revokeObjectURL(u);
+    const p = a.play(); if (p && p.catch) p.catch(() => {});
+    return a;
+  } catch (e) { return null; }
+}
+async function hablarItem(it, texto, opts) {
+  if (AUDIOS.has(it.id)) {
+    try {
+      const b = await IDB.get(it.id);
+      if (b) { callarVoz(); moverBoca(it.n + " " + it.n, 0.8); tocarBlob(b); return; }
+    } catch (e) { /* si falla, habla la voz del teléfono */ }
+  }
+  decir(texto, opts);
+}
+async function grabarVoz() {
+  const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const mr = new MediaRecorder(st), partes = [];
+  mr.ondataavailable = e => { if (e.data && e.data.size) partes.push(e.data); };
+  const fin = new Promise(ok => { mr.onstop = () => { st.getTracks().forEach(t => t.stop()); ok(new Blob(partes, { type: mr.mimeType || "audio/webm" })); }; });
+  mr.start();
+  return { parar: () => { try { mr.stop(); } catch (e) {} return fin; } };
+}
+const errorMic = e => (e && (e.name === "NotAllowedError" || e.name === "SecurityError"))
+  ? "Falta el permiso del micrófono. Actívelo en Ajustes de Android > Aplicaciones > Hablemos > Permisos."
+  : "No pude usar el micrófono en este teléfono.";
+
 /* ---------- Personalización: fotos y textos propios ---------- */
 const CLAVE_P = "hablemos.pers";
 let PERS = (() => { try { const x = JSON.parse(localStorage.getItem(CLAVE_P) || "null"); if (x && x.fotos) return x; } catch (e) {} return { fotos: {}, etq: {}, extras: {}, ocultos: [] }; })();
@@ -2138,6 +2273,7 @@ function abrirEditor({ item, clave, conFrase, alGuardar }) {
   const nuevo = !item;
   const id = nuevo ? "x" + Date.now().toString(36) : item.id;
   let foto = nuevo ? null : item.foto, quitarFoto = false;
+  let audioNuevo = null, quitarAudio = false, grab = null, tGrab = null;
   const e = nuevo ? "⭐" : item.e;
   const div = document.createElement("div");
   div.className = "hoja editor";
@@ -2146,6 +2282,7 @@ function abrirEditor({ item, clave, conFrase, alGuardar }) {
       <div id="ed-prev"></div>
       <div class="fila"><button id="ed-elegir" type="button">📷 Elegir foto</button></div>
       <input id="ed-arch" type="file" accept="image/*" hidden>
+      <div class="fila"><button id="ed-rec" type="button">🎙️ Grabar voz</button><button id="ed-play" type="button" hidden>▶ Escuchar</button><button id="ed-delrec" type="button" hidden>Borrar voz</button></div>
       <label>Nombre<input id="ed-nom" type="text" maxlength="30" value="${nuevo ? "" : esc(item.n)}"></label>
       ${conFrase ? `<label>Lo que dice la app<input id="ed-frase" type="text" maxlength="60" value="${nuevo ? "" : esc(item.f)}"></label>` : ""}
       <p id="ed-msg" class="ayuda-ad" aria-live="polite"></p>
@@ -2159,18 +2296,38 @@ function abrirEditor({ item, clave, conFrase, alGuardar }) {
   const pintar = () => { $("#ed-prev").innerHTML = imagenDe({ foto: quitarFoto ? null : foto, e }); };
   pintar();
   $("#ed-elegir").onclick = () => $("#ed-arch").click();
+  const tieneAudio = () => !!audioNuevo || (!nuevo && AUDIOS.has(id) && !quitarAudio);
+  const pintarAudio = () => { $("#ed-play").hidden = !tieneAudio(); $("#ed-delrec").hidden = !tieneAudio(); if (!grab) $("#ed-rec").textContent = tieneAudio() ? "🎙️ Grabar otra vez" : "🎙️ Grabar voz"; };
+  pintarAudio();
+  async function pararGrab() {
+    clearInterval(tGrab);
+    if (!grab) return;
+    const g = grab; grab = null;
+    audioNuevo = await g.parar(); quitarAudio = false;
+    $("#ed-msg").textContent = "Voz grabada. Pulse Guardar."; pintarAudio();
+  }
+  $("#ed-rec").onclick = async () => {
+    if (grab) { pararGrab(); return; }
+    try { grab = await grabarVoz(); } catch (e) { grab = null; $("#ed-msg").textContent = errorMic(e); return; }
+    let s = 5; $("#ed-rec").textContent = "⏹ Detener (" + s + ")"; $("#ed-msg").textContent = "Hable cerca del teléfono…";
+    tGrab = setInterval(() => { s--; if (s <= 0) pararGrab(); else $("#ed-rec").textContent = "⏹ Detener (" + s + ")"; }, 1000);
+  };
+  $("#ed-play").onclick = async () => {
+    try { const b = audioNuevo || await IDB.get(id); if (b) tocarBlob(b); } catch (e) {}
+  };
+  $("#ed-delrec").onclick = () => { audioNuevo = null; quitarAudio = true; pintarAudio(); };
   $("#ed-arch").onchange = async ev => {
     const f = ev.target.files && ev.target.files[0]; if (!f) return;
     try { foto = await reducirFoto(f); quitarFoto = false; pintar(); $("#ed-msg").textContent = ""; }
     catch (x) { $("#ed-msg").textContent = "No pude leer esa foto. Prueba con otra."; }
   };
-  const cerrar = () => div.remove();
+  const cerrar = () => { clearInterval(tGrab); if (grab) { grab.parar(); grab = null; } if (audioAct) { try { audioAct.pause(); } catch (e) {} } div.remove(); };
   $("#ed-no").onclick = cerrar;
   div.addEventListener("click", ev => { if (ev.target === div) cerrar(); });
   if (!nuevo) {
     $("#ed-qf").onclick = () => { quitarFoto = true; pintar(); };
     $("#ed-del").onclick = () => {
-      if (item.extra) { PERS.extras[clave] = (PERS.extras[clave] || []).filter(x => x.id !== id); delete PERS.fotos[id]; delete PERS.etq[id]; }
+      if (item.extra) { PERS.extras[clave] = (PERS.extras[clave] || []).filter(x => x.id !== id); delete PERS.fotos[id]; delete PERS.etq[id]; IDB.del(id).catch(() => {}); AUDIOS.delete(id); }
       else PERS.ocultos.push(id);
       guardarPers(); cerrar(); alGuardar();
     };
@@ -2184,6 +2341,8 @@ function abrirEditor({ item, clave, conFrase, alGuardar }) {
     else PERS.etq[id] = { n: nom, f: fr };
     if (quitarFoto) delete PERS.fotos[id]; else if (foto) PERS.fotos[id] = foto;
     if (!guardarPers()) { PERS = JSON.parse(respaldo); $("#ed-msg").textContent = "No hay espacio para guardar. Quita alguna foto vieja."; return; }
+    if (audioNuevo) { IDB.set(id, audioNuevo).then(() => AUDIOS.add(id)).catch(() => {}); AUDIOS.add(id); }
+    else if (quitarAudio) { IDB.del(id).catch(() => {}); AUDIOS.delete(id); }
     cerrar(); alGuardar();
   };
 }
@@ -2231,7 +2390,7 @@ function vistaTablero() {
       SFX.pop();
       b.classList.add("dice"); setTimeout(() => b.classList.remove("dice"), 450);
       document.getElementById("dicho").innerHTML = `${imagenDe(it)}<span>${esc(it.f)}</span>`;
-      decir(it.f, { rate: 0.8, pitch: 1.2 });
+      registrar("tab", it.n); hablarItem(it, it.f, { rate: 0.8, pitch: 1.2 });
     });
     const ag = document.getElementById("agregar");
     if (ag) ag.onclick = () => abrirEditor({ item: null, clave: "tablero", conFrase: true, alGuardar: pintar });
@@ -2244,7 +2403,7 @@ function vistaTablero() {
     if (edit) {
       document.getElementById("listo").onclick = () => { edit = false; pintar(); };
       document.getElementById("rest").onclick = () => { PERS.ocultos = PERS.ocultos.filter(x => !x.startsWith("t-")); guardarPers(); pintar(); };
-    } else mantener(document.getElementById("editar"), () => { edit = true; pintar(); });
+    } else mantener(document.getElementById("editar"), () => pedirPin(() => { edit = true; pintar(); }));
   }
   pintar();
 }
@@ -2294,12 +2453,12 @@ function vistaRutina(id) {
       const i = parseInt(b.dataset.i, 10), it = lista[i];
       if (edit) { abrirEditor({ item: it, clave: "rut-" + r.id, conFrase: false, alGuardar: () => pintar(false) }); return; }
       if (i === hechos) {
-        hechos++; SFX.ding(i);
+        hechos++; SFX.ding(i); registrar("paso", it.n);
         if (hechos >= lista.length) {
-          if (!acabo) { acabo = true; temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Terminamos! ¡Muy bien!", { rate: 0.85, pitch: 1.3 }); }, 500)); }
+          if (!acabo) { acabo = true; registrar("rut", r.n); temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Terminamos! ¡Muy bien!", { rate: 0.85, pitch: 1.3 }); }, 500)); }
           pintar(false);
-        } else { pintar(false); decir("¡Muy bien! Ahora, " + lista[hechos].n, { rate: 0.85, pitch: 1.2 }); }
-      } else { SFX.pop(); decir(i < hechos ? it.n + ". Ya lo hicimos" : it.n, { rate: 0.85, pitch: 1.2 }); }
+        } else { pintar(false); hablarItem(lista[hechos], "¡Muy bien! Ahora, " + lista[hechos].n, { rate: 0.85, pitch: 1.2 }); }
+      } else { SFX.pop(); hablarItem(it, i < hechos ? it.n + ". Ya lo hicimos" : it.n, { rate: 0.85, pitch: 1.2 }); }
     });
     const ag = document.getElementById("agregar");
     if (ag) ag.onclick = () => abrirEditor({ item: null, clave: "rut-" + r.id, conFrase: false, alGuardar: () => pintar(false) });
@@ -2314,11 +2473,159 @@ function vistaRutina(id) {
       document.getElementById("rest").onclick = () => { PERS.ocultos = PERS.ocultos.filter(x => !x.startsWith("r-" + r.id + "-")); guardarPers(); pintar(false); };
     } else {
       document.getElementById("otra").onclick = () => { hechos = 0; acabo = false; pintar(true); };
-      mantener(document.getElementById("editar"), () => { edit = true; pintar(false); });
+      mantener(document.getElementById("editar"), () => pedirPin(() => { edit = true; pintar(false); }));
     }
     if (hablar && lista.length) decir("Rutina de " + r.n.toLowerCase() + ". Primero, " + lista[0].n, { rate: 0.85, pitch: 1.2 });
   }
   pintar(true);
+}
+
+/* ---------- Hazme ruido: Wichi celebra cualquier sonido ---------- */
+function juegoVoz(area) {
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0</div>
+    <div class="escenario" id="esc2">
+      <div class="preg">¡Haz ruido con Wichi!</div>
+      ${chispa("chispa-grande")}
+      <div class="medidor" aria-hidden="true"><i id="med"></i></div>
+      <button class="acc solo" id="mic-on" type="button">🎤 Empezar</button>
+      <p class="ayuda-ad" id="mic-msg" aria-live="polite">Habla, canta, ríe o grita. Wichi celebra cualquier sonido.</p>
+    </div>`);
+  const marc = document.getElementById("marc"), med = document.getElementById("med"), btn = document.getElementById("mic-on"), msg = document.getElementById("mic-msg");
+  let st = null, src = null, an = null, raf = 0, activo = false;
+  function parar() {
+    activo = false; cancelAnimationFrame(raf);
+    try { if (src) src.disconnect(); } catch (e) {}
+    if (st) st.getTracks().forEach(t => t.stop());
+    st = null; src = null; an = null;
+    if (document.body.contains(btn)) { btn.textContent = "🎤 Empezar"; med.style.width = "0"; }
+  }
+  limpiezas.push(parar);
+  btn.onclick = async () => {
+    if (activo) { parar(); msg.textContent = "Wichi descansa. Toca para volver a jugar."; return; }
+    const a = audio(); if (!a) return;
+    try {
+      st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
+    } catch (e) { msg.textContent = errorMic(e); return; }
+    if (a.resume) a.resume();
+    src = a.createMediaStreamSource(st); an = a.createAnalyser(); an.fftSize = 1024; src.connect(an);
+    activo = true; btn.textContent = "⏹ Parar"; msg.textContent = "Preparando el oído de Wichi… ¡silencio un momento!";
+    const buf = new Float32Array(an.fftSize);
+    const ini = performance.now();
+    let piso = 0, n = 0, desde = 0, pausa = 0, cuenta = 0, listo = false;
+    const lazo = now => {
+      if (!activo) return;
+      raf = requestAnimationFrame(lazo);
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      const rms = Math.sqrt(s / buf.length);
+      if (!listo) {
+        piso += rms; n++;
+        if (now - ini > 1000) { piso = n ? piso / n : 0.005; listo = true; msg.textContent = "¡Ahora! Haz ruido y mira a Wichi."; }
+        return;
+      }
+      const umbral = Math.max(piso * 3.5, 0.03);
+      med.style.width = Math.min(100, rms / (umbral * 3) * 100) + "%";
+      if (rms > umbral && now > pausa) {
+        if (!desde) desde = now;
+        if (now - desde > 120) {
+          desde = 0; pausa = now + 1600; cuenta++;
+          marc.textContent = cuenta; registrar("voz", "");
+          saltarWichi(); moverBoca("muy bien muy bien", 0.8); SFX.ding(cuenta % 6); celebrar();
+          if (cuenta % 5 === 0) { SFX.fanfarria(); darEstrella(); }
+        }
+      } else if (rms <= umbral) desde = 0;
+    };
+    raf = requestAnimationFrame(lazo);
+  };
+}
+
+/* ---------- Informe para adultos ---------- */
+const DIAS_S = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+const claveDia = t => { const d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+function calcularInforme() {
+  const reg = leerReg(), ahora = Date.now(), DIA = 86400000;
+  const ini = new Date(); ini.setHours(0, 0, 0, 0);
+  const hoy0 = ini.getTime();
+  const sem = reg.filter(x => x.t >= hoy0 - 6 * DIA), ant = reg.filter(x => x.t >= hoy0 - 13 * DIA && x.t < hoy0 - 6 * DIA);
+  const cnt = (l, k) => l.filter(x => x.k === k).length;
+  const top = {}; sem.filter(x => x.k === "tab").forEach(x => { top[x.n] = (top[x.n] || 0) + 1; });
+  const horas = {}; sem.filter(x => x.k === "tab").forEach(x => { const hh = new Date(x.t).getHours(); horas[hh] = (horas[hh] || 0) + 1; });
+  const dias = [];
+  for (let i = 6; i >= 0; i--) {
+    const t0 = hoy0 - i * DIA, d = new Date(t0), l = sem.filter(x => claveDia(x.t) === claveDia(t0));
+    dias.push({ nombre: DIAS_S[d.getDay()] + " " + d.getDate(), tab: cnt(l, "tab"), voz: cnt(l, "voz"), paso: cnt(l, "paso"), total: l.length });
+  }
+  const topL = Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const hp = Object.entries(horas).sort((a, b) => b[1] - a[1])[0];
+  return { sem, topL, dias, diasUso: dias.filter(d => d.total).length,
+    pedidos: cnt(sem, "tab"), pedidosAnt: cnt(ant, "tab"), sonidos: cnt(sem, "voz"), sonidosAnt: cnt(ant, "voz"),
+    pasos: cnt(sem, "paso"), rutinas: cnt(sem, "rut"), horaPico: hp ? hp[0] + ":00" : null, hay: reg.length > 0 };
+}
+function textoInforme(r) {
+  const L = ["Informe de Hablemos (últimos 7 días)", ""];
+  L.push("Días de uso: " + r.diasUso + " de 7");
+  L.push("Pedidos con el tablero: " + r.pedidos + " (semana anterior: " + r.pedidosAnt + ")");
+  if (r.topL.length) L.push("Lo que más pidió: " + r.topL.map(x => x[0] + " (" + x[1] + ")").join(", "));
+  if (r.horaPico) L.push("Hora con más pedidos: " + r.horaPico);
+  L.push("Sonidos hechos en «Hazme ruido»: " + r.sonidos + " (semana anterior: " + r.sonidosAnt + ")");
+  L.push("Pasos de rutina hechos: " + r.pasos + ", rutinas completas: " + r.rutinas);
+  L.push("", "Por día:");
+  r.dias.forEach(d => L.push("- " + d.nombre + ": " + d.tab + " pedidos, " + d.voz + " sonidos, " + d.paso + " pasos"));
+  L.push("", "Nota: son toques en la app, no una evaluación. Para eso consulte con su pediatra o fonoaudiólogo.");
+  return L.join("\n");
+}
+function vistaInforme() {
+  if (!adultoOk()) { pedirPin(vistaInforme, () => { location.hash = "#/m"; }); app.innerHTML = barraSuperior("#/m"); return; }
+  const r = calcularInforme(), max = Math.max(1, ...r.dias.map(d => d.total));
+  const dif = (a, b) => a === b ? "igual que antes" : (a > b ? "↑ " : "↓ ") + Math.abs(a - b) + " vs. semana anterior";
+  app.innerHTML = `
+    ${barraSuperior("#/m")}
+    <h1 class="titulo logo">${arcoiris("Informe")}</h1>
+    <div class="rep">
+      ${r.hay ? "" : `<div class="tarjeta">Aún no hay datos. Aparecerán cuando use el tablero, las rutinas o «Hazme ruido».</div>`}
+      <div class="tarjeta"><h2>Últimos 7 días</h2>
+        <div class="cifras">
+          <div><b>${r.pedidos}</b><span>pedidos con el tablero</span></div>
+          <div><b>${r.sonidos}</b><span>sonidos con el micrófono</span></div>
+          <div><b>${r.diasUso}/7</b><span>días de uso</span></div>
+        </div>
+        <p class="ayuda-ad">Pedidos: ${dif(r.pedidos, r.pedidosAnt)}. Sonidos: ${dif(r.sonidos, r.sonidosAnt)}.</p>
+      </div>
+      <div class="tarjeta"><h2>Por día</h2>
+        ${r.dias.map(d => `<div class="fila-b"><span>${d.nombre}</span><span class="bar"><i style="width:${Math.round(d.total / max * 100)}%"></i></span><b>${d.total}</b></div>`).join("")}
+      </div>
+      <div class="tarjeta"><h2>Lo que más pide</h2>
+        ${r.topL.length ? r.topL.map(([n, c]) => `<div class="fila-b"><span>${esc(n)}</span><span class="bar"><i style="width:${Math.round(c / r.topL[0][1] * 100)}%"></i></span><b>${c}</b></div>`).join("") : "Todavía no ha pedido nada."}
+        ${r.horaPico ? `<p class="ayuda-ad">Hora con más pedidos: ${r.horaPico}. Rutinas completas: ${r.rutinas}. Pasos hechos: ${r.pasos}.</p>` : ""}
+      </div>
+      <div class="tarjeta"><h2>Para llevar al profesional</h2>
+        <textarea id="inf-txt" readonly aria-label="Resumen">${esc(textoInforme(r))}</textarea>
+        <div class="btns"><button class="btn-ed" id="inf-copiar" type="button">📋 Copiar resumen</button></div>
+        <p class="ayuda-ad" id="inf-msg" aria-live="polite">Son toques en la app, no una evaluación del lenguaje.</p>
+      </div>
+      <div class="tarjeta"><h2>Ajustes de adultos</h2>
+        <div class="btns">
+          <button class="btn-ed" id="inf-pin" type="button">${hayPin() ? "🔑 Cambiar clave" : "🔑 Crear clave"}</button>
+          ${hayPin() ? `<button class="btn-ed" id="inf-nopin" type="button">Quitar clave</button>` : ""}
+          <button class="btn-ed" id="inf-borrar" type="button">🗑️ Borrar registro</button>
+        </div>
+        <p class="ayuda-ad" id="inf-msg2" aria-live="polite">${hayPin() ? "La clave protege el informe y la edición de fotos y voces." : "Con una clave, el niño no puede cambiar fotos ni ver el informe."}</p>
+      </div>
+    </div>`;
+  document.getElementById("inf-copiar").onclick = () => {
+    const ta = document.getElementById("inf-txt"), m = document.getElementById("inf-msg"), tx = ta.value;
+    const respaldo = () => { ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} m.textContent = ok ? "Copiado." : "Mantenga presionado el texto para copiarlo."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(() => { m.textContent = "Copiado."; }, respaldo); else respaldo();
+  };
+  document.getElementById("inf-pin").onclick = () => crearPin(vistaInforme);
+  const np = document.getElementById("inf-nopin");
+  if (np) np.onclick = () => { try { localStorage.removeItem(CLAVE_PIN); } catch (e) {} vistaInforme(); };
+  const bb = document.getElementById("inf-borrar");
+  bb.onclick = () => {
+    if (bb.dataset.seguro) { try { localStorage.removeItem(CLAVE_R); } catch (e) {} vistaInforme(); return; }
+    bb.dataset.seguro = "1"; bb.textContent = "¿Seguro? Toque otra vez";
+    document.getElementById("inf-msg2").textContent = "Se borrarán todos los datos del informe.";
+  };
 }
 
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
@@ -2339,7 +2646,7 @@ document.addEventListener("pointerdown", ev => {
 });
 setInterval(() => { if (!document.querySelector(".chispa.habla")) saltarWichi(); }, 9000);
 
-const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", sombras: "a las sombras", puzle: "al rompecabezas" };
+const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas" };
 function frasePantalla(t, partes) {
   switch (t) {
     case "m": return "¡Este es el menú! ¿Qué quieres hacer?";
@@ -2370,7 +2677,7 @@ function ruta() {
   else if (t === "p") fondo = "premios";
   else if (t === "d") fondo = "dibujo";
   else if (t === "s") fondo = "canciones";
-  else if (t === "m") fondo = "menu";
+  else if (t === "m" || t === "i") fondo = "menu";
   document.body.dataset.fondo = fondo;
   if (t) { try { localStorage.setItem(CLAVE_U, location.hash); } catch (e) {} }
   if (t === "c") vistaCategoria(partes[1]);
@@ -2380,6 +2687,7 @@ function ruta() {
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
+  else if (t === "i") vistaInforme();
   else if (t === "t") vistaTablero();
   else if (t === "r") { if (partes[1]) vistaRutina(partes[1]); else vistaRutinas(); }
   else if (t === "s") { if (partes[1]) vistaCancion(partes[1]); else vistaCanciones(); }
@@ -2400,6 +2708,7 @@ function ruta() {
 }
 window.addEventListener("hashchange", ruta);
 document.getElementById("cerrar-hoja").onclick = () => { document.getElementById("hoja").hidden = true; };
+document.getElementById("abrir-informe").onclick = () => { document.getElementById("hoja").hidden = true; location.hash = "#/i"; };
 document.getElementById("hoja").addEventListener("click", e => { if (e.target.id === "hoja") e.currentTarget.hidden = true; });
 ruta();
 </script>
