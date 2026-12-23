@@ -479,6 +479,11 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
   100% { transform: translateY(0) scale(1, 1); }
 }
 @media (prefers-reduced-motion: reduce) { .chispa, .chispa.sonrie, .chispa.habla, .chispa.salta { animation: none; } }
+
+/* Wichi real: el movimiento ahora sale de la malla; el CSS solo hace el salto */
+.chispa, .chispa.habla, .chispa.sonrie.habla { animation: none; }
+.chispa.sonrie { animation: brinco .6s ease 1; }
+.chispa.salta, .chispa.sonrie.salta, .chispa.habla.salta { animation: wi-salto .8s cubic-bezier(.3,.7,.4,1) 1; }
 </style>
 </head>
 <body>
@@ -964,8 +969,107 @@ function limpiar() {
 
 /* Wichi, la mascota de cuerpo completo: empieza seria, sonríe y saluda al abrir cada pantalla, y mueve la boca al hablar */
 function chispa(extra = "") {
-  return `<img class="chispa ${extra}" src="${MASCOTA}" alt="" aria-hidden="true" draggable="false">`;
+  const g = extra.indexOf("grande") >= 0;
+  return `<canvas class="chispa ${extra}" width="${g ? 540 : 270}" height="${g ? 565 : 283}" aria-hidden="true"></canvas>`;
 }
+/* ---------- Wichi con movimientos reales: malla WebGL sobre su ilustración ---------- */
+const Wichi = (() => {
+  const GW = 540, GH = 565, W = 490, H = 512;
+  const cv = document.createElement("canvas"); cv.width = GW; cv.height = GH;
+  let gl = null;
+  try { gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: true }); } catch (e) { gl = null; }
+  const img = new Image();
+  let listo = false, nIdx = 0, U = {};
+  const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const VS = `
+    attribute vec2 a_uv; uniform float u_t, u_talk, u_blink, u_wave; varying vec2 v_uv;
+    vec2 rot(vec2 p, vec2 c, float a) { float s = sin(a), k = cos(a); p -= c; return c + vec2(k * p.x - s * p.y, s * p.x + k * p.y); }
+    float sm(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
+    float blob(vec2 p, vec2 c, vec2 r) { return 1. - sm(.6, 1.1, length((p - c) / r)); }
+    void main() {
+      v_uv = a_uv;
+      vec2 o = a_uv * vec2(${W}., ${H}.);
+      vec2 p = o; float t = u_t;
+      p.y = ${H}. - (${H}. - p.y) * (1. + .01 * sin(t * 2.));
+      float wa = blob(o, vec2(95., 255.), vec2(105., 95.));
+      float wh = blob(o, vec2(270., 160.), vec2(235., 200.)) * (1. - wa);
+      float hr = sin(t * 1.6) * .035 + sin(t * .9 + 1.) * .02 + u_talk * sin(t * 9.) * .035;
+      p = mix(p, rot(p, vec2(260., 290.), hr), wh);
+      p.y -= wh * (1.5 * sin(t * 1.6) + u_talk * abs(sin(t * 9.)) * 5.);
+      float ar = sin(t * 2.6) * .07 + .03 + u_wave * sin(t * 7.) * .17;
+      p = mix(p, rot(p, vec2(150., 300.), ar), wa);
+      float wt = blob(o, vec2(425., 345.), vec2(80., 90.));
+      float ta = sin(t * 2.8) * .11 + u_wave * sin(t * 6.) * .09;
+      p = mix(p, rot(p, vec2(375., 405.), ta), wt);
+      float we1 = blob(o, vec2(190., 60.), vec2(55., 60.));
+      p = mix(p, rot(p, vec2(205., 110.), sin(t * 3.1) * .05 + u_wave * sin(t * 8.) * .06), we1 * (1. - wa));
+      float we2 = blob(o, vec2(405., 115.), vec2(50., 55.));
+      p = mix(p, rot(p, vec2(390., 150.), sin(t * 2.7 + 1.) * .05 + u_wave * sin(t * 8. + 1.) * .06), we2);
+      vec2 mc = vec2(242., 222.);
+      float wm = blob(o, mc, vec2(58., 42.));
+      p.y = mix(p.y, p.y + (o.y - mc.y) * .38 * u_talk * (.5 + .5 * sin(t * 14.)), wm);
+      vec2 ec = vec2(210., 148.);
+      float wb = blob(o, ec, vec2(42., 34.));
+      p.y = mix(p.y, ec.y + (p.y - ec.y) * (1. - .9 * u_blink), wb);
+      gl_Position = vec4(((p.x + ${((GW - W) / 2).toFixed(1)}) / ${GW}.) * 2. - 1., 1. - ((p.y + ${((GH - H) / 2).toFixed(1)}) / ${GH}.) * 2., 0., 1.);
+    }`;
+  const FS = `precision mediump float; uniform sampler2D u_tex; varying vec2 v_uv; void main() { gl_FragColor = texture2D(u_tex, v_uv); }`;
+
+  function iniciarGL() {
+    const mk = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
+    gl.useProgram(pr);
+    const N = 44, uv = [], idx = [];
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) uv.push(i / N, j / N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+    nIdx = idx.length;
+    const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "a_uv"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    ["u_t", "u_talk", "u_blink", "u_wave"].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.viewport(0, 0, GW, GH);
+  }
+  img.onload = () => { try { if (gl) iniciarGL(); } catch (e) { console.error("Wichi GL: " + e.message); gl = null; } listo = true; };
+  img.src = MASCOTA;
+
+  let talk = 0, wave = 0, blinkIni = 0, proxBlink = performance.now() + 2000, ult = 0;
+  function cuadro(now) {
+    requestAnimationFrame(cuadro);
+    if (!listo || document.hidden || now - ult < 33) return;
+    ult = now;
+    const cs = document.querySelectorAll("canvas.chispa");
+    if (!cs.length) return;
+    let habla = false, salta = false;
+    cs.forEach(c => { if (c.classList.contains("habla")) habla = true; if (c.classList.contains("salta")) salta = true; });
+    talk += ((habla ? 1 : 0) - talk) * 0.3;
+    wave += ((salta ? 1 : habla ? 0.35 : 0) - wave) * 0.12;
+    if (now > proxBlink) { blinkIni = now; proxBlink = now + 2200 + Math.random() * 3000; }
+    const bd = now - blinkIni, blink = bd < 170 ? Math.sin(Math.PI * bd / 170) : 0;
+    if (gl) {
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(U.u_t, quieto ? 0 : now / 1000); gl.uniform1f(U.u_talk, quieto ? 0 : talk);
+      gl.uniform1f(U.u_blink, quieto ? 0 : blink); gl.uniform1f(U.u_wave, quieto ? 0 : wave);
+      gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0);
+    }
+    cs.forEach(c => {
+      const x = c.getContext("2d");
+      x.clearRect(0, 0, c.width, c.height);
+      if (gl) x.drawImage(cv, 0, 0, c.width, c.height);
+      else { const k = c.width / GW; x.drawImage(img, (GW - W) / 2 * k, (GH - H) / 2 * k, W * k, H * k); }
+    });
+  }
+  requestAnimationFrame(cuadro);
+  return { activo: () => !!gl };
+})();
 function animarWichi(retraso = 350) {
   temporizadores.push(setTimeout(() => document.querySelectorAll(".chispa").forEach(c => c.classList.add("sonrie")), retraso));
 }
