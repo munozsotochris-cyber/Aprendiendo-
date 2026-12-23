@@ -455,6 +455,30 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
 .editor .fila button { flex: 1 1 140px; min-height: 48px; border-radius: 999px; font-weight: 800; font-size: 1rem; background: #E6EEFA; color: var(--tinta); }
 .editor .fila .ok { background: var(--tinta); color: #fff; }
 .editor .fila .mal { background: #FFE1E1; color: #A01030; }
+
+/* ===== Movimientos de Wichi ===== */
+.chispa { animation: wi-idle 3.8s ease-in-out infinite; transform-origin: 50% 92%; }
+.chispa.sonrie { animation: brinco .6s ease, wi-idle 3.8s ease-in-out .6s infinite; }
+.chispa.habla, .chispa.sonrie.habla { animation: wi-habla .5s ease-in-out infinite alternate; }
+.chispa.salta, .chispa.sonrie.salta, .chispa.habla.salta { animation: wi-salto .8s cubic-bezier(.3,.7,.4,1) 1; }
+@keyframes wi-idle {
+  0%, 100% { transform: translateY(0) rotate(-2deg) scale(1, 1); }
+  25% { transform: translateY(-3px) rotate(0deg) scale(1.01, .995); }
+  50% { transform: translateY(-5px) rotate(2deg) scale(1.02, 1.01); }
+  75% { transform: translateY(-2px) rotate(0deg) scale(1, .99); }
+}
+@keyframes wi-habla {
+  0% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
+  100% { transform: translateY(-6px) rotate(3deg) scale(1.04, .97); }
+}
+@keyframes wi-salto {
+  0% { transform: translateY(0) scale(1.08, .88); }
+  25% { transform: translateY(-22px) rotate(-8deg) scale(.96, 1.08); }
+  50% { transform: translateY(-30px) rotate(8deg) scale(1, 1.04); }
+  75% { transform: translateY(0) rotate(0deg) scale(1.08, .9); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .chispa, .chispa.sonrie, .chispa.habla, .chispa.salta { animation: none; } }
 </style>
 </head>
 <body>
@@ -1196,8 +1220,9 @@ function vistaJuego(id) {
   tel.innerHTML = `${chispa("chispa-grande")}<div>¡A jugar!</div>`;
   document.body.appendChild(tel);
   limpiezas.push(() => tel.remove());
-  decir("¡A jugar!", { rate: 0.8, pitch: 1.4 });
-  temporizadores.push(setTimeout(() => { tel.remove(); arrancar(area); }, 1500));
+  saltarWichi();
+  decir("Vamos a jugar " + (NOMBRE_JUEGO[id] || ""), { rate: 0.8, pitch: 1.2 });
+  temporizadores.push(setTimeout(() => { tel.remove(); arrancar(area); }, 1900));
 }
 
 function darEstrella() {
@@ -2187,7 +2212,7 @@ function vistaRutina(id) {
       document.getElementById("otra").onclick = () => { hechos = 0; acabo = false; pintar(true); };
       mantener(document.getElementById("editar"), () => { edit = true; pintar(false); });
     }
-    if (hablar && lista.length) decir("Primero, " + lista[0].n, { rate: 0.85, pitch: 1.2 });
+    if (hablar && lista.length) decir("Rutina de " + r.n.toLowerCase() + ". Primero, " + lista[0].n, { rate: 0.85, pitch: 1.2 });
   }
   pintar(true);
 }
@@ -2195,6 +2220,39 @@ function vistaRutina(id) {
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
+/* ---------- Wichi se mueve y anuncia a dónde vamos ---------- */
+function saltarWichi() {
+  document.querySelectorAll(".chispa").forEach(c => {
+    c.classList.remove("salta"); void c.offsetWidth; c.classList.add("salta");
+    setTimeout(() => c.classList.remove("salta"), 900);
+  });
+}
+document.addEventListener("pointerdown", ev => {
+  const c = ev.target.closest && ev.target.closest(".chispa");
+  if (!c || c.closest("#chispa-hola")) return;
+  saltarWichi(); SFX.pop();
+  decir(aleatorio(["¡Hola!", "¡Miau!", "¡Jugamos!", "¡Qué bien!"]), { rate: 0.85, pitch: 1.3 });
+});
+setInterval(() => { if (!document.querySelector(".chispa.habla")) saltarWichi(); }, 9000);
+
+const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", sombras: "a las sombras", puzle: "al rompecabezas" };
+function frasePantalla(t, partes) {
+  switch (t) {
+    case "m": return "¡Este es el menú! ¿Qué quieres hacer?";
+    case "c": { const c = CATEGORIAS.find(x => x.id === partes[1]); return c ? "Vamos a ver " + c.nombre.toLowerCase() : null; }
+    case "t": return "Vamos a pedir cosas. Toca un dibujo.";
+    case "r": return partes[1] ? null : "Vamos a ver nuestro día";
+    case "d": return "Vamos a dibujar. Elige un color.";
+    case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
+    case "j": return partes[1] ? null : "Vamos a jugar. Elige un juego.";
+    case "k": return partes[1] ? null : "Vamos a escuchar cuentos";
+    case "a": return "Vamos a contar y asociar objetos";
+    case "p": return "Vamos a ver mis premios";
+    default: return null;
+  }
+}
+let primeraRuta = true;
+
 function ruta() {
   limpiar();
   callarVoz();
@@ -2228,6 +2286,12 @@ function ruta() {
   barra.hidden = !tab; document.body.classList.toggle("con-tabs", !!tab);
   barra.querySelectorAll("a").forEach(x => x.classList.toggle("on", x.dataset.t === tab));
   animarWichi();
+  if (!primeraRuta) {
+    saltarWichi();
+    const frase = frasePantalla(t, partes);
+    if (frase) temporizadores.push(setTimeout(() => decir(frase, { rate: 0.8, pitch: 1.2 }), 250));
+  }
+  primeraRuta = false;
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", ruta);
