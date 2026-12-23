@@ -424,7 +424,7 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
 .btn-ed.on { background: linear-gradient(180deg,#FFE066,#FFB300); }
 .btn-ed.cargando::after { content: ""; position: absolute; left: 0; bottom: 0; height: 5px; background: var(--coral); animation: carga .7s linear forwards; }
 @keyframes carga { from { width: 0; } to { width: 100%; } }
-.tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tablero-pedir { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .tp { position: relative; display: grid; grid-template-rows: auto auto; gap: 6px; padding: 8px 6px 8px; border-radius: 26px; border: 4px solid #fff; text-align: center;
   background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 6px 0 rgba(20,48,122,.3); transition: transform .1s ease; }
 .tp:active, .tp.dice { transform: translateY(4px) scale(.97); box-shadow: 0 2px 0 rgba(20,48,122,.3); }
@@ -507,6 +507,15 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
 .rep .fila-b .bar i { display: block; height: 100%; background: var(--mar); border-radius: 999px; }
 .rep textarea { width: 100%; min-height: 150px; border-radius: 12px; border: 2px solid var(--tinta); padding: 8px; font-size: .85rem; font-family: inherit; color: var(--tinta); background: #fff; }
 .rep .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ===== Fotos propias en toda la app ===== */
+.foto-e { width: 1em; height: 1em; object-fit: cover; border-radius: .18em; display: inline-block; vertical-align: middle; box-shadow: 0 .04em 0 rgba(20,48,122,.25); }
+.cat .e .foto-e { border-radius: .22em; border: .04em solid #fff; }
+body.edit-fotos [data-fid] { position: relative; outline: 4px dashed #F23B55; outline-offset: -4px; }
+.badge-cam { position: absolute; right: 4px; top: 4px; z-index: 6; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 1.5rem; font-style: normal; box-shadow: 0 3px 0 rgba(20,48,122,.35); border: 3px solid #F23B55; }
+.banner-ed { position: fixed; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 25; display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #fff; border: 4px solid #F23B55; border-radius: 22px; padding: 8px 12px; box-shadow: 0 6px 0 rgba(20,48,122,.35); font-weight: 800; color: var(--azulo); font-size: .9rem; }
+.banner-ed button { min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--azulo); color: #fff; font-weight: 800; }
+.hero .foto-e { width: min(62vw, 240px); height: min(62vw, 240px); border-radius: 28px; }
 </style>
 
 </head>
@@ -545,6 +554,7 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
       <select id="sel-voz"></select>
       <button id="probar-voz" type="button">🔊 Probar voz</button>
     </div>
+    <button class="btn-ed" id="modo-fotos" type="button" style="width:100%;margin-bottom:10px">📷 Poner fotos propias en la app</button>
     <button class="btn-ed" id="abrir-informe" type="button" style="width:100%;margin-bottom:10px">📊 Informe para adultos</button>
     <button class="cerrar" id="cerrar-hoja" type="button">Cerrar</button>
   </div>
@@ -746,7 +756,13 @@ const PARES = [
   { a: "✏️", b: "📄", q: "¿Dónde dibujamos?" }
 ];
 
+const fotoDe = id => (PERS && PERS.fotos && PERS.fotos[id]) || null;
+const fid = (id, n, e) => `data-fid="${esc(id)}" data-fn="${esc(n || "")}" data-fe="${esc(e || "")}"`;
+const emoImg = (id, e) => { const f = id ? fotoDe(id) : null; return f ? `<img class="foto-e" src="${f}" alt="">` : e; };
+const emo = p => emoImg(p.id, p.e);
 function visual(p) {
+  const f = fotoDe(p.id);
+  if (f) return `<img class="foto-e" src="${f}" alt="">`;
   if (p.forma) return `<span class="fig f-${p.forma}${p.col === "#FFFFFF" ? " claro" : ""}" style="--col:${p.col || "#FF6B6B"}"></span>`;
   return p.e;
 }
@@ -1152,23 +1168,23 @@ function vistaInicio() {
     </div>
     <h1 class="titulo logo">${arcoiris("¡Hablemos!")}</h1>
     <nav class="grid-cat" aria-label="Categorías">
-      <a class="cat" href="#/t" style="--c:var(--mar)" aria-label="Pedir cosas"><span class="e" aria-hidden="true">💬</span><span class="n">Pedir cosas</span></a>
-      <a class="cat" href="#/r" style="--c:var(--naranja)" aria-label="Mi día"><span class="e" aria-hidden="true">📅</span><span class="n">Mi día</span></a>
+      <a class="cat" href="#/t" style="--c:var(--mar)" aria-label="Pedir cosas" ${fid("tile-t", "Pedir cosas", "💬")}><span class="e" aria-hidden="true">${emoImg("tile-t", "💬")}</span><span class="n">Pedir cosas</span></a>
+      <a class="cat" href="#/r" style="--c:var(--naranja)" aria-label="Mi día" ${fid("tile-r", "Mi día", "📅")}><span class="e" aria-hidden="true">${emoImg("tile-r", "📅")}</span><span class="n">Mi día</span></a>
       ${CATEGORIAS.map(c => `
-        <a class="cat${(CATEGORIAS.length % 2 && c === CATEGORIAS[CATEGORIAS.length - 1]) ? " ancho" : ""}" href="#/c/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.nombre}">
-          <span class="e" aria-hidden="true">${c.emoji}</span><span class="n">${c.nombre}</span>
+        <a class="cat${(CATEGORIAS.length % 2 && c === CATEGORIAS[CATEGORIAS.length - 1]) ? " ancho" : ""}" href="#/c/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.nombre}" ${fid("cat-" + c.id, c.nombre, c.emoji)}>
+          <span class="e" aria-hidden="true">${emoImg("cat-" + c.id, c.emoji)}</span><span class="n">${c.nombre}</span>
         </a>`).join("")}
-      <a class="cat ancho" href="#/p" style="--c:var(--sol)" aria-label="Mis premios">
-        <span class="e" aria-hidden="true">🏆</span><span class="n">Mis premios</span>
+      <a class="cat ancho" href="#/p" style="--c:var(--sol)" aria-label="Mis premios" ${fid("tile-p", "Mis premios", "🏆")}>
+        <span class="e" aria-hidden="true">${emoImg("tile-p", "🏆")}</span><span class="n">Mis premios</span>
       </a>
-      <a class="cat ancho" href="#/k" style="--c:var(--rosa)" aria-label="Cuentos interactivos">
-        <span class="e" aria-hidden="true">📚</span><span class="n">Cuentos interactivos</span>
+      <a class="cat ancho" href="#/k" style="--c:var(--rosa)" aria-label="Cuentos interactivos" ${fid("tile-k", "Cuentos interactivos", "📚")}>
+        <span class="e" aria-hidden="true">${emoImg("tile-k", "📚")}</span><span class="n">Cuentos interactivos</span>
       </a>
-      <a class="cat ancho" href="#/a" style="--c:var(--pasto)" aria-label="Contar y asociar objetos">
-        <span class="e" aria-hidden="true">🧩</span><span class="n">Contar y asociar objetos</span>
+      <a class="cat ancho" href="#/a" style="--c:var(--pasto)" aria-label="Contar y asociar objetos" ${fid("tile-a", "Contar y asociar objetos", "🧩")}>
+        <span class="e" aria-hidden="true">${emoImg("tile-a", "🧩")}</span><span class="n">Contar y asociar objetos</span>
       </a>
-      <a class="cat ancho" href="#/j" style="--c:var(--uva)" aria-label="Juegos">
-        <span class="e" aria-hidden="true">🎈</span><span class="n">Juegos</span>
+      <a class="cat ancho" href="#/j" style="--c:var(--uva)" aria-label="Juegos" ${fid("tile-j", "Juegos", "🎈")}>
+        <span class="e" aria-hidden="true">${emoImg("tile-j", "🎈")}</span><span class="n">Juegos</span>
       </a>
     </nav>`;
   document.getElementById("abrir-hoja").onclick = () => { prepararSelectorVoz(); document.getElementById("hoja").hidden = false; };
@@ -1189,7 +1205,7 @@ function vistaCategoria(id) {
       <span class="pill" aria-label="Estrellas">⭐ ${leerEstrellas()}</span>
     </div>
     <div class="grid-pal" style="--c:${colorVar(c.color)}">
-      ${c.palabras.map((p, i) => `<a class="pal" href="#/w/${c.id}/${i}" aria-label="${p.cap || p.w}">${p.big ? `<span class="big">${p.big}</span>` : visual(p)}</a>`).join("")}
+      ${c.palabras.map((p, i) => `<a class="pal" href="#/w/${c.id}/${i}" aria-label="${p.cap || p.w}" ${fid(p.id, p.cap || p.w, p.e || "")}>${p.big ? `<span class="big">${p.big}</span>` : visual(p)}</a>`).join("")}
     </div>`;
 }
 
@@ -1201,8 +1217,8 @@ function vistaPalabra(id, i) {
   const sig  = i < c.palabras.length - 1 ? `<a href="#/w/${c.id}/${i + 1}" aria-label="Siguiente">▶</a>` : `<span aria-hidden="true">▶</span>`;
   let hero;
   if (!p.big) hero = `<span class="e">${visual(p)}</span>`;
-  else if (p.n) hero = `<span class="big">${p.big}</span><span class="objs" id="objs">${Array.from({ length: p.n }, () => `<span>${p.e}</span>`).join("")}</span>`;
-  else hero = `<span class="big">${p.big}</span><span class="mini">${p.e}</span>`;
+  else if (p.n) hero = `<span class="big">${p.big}</span><span class="objs" id="objs">${Array.from({ length: p.n }, () => `<span>${emo(p)}</span>`).join("")}</span>`;
+  else hero = `<span class="big">${p.big}</span><span class="mini">${emo(p)}</span>`;
   const pie = p.s
     ? `<div class="silabas" id="sil" aria-label="${p.w}">${p.s.map(s => `<span>${s}</span>`).join("")}</div>`
     : `<div class="silabas cap" id="sil"><span>${p.cap}</span></div>`;
@@ -1213,7 +1229,7 @@ function vistaPalabra(id, i) {
       <span class="pill" aria-label="Estrellas">⭐ <b id="n-est">${leerEstrellas()}</b></span>
     </div>
     <section class="palabra" style="--c:${colorVar(c.color)}">
-      <button class="hero" id="hero" type="button" aria-label="Escuchar ${p.cap || p.w}">${hero}</button>
+      <button class="hero" id="hero" type="button" aria-label="Escuchar ${p.cap || p.w}" ${fid(p.id, p.cap || p.w, p.e || "")}>${hero}</button>
       ${pie}
       <div class="acciones">
         <button class="acc" id="oir" type="button" aria-label="Escuchar">🔊 Escuchar</button>
@@ -1239,7 +1255,7 @@ function vistaPalabra(id, i) {
       temporizadores.push(setTimeout(() => objs.forEach(x => x.classList.remove("on")), 400 + objs.length * 800 + 200));
       return;
     }
-    decir(p.say || p.w, { rate: p.s ? 0.55 : 0.6 });
+    hablarItem({ id: p.id, n: p.w }, p.say || p.w, { rate: p.s ? 0.55 : 0.6 });
     const paso = Math.max(380, 1100 / Math.max(spans.length, 1));
     spans.forEach((sp, k) => {
       temporizadores.push(setTimeout(() => { spans.forEach(x => x.classList.remove("on")); sp.classList.add("on"); }, 250 + k * paso));
@@ -1321,15 +1337,15 @@ function vistaJuegos() {
     <h1 class="titulo logo">${arcoiris("¡A jugar!")}</h1>
     ${chipsNivel()}
     <nav class="grid-cat corto" aria-label="Juegos">
-      <a class="cat" href="#/j/globos" style="--c:var(--mar)" aria-label="Globos"><span class="e" aria-hidden="true">🎈</span><span class="n">Globos</span></a>
-      <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas"><span class="e" aria-hidden="true">⭐</span><span class="n">Estrellas</span></a>
-      <a class="cat" href="#/j/memoria" style="--c:var(--rosa)" aria-label="Memoria"><span class="e" aria-hidden="true">🃏</span><span class="n">Memoria</span></a>
-      <a class="cat" href="#/j/encuentra" style="--c:var(--pasto)" aria-label="Encuentra"><span class="e" aria-hidden="true">🔍</span><span class="n">Encuentra</span></a>
-      <a class="cat" href="#/j/formas" style="--c:var(--sol)" aria-label="Encaja formas"><span class="e" aria-hidden="true">🔷</span><span class="n">Encaja formas</span></a>
-      <a class="cat" href="#/j/sombras" style="--c:var(--mar)" aria-label="Sombras"><span class="e" aria-hidden="true">🌓</span><span class="n">Sombras</span></a>
-      <a class="cat ancho" href="#/j/puzle" style="--c:var(--rosa)" aria-label="Rompecabezas"><span class="e" aria-hidden="true">🧩</span><span class="n">Rompecabezas</span></a>
-      <a class="cat ancho" href="#/j/voz" style="--c:var(--coral)" aria-label="Hazme ruido"><span class="e" aria-hidden="true">🎤</span><span class="n">Hazme ruido</span></a>
-      <a class="cat ancho" href="#/j/fuegos" style="--c:var(--uva)" aria-label="Fuegos artificiales"><span class="e" aria-hidden="true">🎆</span><span class="n">Fuegos artificiales</span></a>
+      <a class="cat" href="#/j/globos" style="--c:var(--mar)" aria-label="Globos" ${fid("tile-j-globos", "Globos", "🎈")}><span class="e" aria-hidden="true">${emoImg("tile-j-globos", "🎈")}</span><span class="n">Globos</span></a>
+      <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas" ${fid("tile-j-estrellas", "Estrellas", "⭐")}><span class="e" aria-hidden="true">${emoImg("tile-j-estrellas", "⭐")}</span><span class="n">Estrellas</span></a>
+      <a class="cat" href="#/j/memoria" style="--c:var(--rosa)" aria-label="Memoria" ${fid("tile-j-memoria", "Memoria", "🃏")}><span class="e" aria-hidden="true">${emoImg("tile-j-memoria", "🃏")}</span><span class="n">Memoria</span></a>
+      <a class="cat" href="#/j/encuentra" style="--c:var(--pasto)" aria-label="Encuentra" ${fid("tile-j-encuentra", "Encuentra", "🔍")}><span class="e" aria-hidden="true">${emoImg("tile-j-encuentra", "🔍")}</span><span class="n">Encuentra</span></a>
+      <a class="cat" href="#/j/formas" style="--c:var(--sol)" aria-label="Encaja formas" ${fid("tile-j-formas", "Encaja formas", "🔷")}><span class="e" aria-hidden="true">${emoImg("tile-j-formas", "🔷")}</span><span class="n">Encaja formas</span></a>
+      <a class="cat" href="#/j/sombras" style="--c:var(--mar)" aria-label="Sombras" ${fid("tile-j-sombras", "Sombras", "🌓")}><span class="e" aria-hidden="true">${emoImg("tile-j-sombras", "🌓")}</span><span class="n">Sombras</span></a>
+      <a class="cat ancho" href="#/j/puzle" style="--c:var(--rosa)" aria-label="Rompecabezas" ${fid("tile-j-puzle", "Rompecabezas", "🧩")}><span class="e" aria-hidden="true">${emoImg("tile-j-puzle", "🧩")}</span><span class="n">Rompecabezas</span></a>
+      <a class="cat ancho" href="#/j/voz" style="--c:var(--coral)" aria-label="Hazme ruido" ${fid("tile-j-voz", "Hazme ruido", "🎤")}><span class="e" aria-hidden="true">${emoImg("tile-j-voz", "🎤")}</span><span class="n">Hazme ruido</span></a>
+      <a class="cat ancho" href="#/j/fuegos" style="--c:var(--uva)" aria-label="Fuegos artificiales" ${fid("tile-j-fuegos", "Fuegos artificiales", "🎆")}><span class="e" aria-hidden="true">${emoImg("tile-j-fuegos", "🎆")}</span><span class="n">Fuegos artificiales</span></a>
     </nav>`;
   activarChips();
 }
@@ -1519,8 +1535,8 @@ function vistaCuentos() {
     <h1 class="titulo logo">${arcoiris("¡Cuentos!")}</h1>
     <nav class="grid-cat corto" aria-label="Cuentos">
       ${CUENTOS.map(c => `
-        <a class="cat ancho" href="#/k/${c.id}/0" style="--c:${colorVar(c.color)}" aria-label="${c.titulo}">
-          <span class="e" aria-hidden="true">${c.emoji}</span><span class="n">${c.titulo}</span>
+        <a class="cat ancho" href="#/k/${c.id}/0" style="--c:${colorVar(c.color)}" aria-label="${c.titulo}" ${fid("cuento-" + c.id, c.titulo, c.emoji)}>
+          <span class="e" aria-hidden="true">${emoImg("cuento-" + c.id, c.emoji)}</span><span class="n">${c.titulo}</span>
         </a>`).join("")}
     </nav>`;
 }
@@ -1568,8 +1584,8 @@ function vistaAprender() {
     <h1 class="titulo logo">${arcoiris("¡A aprender!")}</h1>
     ${chipsNivel()}
     <nav class="grid-cat corto" aria-label="Contar y asociar">
-      <a class="cat" href="#/j/contar" style="--c:var(--mar)" aria-label="Contar"><span class="e" aria-hidden="true">🍎</span><span class="n">Contar</span></a>
-      <a class="cat" href="#/j/asociar" style="--c:var(--naranja)" aria-label="Asociar"><span class="e" aria-hidden="true">🐶</span><span class="n">Asociar</span></a>
+      <a class="cat" href="#/j/contar" style="--c:var(--mar)" aria-label="Contar" ${fid("tile-j-contar", "Contar", "🍎")}><span class="e" aria-hidden="true">${emoImg("tile-j-contar", "🍎")}</span><span class="n">Contar</span></a>
+      <a class="cat" href="#/j/asociar" style="--c:var(--naranja)" aria-label="Asociar" ${fid("tile-j-asociar", "Asociar", "🐶")}><span class="e" aria-hidden="true">${emoImg("tile-j-asociar", "🐶")}</span><span class="n">Asociar</span></a>
     </nav>`;
   activarChips();
 }
@@ -1691,7 +1707,7 @@ function juegoMemoria(area) {
     marc.textContent = `0 / ${pares}`;
     esc.innerHTML = `<div class="preg">Encuentra las parejas</div>
       <div class="tablero" style="--cols:${cols}">${cartas.map((p, i) =>
-        `<button class="carta" type="button" data-i="${i}" aria-label="Carta"><span class="cara dorso">❓</span><span class="cara frente">${p.e}</span></button>`).join("")}</div>`;
+        `<button class="carta" type="button" data-i="${i}" aria-label="Carta"><span class="cara dorso">❓</span><span class="cara frente">${emo(p)}</span></button>`).join("")}</div>`;
     decir("Encuentra las parejas", { rate: 0.8, pitch: 1.4 });
     esc.querySelectorAll(".carta").forEach(c => c.addEventListener("pointerdown", ev => {
       ev.preventDefault();
@@ -1739,7 +1755,7 @@ function juegoEncuentra(area) {
     esc.innerHTML = `
       <div class="preg">${nivel === 1 ? `Encuentra: ${objetivo.w}` : "¡Escucha y encuentra!"}</div>
       <button class="oir-b" id="oir2" type="button" aria-label="Escuchar">🔊</button>
-      <div class="opciones" style="grid-template-columns:repeat(${N === 3 ? 3 : 2},minmax(0,1fr))">${opciones.map(o => `<button class="op grande" type="button" data-w="${o.w}" aria-label="Imagen">${o.e}</button>`).join("")}</div>`;
+      <div class="opciones" style="grid-template-columns:repeat(${N === 3 ? 3 : 2},minmax(0,1fr))">${opciones.map(o => `<button class="op grande" type="button" data-w="${o.w}" aria-label="Imagen">${emo(o)}</button>`).join("")}</div>`;
     const decirObjetivo = () => decir(`Encuentra... ${objetivo.w}`, { rate: 0.7, pitch: 1.3 });
     document.getElementById("oir2").onclick = decirObjetivo;
     decirObjetivo();
@@ -1966,8 +1982,8 @@ function juegoSombras(area) {
     const n = [2, 3, 4][nivel - 1];
     const items = barajar(banco()).slice(0, n).map(p => ({
       k: p.e, nombre: p.w,
-      pieza: `<span class="emo">${p.e}</span>`,
-      hueco: `<span class="emo sombra">${p.e}</span>`
+      pieza: `<span class="emo">${emo(p)}</span>`,
+      hueco: `<span class="emo sombra">${emo(p)}</span>`
     }));
     return { titulo: "Encaja cada dibujo en su sombra", items, cols: n === 4 ? 2 : n };
   });
@@ -1986,6 +2002,19 @@ function emojiUrl(e, w, h) {
   return c.toDataURL("image/png");
 }
 
+function fotoCanvasUrl(id, w, h) {
+  return new Promise(ok => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d"), s = Math.max(w / im.width, h / im.height);
+      x.drawImage(im, (w - im.width * s) / 2, (h - im.height * s) / 2, im.width * s, im.height * s);
+      ok(c.toDataURL("image/jpeg", 0.8));
+    };
+    im.onerror = () => ok(emojiUrl("⭐", w, h));
+    im.src = fotoDe(id);
+  });
+}
 function juegoPuzle(area) {
   const nivel = leerNivel();
   const [cols, rows] = [[2, 2], [3, 2], [4, 2]][nivel - 1];
@@ -1993,10 +2022,11 @@ function juegoPuzle(area) {
   area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${total}</div><div class="escenario" id="esc2"></div>`);
   const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
 
-  function ronda() {
-    const p = aleatorio(banco());
+  async function ronda() {
+    const todos = banco(), conFoto = todos.filter(w => fotoDe(w.id));
+    const p = (conFoto.length && Math.random() < 0.6) ? aleatorio(conFoto) : aleatorio(todos);
     const cell = Math.floor(Math.min(120, (area.clientWidth - 40) / cols));
-    const url = emojiUrl(p.e, cols * 200, rows * 200);
+    const url = fotoDe(p.id) ? await fotoCanvasUrl(p.id, cols * 200, rows * 200) : emojiUrl(p.e, cols * 200, rows * 200);
     const pos = i => { const c = i % cols, r = Math.floor(i / cols); return `${cols > 1 ? c / (cols - 1) * 100 : 0}% ${rows > 1 ? r / (rows - 1) * 100 : 0}%`; };
     const estilo = i => `width:${cell}px;height:${cell}px;background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${pos(i)};`;
     const idx = Array.from({ length: total }, (_, i) => i);
@@ -2082,8 +2112,8 @@ function vistaCanciones() {
     <h1 class="titulo logo">${arcoiris("¡Canciones!")}</h1>
     <nav class="grid-cat corto" aria-label="Canciones">
       ${CANCIONES.map(c => `
-        <a class="cat${CANCIONES.length % 2 && c === CANCIONES[CANCIONES.length - 1] ? " ancho" : ""}" href="#/s/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.titulo}">
-          <span class="e" aria-hidden="true">${c.emoji}</span><span class="n">${c.titulo}</span>
+        <a class="cat${CANCIONES.length % 2 && c === CANCIONES[CANCIONES.length - 1] ? " ancho" : ""}" href="#/s/${c.id}" style="--c:${colorVar(c.color)}" aria-label="${c.titulo}" ${fid("cancion-" + c.id, c.titulo, c.emoji)}>
+          <span class="e" aria-hidden="true">${emoImg("cancion-" + c.id, c.emoji)}</span><span class="n">${c.titulo}</span>
         </a>`).join("")}
     </nav>`;
 }
@@ -2269,7 +2299,7 @@ function mantener(btn, fn, ms = 700) {
   ["pointerup", "pointerleave", "pointercancel"].forEach(x => btn.addEventListener(x, () => { clearTimeout(t); t = null; btn.classList.remove("cargando"); }));
 }
 // Ventana para cambiar la foto y el texto de un elemento, o agregar uno nuevo.
-function abrirEditor({ item, clave, conFrase, alGuardar }) {
+function abrirEditor({ item, clave, conFrase, alGuardar, soloFoto = false, conVoz = true }) {
   const nuevo = !item;
   const id = nuevo ? "x" + Date.now().toString(36) : item.id;
   let foto = nuevo ? null : item.foto, quitarFoto = false;
@@ -2278,17 +2308,17 @@ function abrirEditor({ item, clave, conFrase, alGuardar }) {
   const div = document.createElement("div");
   div.className = "hoja editor";
   div.innerHTML = `<div class="panel" role="dialog" aria-label="Editar">
-      <h2>${nuevo ? "Agregar" : "Editar"}</h2>
+      <h2>${soloFoto ? "Foto de «" + esc(item.n) + "»" : nuevo ? "Agregar" : "Editar"}</h2>
       <div id="ed-prev"></div>
       <div class="fila"><button id="ed-elegir" type="button">📷 Elegir foto</button></div>
       <input id="ed-arch" type="file" accept="image/*" hidden>
-      <div class="fila"><button id="ed-rec" type="button">🎙️ Grabar voz</button><button id="ed-play" type="button" hidden>▶ Escuchar</button><button id="ed-delrec" type="button" hidden>Borrar voz</button></div>
-      <label>Nombre<input id="ed-nom" type="text" maxlength="30" value="${nuevo ? "" : esc(item.n)}"></label>
+      <div class="fila"${conVoz ? "" : " hidden"}><button id="ed-rec" type="button">🎙️ Grabar voz</button><button id="ed-play" type="button" hidden>▶ Escuchar</button><button id="ed-delrec" type="button" hidden>Borrar voz</button></div>
+      ${soloFoto ? "" : `<label>Nombre<input id="ed-nom" type="text" maxlength="30" value="${nuevo ? "" : esc(item.n)}"></label>`}
       ${conFrase ? `<label>Lo que dice la app<input id="ed-frase" type="text" maxlength="60" value="${nuevo ? "" : esc(item.f)}"></label>` : ""}
       <p id="ed-msg" class="ayuda-ad" aria-live="polite"></p>
       <div class="fila">
         <button class="ok" id="ed-ok" type="button">Guardar</button>
-        ${!nuevo ? `<button id="ed-qf" type="button">Quitar foto</button><button class="mal" id="ed-del" type="button">Quitar de la lista</button>` : ""}
+        ${!nuevo ? `<button id="ed-qf" type="button">Quitar foto</button>${soloFoto ? "" : `<button class="mal" id="ed-del" type="button">Quitar de la lista</button>`}` : ""}
         <button id="ed-no" type="button">Cancelar</button>
       </div></div>`;
   document.body.appendChild(div);
@@ -2326,19 +2356,19 @@ function abrirEditor({ item, clave, conFrase, alGuardar }) {
   div.addEventListener("click", ev => { if (ev.target === div) cerrar(); });
   if (!nuevo) {
     $("#ed-qf").onclick = () => { quitarFoto = true; pintar(); };
-    $("#ed-del").onclick = () => {
+    const del = $("#ed-del"); if (del) del.onclick = () => {
       if (item.extra) { PERS.extras[clave] = (PERS.extras[clave] || []).filter(x => x.id !== id); delete PERS.fotos[id]; delete PERS.etq[id]; IDB.del(id).catch(() => {}); AUDIOS.delete(id); }
       else PERS.ocultos.push(id);
       guardarPers(); cerrar(); alGuardar();
     };
   }
   $("#ed-ok").onclick = () => {
-    const nom = $("#ed-nom").value.trim();
+    const nom = soloFoto ? (item.n || "-") : $("#ed-nom").value.trim();
     if (!nom) { $("#ed-msg").textContent = "Escribe un nombre."; return; }
     const fr = conFrase ? ($("#ed-frase").value.trim() || nom) : nom;
     const respaldo = JSON.stringify(PERS);
     if (nuevo) (PERS.extras[clave] = PERS.extras[clave] || []).push({ id, e, n: nom, f: fr, extra: true });
-    else PERS.etq[id] = { n: nom, f: fr };
+    else if (!soloFoto) PERS.etq[id] = { n: nom, f: fr };
     if (quitarFoto) delete PERS.fotos[id]; else if (foto) PERS.fotos[id] = foto;
     if (!guardarPers()) { PERS = JSON.parse(respaldo); $("#ed-msg").textContent = "No hay espacio para guardar. Quita alguna foto vieja."; return; }
     if (audioNuevo) { IDB.set(id, audioNuevo).then(() => AUDIOS.add(id)).catch(() => {}); AUDIOS.add(id); }
@@ -2374,7 +2404,7 @@ function vistaTablero() {
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("¿Qué quieres?")}</h1>
     <div class="dicho" id="dicho" aria-live="polite">Toca un dibujo</div>
-    <div class="tablero" id="tablero"></div>
+    <div class="tablero-pedir" id="tablero"></div>
     <div class="barra-ed" id="barra-ed"></div>
     <p class="ayuda-ad" id="ayuda-ad"></p>`;
   const cont = document.getElementById("tablero"), barra = document.getElementById("barra-ed");
@@ -2425,8 +2455,8 @@ function vistaRutinas() {
     <h1 class="titulo logo">${arcoiris("Mi día")}</h1>
     <nav class="grid-cat corto" aria-label="Rutinas">
       ${RUTINAS.map((r, i) => `
-        <a class="cat${RUTINAS.length % 2 && i === RUTINAS.length - 1 ? " ancho" : ""}" href="#/r/${r.id}" style="--c:${colorVar(r.color)}" aria-label="${r.n}">
-          <span class="e" aria-hidden="true">${r.e}</span><span class="n">${r.n}</span>
+        <a class="cat${RUTINAS.length % 2 && i === RUTINAS.length - 1 ? " ancho" : ""}" href="#/r/${r.id}" style="--c:${colorVar(r.color)}" aria-label="${r.n}" ${fid("rutina-" + r.id, r.n, r.e)}>
+          <span class="e" aria-hidden="true">${emoImg("rutina-" + r.id, r.e)}</span><span class="n">${r.n}</span>
         </a>`).join("")}
     </nav>`;
 }
@@ -2628,6 +2658,43 @@ function vistaInforme() {
   };
 }
 
+/* ---------- Modo «poner fotos propias» en toda la app ---------- */
+let EDIT_FOTOS = false, sinAnuncio = false;
+function decorarFotos() {
+  document.querySelectorAll("[data-fid]").forEach(el => {
+    if (el.querySelector(":scope > .badge-cam")) return;
+    const b = document.createElement("i"); b.className = "badge-cam"; b.textContent = "📷"; b.setAttribute("aria-hidden", "true");
+    el.appendChild(b);
+  });
+}
+function editarFoto(id, n, e) {
+  abrirEditor({ item: { id, e: e || "⭐", n: n || "", f: n || "", foto: fotoDe(id), extra: false }, clave: "global", conFrase: false, soloFoto: true, conVoz: id.indexOf("w-") === 0,
+    alGuardar: () => { sinAnuncio = true; ruta(); sinAnuncio = false; } });
+}
+function activarEdicionFotos() {
+  EDIT_FOTOS = true; document.body.classList.add("edit-fotos");
+  if (!document.getElementById("banner-ed")) {
+    const b = document.createElement("div"); b.id = "banner-ed"; b.className = "banner-ed";
+    b.innerHTML = `<span>📷 Toca la cámara de cada dibujo para poner tu foto</span><button id="fin-ed" type="button">Listo</button>`;
+    document.body.appendChild(b);
+    b.querySelector("#fin-ed").onclick = desactivarEdicionFotos;
+  }
+  decorarFotos();
+}
+function desactivarEdicionFotos() {
+  EDIT_FOTOS = false; document.body.classList.remove("edit-fotos");
+  document.querySelectorAll(".badge-cam, #banner-ed").forEach(x => x.remove());
+}
+document.addEventListener("click", ev => {
+  if (!EDIT_FOTOS) return;
+  const b = ev.target.closest && ev.target.closest(".badge-cam");
+  if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const el = b.parentElement;
+  editarFoto(el.dataset.fid, el.dataset.fn, el.dataset.fe);
+}, true);
+new MutationObserver(() => { if (EDIT_FOTOS) decorarFotos(); }).observe(document.getElementById("app"), { childList: true, subtree: true });
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -2698,7 +2765,7 @@ function ruta() {
   barra.hidden = !tab; document.body.classList.toggle("con-tabs", !!tab);
   barra.querySelectorAll("a").forEach(x => x.classList.toggle("on", x.dataset.t === tab));
   animarWichi();
-  if (!primeraRuta) {
+  if (!primeraRuta && !sinAnuncio) {
     saltarWichi();
     const frase = frasePantalla(t, partes);
     if (frase) temporizadores.push(setTimeout(() => decir(frase, { rate: 0.8, pitch: 1.2 }), 250));
@@ -2708,8 +2775,10 @@ function ruta() {
 }
 window.addEventListener("hashchange", ruta);
 document.getElementById("cerrar-hoja").onclick = () => { document.getElementById("hoja").hidden = true; };
+document.getElementById("modo-fotos").onclick = () => { document.getElementById("hoja").hidden = true; pedirPin(activarEdicionFotos); };
 document.getElementById("abrir-informe").onclick = () => { document.getElementById("hoja").hidden = true; location.hash = "#/i"; };
 document.getElementById("hoja").addEventListener("click", e => { if (e.target.id === "hoja") e.currentTarget.hidden = true; });
+CATEGORIAS.forEach(c => c.palabras.forEach((p, i) => { p.id = "w-" + c.id + "-" + i; }));
 ruta();
 </script>
 </body>
