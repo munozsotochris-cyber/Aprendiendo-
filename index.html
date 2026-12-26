@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 3;
+window.HABLEMOS_V = 6;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -600,6 +600,40 @@ body[data-fondo="colorear"] { --f1: #FFE08A; --f2: #FFC0E0; --h1: #FFB74D; --h2:
 .tambor.toca { animation: golpe .22s ease; } @keyframes golpe { 50% { transform: scale(.9); filter: brightness(1.3); } }
 .cesto-w { position: absolute; bottom: 10px; width: 90px; height: 96px; margin-left: -45px; z-index: 2; }
 .pez-c { position: absolute; top: 0; font-size: 2.6rem; margin-left: -20px; pointer-events: none; }
+
+/* ---- Hablar juntos ---- */
+body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #5DBB7A; }
+.starters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.starter { font-weight: 900; font-size: 1.1rem; padding: 10px 18px; border-radius: 999px; background: #fff; border: 3px solid #fff; box-shadow: 0 4px 0 rgba(20,48,122,.25); color: #14307A; }
+.starter.on { background: #FFD54A; outline: 3px solid #14307A; }
+.tira-frase { display: flex; align-items: center; gap: 10px; justify-content: center; background: #fff; border-radius: 26px; padding: 10px 14px; margin-bottom: 12px; min-height: 88px; box-shadow: 0 5px 0 rgba(20,48,122,.2); flex-wrap: wrap; }
+.tira-frase .chip { font-weight: 900; font-size: 1.35rem; color: #14307A; } .tira-frase .chip.suave { opacity: .5; font-size: 1.05rem; }
+.tira-frase .im { width: 64px; height: 64px; display: grid; place-items: center; font-size: 2.4rem; border-radius: 16px; overflow: hidden; background: #EEF6FF; }
+.tira-frase .im img { width: 100%; height: 100%; object-fit: cover; }
+.btn-dilo { width: 54px; height: 54px; border-radius: 50%; border: 0; background: linear-gradient(180deg, #7CFF9B, #19B35A); font-size: 1.5rem; box-shadow: 0 5px 0 #0E7A3C; }
+.pregunta { text-align: center; font-weight: 800; font-size: 1.4rem; background: #fff; border-radius: 22px; padding: 12px; margin-bottom: 14px; color: #14307A; box-shadow: 0 5px 0 rgba(20,48,122,.2); }
+.elige-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.elige-c { border-radius: 30px; border: 5px solid #fff; background: var(--c); color: #fff; padding: 12px 8px 14px; box-shadow: 0 8px 0 rgba(0,0,0,.25); display: grid; justify-items: center; gap: 8px; font-size: 1.35rem; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.25); transition: transform .25s, opacity .25s; min-width: 0; }
+.elige-c .im { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-size: 4.6rem; background: #fff; border-radius: 22px; overflow: hidden; }
+.elige-c .im img { width: 100%; height: 100%; object-fit: cover; }
+.elige-c.elegida { transform: scale(1.06); animation: salto-e .5s ease; } .elige-c.otra { opacity: .3; transform: scale(.92); }
+@keyframes salto-e { 40% { transform: translateY(-14px) scale(1.08); } }
+.fila-n { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.pagina-libro { width: 100%; max-width: 440px; margin: 0 auto 14px; display: grid; justify-items: center; gap: 10px; background: #fff; border: 6px solid #fff; border-radius: 32px; padding: 14px; box-shadow: 0 8px 0 rgba(20,48,122,.25); position: relative; color: #14307A; }
+.pagina-libro .im { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-size: 7.5rem; background: #EEF6FF; border-radius: 22px; overflow: hidden; }
+.pagina-libro .im img { width: 100%; height: 100%; object-fit: cover; }
+.nom-libro { font-size: 1.7rem; font-weight: 900; text-align: center; }
+.oir-l { position: absolute; right: 18px; bottom: 16px; font-size: 1.8rem; }
+
+.imita-card { background: #fff; border-radius: 30px; text-align: center; padding: 22px 12px; font-size: clamp(3.2rem, 17vw, 5rem); font-weight: 900; color: #14307A; box-shadow: 0 7px 0 rgba(20,48,122,.25); margin-bottom: 14px; letter-spacing: .04em; }
+.imita-card.gesto { font-size: clamp(4.6rem, 26vw, 7rem); letter-spacing: 0; animation: gesto-m 1.2s ease-in-out infinite; }
+@keyframes gesto-m { 50% { transform: scale(1.1) rotate(-6deg); } }
+.imita-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.imita-btns button { padding: 16px 8px; border-radius: 22px; border: 4px solid #fff; font-size: 1.15rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); background: linear-gradient(180deg, #5BC0FF, #1E82E8); box-shadow: 0 6px 0 #0F4FA8; min-width: 0; }
+.imita-btns button:nth-child(2) { background: linear-gradient(180deg, #FF8FB8, #E8387A); box-shadow: 0 6px 0 #A81F54; }
+.imita-btns button:nth-child(3) { background: linear-gradient(180deg, #7CFF9B, #19B35A); box-shadow: 0 6px 0 #0E7A3C; }
+.imita-btns button:nth-child(4) { background: linear-gradient(180deg, #FFC857, #F29A00); box-shadow: 0 6px 0 #A86500; }
+.cs-t { font-size: 1.35rem !important; line-height: 1.3; }
 </style>
 
 </head>
@@ -634,6 +668,11 @@ body[data-fondo="colorear"] { --f1: #FFE08A; --f2: #FFC0E0; --h1: #FFB74D; --h2:
       <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
       <li>La app funciona sin internet y no envía nada a ningún lado. El micrófono solo se usa en el juego «Hazme ruido» y al grabar voces; no se guarda nada salvo las voces que usted grabe.</li>
     </ul>
+    <div class="voces" id="nombre-mascota">
+      <label for="nom-masc"><b>🐱 Nombre de la mascota</b> (la app lo dirá en voz alta)</label>
+      <input id="nom-masc" type="text" maxlength="16" autocomplete="off" placeholder="Wichi" style="width:100%;font-size:1.05rem;padding:8px;border-radius:12px;border:2px solid #cfd8ff">
+      <p class="aviso-idioma" style="font-size:.8rem;margin:6px 0 0;opacity:.8">La imagen de la mascota sigue siendo la misma.</p>
+    </div>
     <div class="voces" id="idiomas">
       <label for="sel-idioma"><b>🌐 Idioma de las palabras</b> (las palabras se ven y se dicen en ese idioma; los botones siguen en español)</label>
       <select id="sel-idioma"></select>
@@ -745,11 +784,24 @@ const IDIOMAS = [
 ];
 const ORDEN_TR = ["animales","comida","cuerpo","cosas","familia","sonidos","numeros","emociones","colores","profesiones","lugares","ropa","naturaleza","acciones"];
 const TRAD = {"en":{"animales":"dog|cat|cow|chick|duck|pig|sheep|horse","comida":"water|milk|bread|apple|banana|egg|cheese|cookie","cuerpo":"eye|nose|mouth|ear|hand|foot|tooth|tongue","cosas":"ball|car|house|book|shoe|sun|moon|balloon","familia":"mom|dad|baby|grandma|grandpa|hello|kiss|bye","sonidos":"train|car|airplane|bell|clock|telephone","numeros":"one|two|three|four|five|six|seven|eight|nine|ten","emociones":"happy|sad|angry|scared|surprised|tired|love|laugh|calm","colores":"red|blue|yellow|green|orange|purple|pink|brown|black|white|circle|square|triangle|star|diamond|rectangle|heart","profesiones":"doctor|firefighter|police officer|cook|teacher|pilot|farmer|painter|astronaut|dentist|musician","lugares":"home|school|park|hospital|store|beach|mountain|city|farm|zoo|airport|desert|Chile|world","ropa":"t-shirt|pants|dress|shoe|sock|beanie|jacket|scarf|gloves|glasses|backpack|hat|umbrella|watch","naturaleza":"tree|flower|cloud|rain|sea|rainbow|leaf|butterfly|bee|fish|turtle|rabbit|elephant|lion|monkey|penguin","acciones":"eat|drink|sleep|play|take a bath|wash|brush|run|walk|jump|read|draw|hug|sing|dance","_c":"Animals|Food|My body|Things|Family|Sounds|Numbers|Emotions|Colors and shapes|Jobs|Places of the world|Clothes|Nature|Actions"},"it":{"animales":"cane|gatto|mucca|pulcino|anatra|maiale|pecora|cavallo","comida":"acqua|latte|pane|mela|banana|uovo|formaggio|biscotto","cuerpo":"occhio|naso|bocca|orecchio|mano|piede|dente|lingua","cosas":"palla|macchina|casa|libro|scarpa|sole|luna|palloncino","familia":"mamma|papà|bebè|nonna|nonno|ciao|bacio|arrivederci","sonidos":"treno|macchina|aereo|campana|orologio|telefono","numeros":"uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci","emociones":"felice|triste|arrabbiato|spaventato|sorpreso|stanco|amore|risata|calmo","colores":"rosso|blu|giallo|verde|arancione|viola|rosa|marrone|nero|bianco|cerchio|quadrato|triangolo|stella|rombo|rettangolo|cuore","profesiones":"dottore|pompiere|poliziotto|cuoco|maestra|pilota|contadino|pittore|astronauta|dentista|musicista","lugares":"casa|scuola|parco|ospedale|negozio|spiaggia|montagna|città|fattoria|zoo|aeroporto|deserto|Cile|mondo","ropa":"maglietta|pantaloni|vestito|scarpa|calzino|berretto|giacca|sciarpa|guanti|occhiali|zaino|cappello|ombrello|orologio","naturaleza":"albero|fiore|nuvola|pioggia|mare|arcobaleno|foglia|farfalla|ape|pesce|tartaruga|coniglio|elefante|leone|scimmia|pinguino","acciones":"mangiare|bere|dormire|giocare|fare il bagno|lavare|spazzolare|correre|camminare|saltare|leggere|disegnare|abbracciare|cantare|ballare","_c":"Animali|Cibo|Il mio corpo|Cose|Famiglia|Suoni|Numeri|Emozioni|Colori e forme|Mestieri|Luoghi del mondo|Vestiti|Natura|Azioni"},"pt":{"animales":"cachorro|gato|vaca|pintinho|pato|porco|ovelha|cavalo","comida":"água|leite|pão|maçã|banana|ovo|queijo|biscoito","cuerpo":"olho|nariz|boca|orelha|mão|pé|dente|língua","cosas":"bola|carro|casa|livro|sapato|sol|lua|balão","familia":"mamãe|papai|bebê|vovó|vovô|olá|beijo|tchau","sonidos":"trem|carro|avião|sino|relógio|telefone","numeros":"um|dois|três|quatro|cinco|seis|sete|oito|nove|dez","emociones":"feliz|triste|bravo|assustado|surpreso|cansado|amor|risada|calmo","colores":"vermelho|azul|amarelo|verde|laranja|roxo|rosa|marrom|preto|branco|círculo|quadrado|triângulo|estrela|losango|retângulo|coração","profesiones":"médico|bombeiro|policial|cozinheiro|professora|piloto|fazendeiro|pintor|astronauta|dentista|músico","lugares":"casa|escola|parque|hospital|loja|praia|montanha|cidade|fazenda|zoológico|aeroporto|deserto|Chile|mundo","ropa":"camiseta|calça|vestido|sapato|meia|gorro|jaqueta|cachecol|luvas|óculos|mochila|chapéu|guarda-chuva|relógio","naturaleza":"árvore|flor|nuvem|chuva|mar|arco-íris|folha|borboleta|abelha|peixe|tartaruga|coelho|elefante|leão|macaco|pinguim","acciones":"comer|beber|dormir|brincar|tomar banho|lavar|escovar|correr|andar|pular|ler|desenhar|abraçar|cantar|dançar","_c":"Animais|Comida|Meu corpo|Coisas|Família|Sons|Números|Emoções|Cores e formas|Profissões|Lugares do mundo|Roupas|Natureza|Ações"},"fr":{"animales":"chien|chat|vache|poussin|canard|cochon|mouton|cheval","comida":"eau|lait|pain|pomme|banane|œuf|fromage|biscuit","cuerpo":"œil|nez|bouche|oreille|main|pied|dent|langue","cosas":"balle|voiture|maison|livre|chaussure|soleil|lune|ballon","familia":"maman|papa|bébé|mamie|papi|bonjour|bisou|au revoir","sonidos":"train|voiture|avion|cloche|horloge|téléphone","numeros":"un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix","emociones":"content|triste|fâché|effrayé|surpris|fatigué|amour|rire|calme","colores":"rouge|bleu|jaune|vert|orange|violet|rose|marron|noir|blanc|cercle|carré|triangle|étoile|losange|rectangle|cœur","profesiones":"docteur|pompier|policier|cuisinier|maîtresse|pilote|fermier|peintre|astronaute|dentiste|musicien","lugares":"maison|école|parc|hôpital|magasin|plage|montagne|ville|ferme|zoo|aéroport|désert|Chili|monde","ropa":"t-shirt|pantalon|robe|chaussure|chaussette|bonnet|veste|écharpe|gants|lunettes|sac à dos|chapeau|parapluie|montre","naturaleza":"arbre|fleur|nuage|pluie|mer|arc-en-ciel|feuille|papillon|abeille|poisson|tortue|lapin|éléphant|lion|singe|pingouin","acciones":"manger|boire|dormir|jouer|se baigner|laver|brosser|courir|marcher|sauter|lire|dessiner|câliner|chanter|danser","_c":"Animaux|Nourriture|Mon corps|Choses|Famille|Sons|Nombres|Émotions|Couleurs et formes|Métiers|Lieux du monde|Vêtements|Nature|Actions"},"de":{"animales":"Hund|Katze|Kuh|Küken|Ente|Schwein|Schaf|Pferd","comida":"Wasser|Milch|Brot|Apfel|Banane|Ei|Käse|Keks","cuerpo":"Auge|Nase|Mund|Ohr|Hand|Fuß|Zahn|Zunge","cosas":"Ball|Auto|Haus|Buch|Schuh|Sonne|Mond|Luftballon","familia":"Mama|Papa|Baby|Oma|Opa|Hallo|Kuss|Tschüss","sonidos":"Zug|Auto|Flugzeug|Glocke|Uhr|Telefon","numeros":"eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn","emociones":"fröhlich|traurig|wütend|ängstlich|überrascht|müde|Liebe|Lachen|ruhig","colores":"rot|blau|gelb|grün|orange|lila|rosa|braun|schwarz|weiß|Kreis|Quadrat|Dreieck|Stern|Raute|Rechteck|Herz","profesiones":"Arzt|Feuerwehrmann|Polizist|Koch|Lehrerin|Pilot|Bauer|Maler|Astronaut|Zahnarzt|Musiker","lugares":"Haus|Schule|Park|Krankenhaus|Geschäft|Strand|Berg|Stadt|Bauernhof|Zoo|Flughafen|Wüste|Chile|Welt","ropa":"T-Shirt|Hose|Kleid|Schuh|Socke|Mütze|Jacke|Schal|Handschuhe|Brille|Rucksack|Hut|Regenschirm|Armbanduhr","naturaleza":"Baum|Blume|Wolke|Regen|Meer|Regenbogen|Blatt|Schmetterling|Biene|Fisch|Schildkröte|Hase|Elefant|Löwe|Affe|Pinguin","acciones":"essen|trinken|schlafen|spielen|baden|waschen|putzen|rennen|gehen|springen|lesen|malen|umarmen|singen|tanzen","_c":"Tiere|Essen|Mein Körper|Dinge|Familie|Geräusche|Zahlen|Gefühle|Farben und Formen|Berufe|Orte der Welt|Kleidung|Natur|Tätigkeiten"},"ru":{"animales":"собака|кошка|корова|цыплёнок|утка|свинья|овца|лошадь","comida":"вода|молоко|хлеб|яблоко|банан|яйцо|сыр|печенье","cuerpo":"глаз|нос|рот|ухо|рука|нога|зуб|язык","cosas":"мяч|машина|дом|книга|ботинок|солнце|луна|шарик","familia":"мама|папа|малыш|бабушка|дедушка|привет|поцелуй|пока","sonidos":"поезд|машина|самолёт|колокол|часы|телефон","numeros":"один|два|три|четыре|пять|шесть|семь|восемь|девять|десять","emociones":"счастливый|грустный|сердитый|испуганный|удивлённый|уставший|любовь|смех|спокойный","colores":"красный|синий|жёлтый|зелёный|оранжевый|фиолетовый|розовый|коричневый|чёрный|белый|круг|квадрат|треугольник|звезда|ромб|прямоугольник|сердце","profesiones":"врач|пожарный|полицейский|повар|учительница|пилот|фермер|художник|космонавт|стоматолог|музыкант","lugares":"дом|школа|парк|больница|магазин|пляж|гора|город|ферма|зоопарк|аэропорт|пустыня|Чили|мир","ropa":"футболка|брюки|платье|ботинок|носок|шапка|куртка|шарф|перчатки|очки|рюкзак|шляпа|зонт|часы","naturaleza":"дерево|цветок|облако|дождь|море|радуга|лист|бабочка|пчела|рыба|черепаха|кролик|слон|лев|обезьяна|пингвин","acciones":"есть|пить|спать|играть|купаться|мыть|чистить|бежать|идти|прыгать|читать|рисовать|обнимать|петь|танцевать","_c":"Животные|Еда|Моё тело|Вещи|Семья|Звуки|Числа|Эмоции|Цвета и формы|Профессии|Места мира|Одежда|Природа|Действия"},"ja":{"animales":"いぬ|ねこ|うし|ひよこ|あひる|ぶた|ひつじ|うま","comida":"みず|ぎゅうにゅう|パン|りんご|バナナ|たまご|チーズ|クッキー","cuerpo":"め|はな|くち|みみ|て|あし|は|した","cosas":"ボール|くるま|いえ|ほん|くつ|たいよう|つき|ふうせん","familia":"ママ|パパ|あかちゃん|おばあちゃん|おじいちゃん|こんにちは|キス|バイバイ","sonidos":"でんしゃ|くるま|ひこうき|かね|とけい|でんわ","numeros":"いち|に|さん|よん|ご|ろく|なな|はち|きゅう|じゅう","emociones":"うれしい|かなしい|おこった|こわい|びっくり|つかれた|あい|わらい|おだやか","colores":"あか|あお|きいろ|みどり|オレンジ|むらさき|ピンク|ちゃいろ|くろ|しろ|まる|しかく|さんかく|ほし|ひしがた|ながしかく|ハート","profesiones":"おいしゃさん|しょうぼうし|おまわりさん|コック|せんせい|パイロット|のうふ|がか|うちゅうひこうし|はいしゃさん|おんがくか","lugares":"いえ|がっこう|こうえん|びょういん|おみせ|うみべ|やま|まち|のうじょう|どうぶつえん|くうこう|さばく|チリ|せかい","ropa":"Tシャツ|ズボン|ワンピース|くつ|くつした|ニットぼうし|ジャケット|マフラー|てぶくろ|めがね|リュック|ぼうし|かさ|うでどけい","naturaleza":"き|はな|くも|あめ|うみ|にじ|は|ちょうちょ|はち|さかな|かめ|うさぎ|ぞう|ライオン|さる|ペンギン","acciones":"たべる|のむ|ねる|あそぶ|おふろにはいる|あらう|みがく|はしる|あるく|とぶ|よむ|かく|だきしめる|うたう|おどる","_c":"どうぶつ|たべもの|わたしのからだ|もの|かぞく|おと|かず|きもち|いろとかたち|おしごと|せかいのばしょ|ふく|しぜん|どうさ"},"ko":{"animales":"강아지|고양이|소|병아리|오리|돼지|양|말","comida":"물|우유|빵|사과|바나나|계란|치즈|과자","cuerpo":"눈|코|입|귀|손|발|이|혀","cosas":"공|자동차|집|책|신발|해|달|풍선","familia":"엄마|아빠|아기|할머니|할아버지|안녕|뽀뽀|안녕히 가세요","sonidos":"기차|자동차|비행기|종|시계|전화","numeros":"하나|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|열","emociones":"행복한|슬픈|화난|무서운|놀란|피곤한|사랑|웃음|평온한","colores":"빨강|파랑|노랑|초록|주황|보라|분홍|갈색|검정|하양|동그라미|네모|세모|별|마름모|직사각형|하트","profesiones":"의사|소방관|경찰관|요리사|선생님|조종사|농부|화가|우주비행사|치과의사|음악가","lugares":"집|학교|공원|병원|가게|해변|산|도시|농장|동물원|공항|사막|칠레|세계","ropa":"티셔츠|바지|원피스|신발|양말|털모자|재킷|목도리|장갑|안경|배낭|모자|우산|손목시계","naturaleza":"나무|꽃|구름|비|바다|무지개|잎|나비|벌|물고기|거북이|토끼|코끼리|사자|원숭이|펭귄","acciones":"먹다|마시다|자다|놀다|목욕하다|씻다|닦다|달리다|걷다|뛰다|읽다|그리다|안다|노래하다|춤추다","_c":"동물|음식|내 몸|물건|가족|소리|숫자|감정|색깔과 모양|직업|세계의 장소|옷|자연|행동"},"zh":{"animales":"小狗|小猫|奶牛|小鸡|鸭子|小猪|绵羊|马","comida":"水|牛奶|面包|苹果|香蕉|鸡蛋|奶酪|饼干","cuerpo":"眼睛|鼻子|嘴巴|耳朵|手|脚|牙齿|舌头","cosas":"球|汽车|房子|书|鞋子|太阳|月亮|气球","familia":"妈妈|爸爸|宝宝|奶奶|爷爷|你好|亲亲|再见","sonidos":"火车|汽车|飞机|铃铛|时钟|电话","numeros":"一|二|三|四|五|六|七|八|九|十","emociones":"开心|难过|生气|害怕|惊讶|累|爱|笑|平静","colores":"红色|蓝色|黄色|绿色|橙色|紫色|粉色|棕色|黑色|白色|圆形|正方形|三角形|星星|菱形|长方形|爱心","profesiones":"医生|消防员|警察|厨师|老师|飞行员|农民|画家|宇航员|牙医|音乐家","lugares":"家|学校|公园|医院|商店|海滩|山|城市|农场|动物园|机场|沙漠|智利|世界","ropa":"T恤|裤子|裙子|鞋子|袜子|帽子|外套|围巾|手套|眼镜|书包|草帽|雨伞|手表","naturaleza":"树|花|云|雨|大海|彩虹|叶子|蝴蝶|蜜蜂|鱼|乌龟|兔子|大象|狮子|猴子|企鹅","acciones":"吃|喝|睡觉|玩|洗澡|洗|刷|跑|走|跳|读|画|拥抱|唱歌|跳舞","_c":"动物|食物|我的身体|东西|家人|声音|数字|情绪|颜色和形状|职业|世界各地|衣服|大自然|动作"},"ar":{"animales":"كلب|قطة|بقرة|كتكوت|بطة|خنزير|خروف|حصان","comida":"ماء|حليب|خبز|تفاحة|موزة|بيضة|جبن|بسكويت","cuerpo":"عين|أنف|فم|أذن|يد|قدم|سن|لسان","cosas":"كرة|سيارة|بيت|كتاب|حذاء|شمس|قمر|بالون","familia":"ماما|بابا|طفل|جدة|جد|مرحبا|قبلة|مع السلامة","sonidos":"قطار|سيارة|طائرة|جرس|ساعة|هاتف","numeros":"واحد|اثنان|ثلاثة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة","emociones":"سعيد|حزين|غاضب|خائف|متفاجئ|متعب|حب|ضحك|هادئ","colores":"أحمر|أزرق|أصفر|أخضر|برتقالي|بنفسجي|وردي|بني|أسود|أبيض|دائرة|مربع|مثلث|نجمة|معين|مستطيل|قلب","profesiones":"طبيب|رجل إطفاء|شرطي|طباخ|معلمة|طيار|مزارع|رسام|رائد فضاء|طبيب أسنان|موسيقي","lugares":"بيت|مدرسة|حديقة|مستشفى|متجر|شاطئ|جبل|مدينة|مزرعة|حديقة حيوانات|مطار|صحراء|تشيلي|العالم","ropa":"قميص|بنطال|فستان|حذاء|جورب|قبعة صوفية|سترة|وشاح|قفازات|نظارة|حقيبة ظهر|قبعة|مظلة|ساعة يد","naturaleza":"شجرة|زهرة|سحابة|مطر|بحر|قوس قزح|ورقة|فراشة|نحلة|سمكة|سلحفاة|أرنب|فيل|أسد|قرد|بطريق","acciones":"يأكل|يشرب|ينام|يلعب|يستحم|يغسل|يفرش|يركض|يمشي|يقفز|يقرأ|يرسم|يعانق|يغني|يرقص","_c":"حيوانات|طعام|جسمي|أشياء|العائلة|أصوات|أرقام|مشاعر|ألوان وأشكال|مهن|أماكن العالم|ملابس|الطبيعة|أفعال"},"hi":{"animales":"कुत्ता|बिल्ली|गाय|चूज़ा|बत्तख|सुअर|भेड़|घोड़ा","comida":"पानी|दूध|रोटी|सेब|केला|अंडा|पनीर|बिस्कुट","cuerpo":"आँख|नाक|मुँह|कान|हाथ|पैर|दाँत|जीभ","cosas":"गेंद|गाड़ी|घर|किताब|जूता|सूरज|चाँद|गुब्बारा","familia":"मम्मी|पापा|बच्चा|दादी|दादा|नमस्ते|चुम्मी|टाटा","sonidos":"रेलगाड़ी|गाड़ी|हवाई जहाज़|घंटी|घड़ी|फ़ोन","numeros":"एक|दो|तीन|चार|पाँच|छह|सात|आठ|नौ|दस","emociones":"खुश|उदास|गुस्सा|डरा हुआ|हैरान|थका हुआ|प्यार|हँसी|शांत","colores":"लाल|नीला|पीला|हरा|नारंगी|बैंगनी|गुलाबी|भूरा|काला|सफ़ेद|गोला|चौकोर|तिकोन|तारा|समचतुर्भुज|आयत|दिल","profesiones":"डॉक्टर|दमकलकर्मी|पुलिसवाला|रसोइया|शिक्षिका|पायलट|किसान|चित्रकार|अंतरिक्ष यात्री|दंत चिकित्सक|संगीतकार","lugares":"घर|स्कूल|पार्क|अस्पताल|दुकान|समुद्र तट|पहाड़|शहर|खेत|चिड़ियाघर|हवाई अड्डा|रेगिस्तान|चिली|दुनिया","ropa":"टी-शर्ट|पतलून|फ्रॉक|जूता|मोज़ा|टोपी|जैकेट|मफ़लर|दस्ताने|चश्मा|बस्ता|हैट|छाता|घड़ी","naturaleza":"पेड़|फूल|बादल|बारिश|समुद्र|इंद्रधनुष|पत्ता|तितली|मधुमक्खी|मछली|कछुआ|खरगोश|हाथी|शेर|बंदर|पेंगुइन","acciones":"खाना|पीना|सोना|खेलना|नहाना|धोना|ब्रश करना|दौड़ना|चलना|कूदना|पढ़ना|चित्र बनाना|गले लगाना|गाना|नाचना","_c":"जानवर|खाना|मेरा शरीर|चीज़ें|परिवार|आवाज़ें|संख्याएँ|भावनाएँ|रंग और आकार|पेशे|दुनिया की जगहें|कपड़े|प्रकृति|क्रियाएँ"},"tr":{"animales":"köpek|kedi|inek|civciv|ördek|domuz|koyun|at","comida":"su|süt|ekmek|elma|muz|yumurta|peynir|bisküvi","cuerpo":"göz|burun|ağız|kulak|el|ayak|diş|dil","cosas":"top|araba|ev|kitap|ayakkabı|güneş|ay|balon","familia":"anne|baba|bebek|babaanne|dede|merhaba|öpücük|hoşça kal","sonidos":"tren|araba|uçak|çan|saat|telefon","numeros":"bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on","emociones":"mutlu|üzgün|kızgın|korkmuş|şaşkın|yorgun|sevgi|kahkaha|sakin","colores":"kırmızı|mavi|sarı|yeşil|turuncu|mor|pembe|kahverengi|siyah|beyaz|daire|kare|üçgen|yıldız|eşkenar dörtgen|dikdörtgen|kalp","profesiones":"doktor|itfaiyeci|polis|aşçı|öğretmen|pilot|çiftçi|ressam|astronot|diş hekimi|müzisyen","lugares":"ev|okul|park|hastane|dükkân|plaj|dağ|şehir|çiftlik|hayvanat bahçesi|havaalanı|çöl|Şili|dünya","ropa":"tişört|pantolon|elbise|ayakkabı|çorap|bere|ceket|atkı|eldiven|gözlük|sırt çantası|şapka|şemsiye|kol saati","naturaleza":"ağaç|çiçek|bulut|yağmur|deniz|gökkuşağı|yaprak|kelebek|arı|balık|kaplumbağa|tavşan|fil|aslan|maymun|penguen","acciones":"yemek|içmek|uyumak|oynamak|banyo yapmak|yıkamak|fırçalamak|koşmak|yürümek|zıplamak|okumak|çizmek|sarılmak|şarkı söylemek|dans etmek","_c":"Hayvanlar|Yiyecek|Vücudum|Eşyalar|Aile|Sesler|Sayılar|Duygular|Renkler ve şekiller|Meslekler|Dünyadan yerler|Giysiler|Doğa|Eylemler"},"nl":{"animales":"hond|kat|koe|kuiken|eend|varken|schaap|paard","comida":"water|melk|brood|appel|banaan|ei|kaas|koekje","cuerpo":"oog|neus|mond|oor|hand|voet|tand|tong","cosas":"bal|auto|huis|boek|schoen|zon|maan|ballon","familia":"mama|papa|baby|oma|opa|hallo|kus|doei","sonidos":"trein|auto|vliegtuig|bel|klok|telefoon","numeros":"een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien","emociones":"blij|verdrietig|boos|bang|verrast|moe|liefde|lach|rustig","colores":"rood|blauw|geel|groen|oranje|paars|roze|bruin|zwart|wit|cirkel|vierkant|driehoek|ster|ruit|rechthoek|hart","profesiones":"dokter|brandweerman|politieagent|kok|juf|piloot|boer|schilder|astronaut|tandarts|muzikant","lugares":"huis|school|park|ziekenhuis|winkel|strand|berg|stad|boerderij|dierentuin|vliegveld|woestijn|Chili|wereld","ropa":"t-shirt|broek|jurk|schoen|sok|muts|jas|sjaal|handschoenen|bril|rugzak|hoed|paraplu|horloge","naturaleza":"boom|bloem|wolk|regen|zee|regenboog|blad|vlinder|bij|vis|schildpad|konijn|olifant|leeuw|aap|pinguïn","acciones":"eten|drinken|slapen|spelen|in bad gaan|wassen|poetsen|rennen|lopen|springen|lezen|tekenen|knuffelen|zingen|dansen","_c":"Dieren|Eten|Mijn lichaam|Dingen|Familie|Geluiden|Getallen|Gevoelens|Kleuren en vormen|Beroepen|Plekken in de wereld|Kleren|Natuur|Acties"},"pl":{"animales":"pies|kot|krowa|kurczak|kaczka|świnia|owca|koń","comida":"woda|mleko|chleb|jabłko|banan|jajko|ser|ciastko","cuerpo":"oko|nos|usta|ucho|ręka|stopa|ząb|język","cosas":"piłka|samochód|dom|książka|but|słońce|księżyc|balon","familia":"mama|tata|dziecko|babcia|dziadek|cześć|buziak|pa","sonidos":"pociąg|samochód|samolot|dzwon|zegar|telefon","numeros":"jeden|dwa|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|dziesięć","emociones":"szczęśliwy|smutny|zły|przestraszony|zaskoczony|zmęczony|miłość|śmiech|spokojny","colores":"czerwony|niebieski|żółty|zielony|pomarańczowy|fioletowy|różowy|brązowy|czarny|biały|koło|kwadrat|trójkąt|gwiazda|romb|prostokąt|serce","profesiones":"lekarz|strażak|policjant|kucharz|nauczycielka|pilot|rolnik|malarz|astronauta|dentysta|muzyk","lugares":"dom|szkoła|park|szpital|sklep|plaża|góra|miasto|farma|zoo|lotnisko|pustynia|Chile|świat","ropa":"koszulka|spodnie|sukienka|but|skarpetka|czapka|kurtka|szalik|rękawiczki|okulary|plecak|kapelusz|parasol|zegarek","naturaleza":"drzewo|kwiat|chmura|deszcz|morze|tęcza|liść|motyl|pszczoła|ryba|żółw|królik|słoń|lew|małpa|pingwin","acciones":"jeść|pić|spać|bawić się|kąpać się|myć|szorować|biegać|chodzić|skakać|czytać|rysować|przytulać|śpiewać|tańczyć","_c":"Zwierzęta|Jedzenie|Moje ciało|Rzeczy|Rodzina|Dźwięki|Liczby|Emocje|Kolory i kształty|Zawody|Miejsca na świecie|Ubrania|Przyroda|Czynności"},"el":{"animales":"σκύλος|γάτα|αγελάδα|κοτοπουλάκι|πάπια|γουρούνι|πρόβατο|άλογο","comida":"νερό|γάλα|ψωμί|μήλο|μπανάνα|αυγό|τυρί|μπισκότο","cuerpo":"μάτι|μύτη|στόμα|αυτί|χέρι|πόδι|δόντι|γλώσσα","cosas":"μπάλα|αυτοκίνητο|σπίτι|βιβλίο|παπούτσι|ήλιος|φεγγάρι|μπαλόνι","familia":"μαμά|μπαμπάς|μωρό|γιαγιά|παππούς|γεια σου|φιλί|αντίο","sonidos":"τρένο|αυτοκίνητο|αεροπλάνο|καμπάνα|ρολόι|τηλέφωνο","numeros":"ένα|δύο|τρία|τέσσερα|πέντε|έξι|επτά|οκτώ|εννέα|δέκα","emociones":"χαρούμενος|λυπημένος|θυμωμένος|φοβισμένος|έκπληκτος|κουρασμένος|αγάπη|γέλιο|ήρεμος","colores":"κόκκινο|μπλε|κίτρινο|πράσινο|πορτοκαλί|μοβ|ροζ|καφέ|μαύρο|άσπρο|κύκλος|τετράγωνο|τρίγωνο|αστέρι|ρόμβος|ορθογώνιο|καρδιά","profesiones":"γιατρός|πυροσβέστης|αστυνομικός|μάγειρας|δασκάλα|πιλότος|αγρότης|ζωγράφος|αστροναύτης|οδοντίατρος|μουσικός","lugares":"σπίτι|σχολείο|πάρκο|νοσοκομείο|μαγαζί|παραλία|βουνό|πόλη|φάρμα|ζωολογικός κήπος|αεροδρόμιο|έρημος|Χιλή|κόσμος","ropa":"μπλουζάκι|παντελόνι|φόρεμα|παπούτσι|κάλτσα|σκουφάκι|μπουφάν|κασκόλ|γάντια|γυαλιά|σακίδιο|καπέλο|ομπρέλα|ρολόι χειρός","naturaleza":"δέντρο|λουλούδι|σύννεφο|βροχή|θάλασσα|ουράνιο τόξο|φύλλο|πεταλούδα|μέλισσα|ψάρι|χελώνα|κουνέλι|ελέφαντας|λιοντάρι|μαϊμού|πιγκουίνος","acciones":"τρώω|πίνω|κοιμάμαι|παίζω|κάνω μπάνιο|πλένω|βουρτσίζω|τρέχω|περπατώ|πηδώ|διαβάζω|ζωγραφίζω|αγκαλιάζω|τραγουδώ|χορεύω","_c":"Ζώα|Φαγητό|Το σώμα μου|Πράγματα|Οικογένεια|Ήχοι|Αριθμοί|Συναισθήματα|Χρώματα και σχήματα|Επαγγέλματα|Μέρη του κόσμου|Ρούχα|Φύση|Ενέργειες"},"sv":{"animales":"hund|katt|ko|kyckling|anka|gris|får|häst","comida":"vatten|mjölk|bröd|äpple|banan|ägg|ost|kex","cuerpo":"öga|näsa|mun|öra|hand|fot|tand|tunga","cosas":"boll|bil|hus|bok|sko|sol|måne|ballong","familia":"mamma|pappa|bebis|mormor|morfar|hej|puss|hej då","sonidos":"tåg|bil|flygplan|klocka|ur|telefon","numeros":"ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio","emociones":"glad|ledsen|arg|rädd|överraskad|trött|kärlek|skratt|lugn","colores":"röd|blå|gul|grön|orange|lila|rosa|brun|svart|vit|cirkel|fyrkant|triangel|stjärna|romb|rektangel|hjärta","profesiones":"läkare|brandman|polis|kock|lärare|pilot|bonde|målare|astronaut|tandläkare|musiker","lugares":"hem|skola|park|sjukhus|affär|strand|berg|stad|bondgård|djurpark|flygplats|öken|Chile|världen","ropa":"t-shirt|byxor|klänning|sko|strumpa|mössa|jacka|halsduk|handskar|glasögon|ryggsäck|hatt|paraply|armbandsur","naturaleza":"träd|blomma|moln|regn|hav|regnbåge|löv|fjäril|bi|fisk|sköldpadda|kanin|elefant|lejon|apa|pingvin","acciones":"äta|dricka|sova|leka|bada|tvätta|borsta|springa|gå|hoppa|läsa|rita|krama|sjunga|dansa","_c":"Djur|Mat|Min kropp|Saker|Familj|Ljud|Siffror|Känslor|Färger och former|Yrken|Platser i världen|Kläder|Natur|Handlingar"},"vi":{"animales":"con chó|con mèo|con bò|gà con|con vịt|con heo|con cừu|con ngựa","comida":"nước|sữa|bánh mì|táo|chuối|trứng|phô mai|bánh quy","cuerpo":"mắt|mũi|miệng|tai|tay|chân|răng|lưỡi","cosas":"quả bóng|xe hơi|ngôi nhà|quyển sách|giày|mặt trời|mặt trăng|bóng bay","familia":"mẹ|bố|em bé|bà|ông|xin chào|hôn|tạm biệt","sonidos":"tàu hỏa|xe hơi|máy bay|chuông|đồng hồ|điện thoại","numeros":"một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười","emociones":"vui|buồn|giận|sợ|ngạc nhiên|mệt|yêu thương|cười|bình tĩnh","colores":"đỏ|xanh dương|vàng|xanh lá|cam|tím|hồng|nâu|đen|trắng|hình tròn|hình vuông|hình tam giác|ngôi sao|hình thoi|hình chữ nhật|trái tim","profesiones":"bác sĩ|lính cứu hỏa|cảnh sát|đầu bếp|cô giáo|phi công|nông dân|họa sĩ|phi hành gia|nha sĩ|nhạc sĩ","lugares":"nhà|trường học|công viên|bệnh viện|cửa hàng|bãi biển|núi|thành phố|nông trại|sở thú|sân bay|sa mạc|Chi-lê|thế giới","ropa":"áo thun|quần dài|váy|giày|tất|mũ len|áo khoác|khăn quàng|găng tay|kính|ba lô|mũ|ô|đồng hồ đeo tay","naturaleza":"cây|hoa|mây|mưa|biển|cầu vồng|lá|bướm|ong|cá|rùa|thỏ|voi|sư tử|khỉ|chim cánh cụt","acciones":"ăn|uống|ngủ|chơi|tắm|rửa|chải|chạy|đi bộ|nhảy|đọc|vẽ|ôm|hát|múa","_c":"Động vật|Đồ ăn|Cơ thể của em|Đồ vật|Gia đình|Âm thanh|Con số|Cảm xúc|Màu sắc và hình khối|Nghề nghiệp|Nơi trên thế giới|Quần áo|Thiên nhiên|Hành động"}};
+let NM = "Wichi";
+try { const g = localStorage.getItem("hablemos.nm"); if (g && g.trim()) NM = g.trim().slice(0, 16); } catch (e) {}
 let LG = "es";
 try { const g = localStorage.getItem("hablemos.lg"); if (g && IDIOMAS.some(x => x[0] === g) && TRAD[g]) LG = g; } catch (e) {}
 const ES_LG = LG === "es";
 const LGTAG = (IDIOMAS.find(x => x[0] === LG) || IDIOMAS[0])[4];
 const LGX = ES_LG ? null : LGTAG;   // idioma extra para decir palabras
+function renombrar(raiz) {
+  if (NM === "Wichi" || !raiz) return;
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) if (n.nodeValue.indexOf("Wichi") >= 0) n.nodeValue = n.nodeValue.replace(/Wichi/g, NM);
+  if (raiz.querySelectorAll) raiz.querySelectorAll("[aria-label],[alt],[title]").forEach(el => ["aria-label", "alt", "title"].forEach(a => { const v = el.getAttribute(a); if (v && v.indexOf("Wichi") >= 0) el.setAttribute(a, v.replace(/Wichi/g, NM)); }));
+}
+function iniciarRenombre() {
+  if (NM === "Wichi") return;
+  renombrar(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(x => { if (x.nodeType === 1) renombrar(x); else if (x.nodeType === 3 && x.nodeValue.indexOf("Wichi") >= 0) x.nodeValue = x.nodeValue.replace(/Wichi/g, NM); }))).observe(document.body, { childList: true, subtree: true });
+}
 function aplicarIdioma() {
   CATEGORIAS.forEach(c => { c.nes = c.nombre; });
   if (ES_LG) return;
@@ -1083,7 +1135,7 @@ function suavizar(rate, pitch) {
   return [r, p];
 }
 function decir(texto, { rate = 0.7, pitch = 1.2, lang = null } = {}) {
-  texto = String(texto).replace(/Wichi/g, "Güichi").replace(/([!?])\s*/g, "$1 ").replace(/\.\s*/g, ". ");
+  texto = String(texto).replace(/Wichi/g, NM === "Wichi" ? "Güichi" : NM).replace(/([!?])\s*/g, "$1 ").replace(/\.\s*/g, ". ");
   [rate, pitch] = suavizar(rate, pitch);
   moverBoca(texto, rate);
   if (NATIVA) {
@@ -1316,6 +1368,9 @@ function vistaInicio() {
       </a>
       <a class="cat ancho" href="#/a" style="--c:var(--pasto)" aria-label="Contar y asociar objetos" ${fid("tile-a", "Contar y asociar objetos", "🧩")}>
         <span class="e" aria-hidden="true">${emoImg("tile-a", "🧩")}</span><span class="n">Contar y asociar objetos</span>
+      </a>
+      <a class="cat ancho" href="#/f" style="--c:var(--mar)" aria-label="Hablar juntos" ${fid("tile-f", "Hablar juntos", "💬")}>
+        <span class="e" aria-hidden="true">${emoImg("tile-f", "💬")}</span><span class="n">Hablar juntos</span>
       </a>
       <a class="cat ancho" href="#/o" style="--c:var(--naranja)" aria-label="Libros para colorear" ${fid("tile-o", "Libros para colorear", "🖍️")}>
         <span class="e" aria-hidden="true">${emoImg("tile-o", "🖍️")}</span><span class="n">Libros para colorear</span>
@@ -2904,6 +2959,58 @@ async function aplicarCopia(o) {
     await IDB.set(k, b); AUDIOS.add(k);
   }
 }
+
+/* ---------- Nube (Firebase Firestore, por REST) ---------- */
+const CLAVE_NUBE = "hablemos.nube", CLAVE_NUBE_H = "hablemos.nube.h";
+function leerNube() { try { const n = JSON.parse(localStorage.getItem(CLAVE_NUBE) || "null"); return (n && n.p && n.k && n.c) ? n : null; } catch (e) { return null; } }
+const fsUrl = (n, ruta) => `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(n.p)}/databases/(default)/documents/familias/${encodeURIComponent(n.c)}/${ruta}`;
+async function errNube(r) {
+  let m = ""; try { m = ((await r.json()).error || {}).message || ""; } catch (e) {}
+  if (r.status === 403) return "La nube no dejó entrar. Revisa las reglas de Firestore (paso 3).";
+  if (r.status === 400 && /API key/i.test(m)) return "La clave de API no es correcta.";
+  if (r.status === 404) return "No encuentro la base de datos. Revisa el ID del proyecto y que exista Firestore.";
+  return "Error de la nube (" + r.status + ")";
+}
+async function nubeSubir() {
+  const n = leerNube(); if (!n) throw new Error("Primero guarda los datos de la nube.");
+  const o = JSON.parse(await armarCopia());
+  const docs = { meta: JSON.stringify({ etq: o.pers.etq, extras: o.pers.extras, ocultos: o.pers.ocultos }) };
+  Object.keys(o.pers.fotos || {}).forEach(k => { docs["foto_" + k] = o.pers.fotos[k]; });
+  Object.keys(o.audios || {}).forEach(k => { docs["voz_" + k] = o.audios[k]; });
+  const claves = Object.keys(docs);
+  for (const k of claves) {
+    let r;
+    try { r = await fetch(fsUrl(n, "items/" + encodeURIComponent(k)) + "?key=" + encodeURIComponent(n.k), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { v: { stringValue: docs[k] } } }) }); }
+    catch (e) { throw new Error("Sin conexión a internet."); }
+    if (!r.ok) throw new Error(await errNube(r));
+  }
+  return claves.length - 1;
+}
+async function nubeBajar(soloSiCambio) {
+  const n = leerNube(); if (!n) throw new Error("Primero guarda los datos de la nube.");
+  const todos = []; let token = "";
+  do {
+    let r;
+    try { r = await fetch(fsUrl(n, "items") + "?pageSize=100&key=" + encodeURIComponent(n.k) + (token ? "&pageToken=" + encodeURIComponent(token) : "")); }
+    catch (e) { throw new Error("Sin conexión a internet."); }
+    if (!r.ok) throw new Error(await errNube(r));
+    const j = await r.json(); (j.documents || []).forEach(d => todos.push(d)); token = j.nextPageToken || "";
+  } while (token);
+  const copia = { app: "hablemos", ver: 1, pers: { fotos: {}, etq: {}, extras: {}, ocultos: [] }, audios: {} };
+  let firma = todos.length;
+  todos.forEach(d => {
+    const id = decodeURIComponent(d.name.split("/").pop()), v = ((d.fields || {}).v || {}).stringValue || "";
+    firma += v.length;
+    if (id === "meta") { try { const m = JSON.parse(v); copia.pers.etq = m.etq || {}; copia.pers.extras = m.extras || {}; copia.pers.ocultos = m.ocultos || []; } catch (e) {} }
+    else if (id.indexOf("foto_") === 0) copia.pers.fotos[id.slice(5)] = v;
+    else if (id.indexOf("voz_") === 0) copia.audios[id.slice(4)] = v;
+  });
+  let vieja = ""; try { vieja = localStorage.getItem(CLAVE_NUBE_H) || ""; } catch (e) {}
+  if (soloSiCambio && vieja === String(firma)) return { nuevos: 0, fotos: 0, voces: 0 };
+  await aplicarCopia(copia);
+  try { localStorage.setItem(CLAVE_NUBE_H, String(firma)); } catch (e) {}
+  return { nuevos: 1, fotos: Object.keys(copia.pers.fotos).length, voces: Object.keys(copia.audios).length };
+}
 async function compartirCopia() {
   const txt = await armarCopia(), P = window.Capacitor && window.Capacitor.Plugins;
   if (P && P.Filesystem && P.Share) {
@@ -2936,8 +3043,42 @@ function vistaCopia() {
         <div class="btns"><button class="btn-ed" id="cp-act" type="button">🔄 Buscar actualización</button></div>
         <p class="ayuda-ad" id="cp-amsg" aria-live="polite">${esc(estadoAct)}</p>
       </div>
+      <div class="tarjeta"><h2>☁️ Sincronizar con internet</h2>
+        <p class="ayuda-ad" style="text-align:left">Para que las fotos y voces lleguen solas al teléfono de tu pareja. Usan los mismos tres datos en los dos teléfonos.</p>
+        <details class="ayuda-ad" style="text-align:left"><summary><b>Cómo crear la nube gratis (una sola vez)</b></summary>
+          <ol style="padding-left:18px;margin:8px 0">
+            <li>Entra a console.firebase.google.com con una cuenta de Google y crea un proyecto (sin Analytics).</li>
+            <li>Compilación › Firestore Database › Crear base de datos › modo de prueba.</li>
+            <li>En la pestaña Reglas pega esto y publica: <code>rules_version = '2'; service cloud.firestore { match /databases/{d}/documents { match /familias/{f}/items/{i} { allow read, write: if true; } } }</code></li>
+            <li>Engranaje › Configuración del proyecto › General: copia el «ID del proyecto» y la «Clave de API web».</li>
+            <li>Elige un código de familia largo y difícil de adivinar. Pon el mismo en los dos teléfonos.</li>
+          </ol></details>
+        <label for="nb-p" class="ayuda-ad" style="text-align:left;display:block">ID del proyecto</label><input id="nb-p" type="text" autocapitalize="off" autocomplete="off" style="width:100%;font-size:1rem;padding:8px;border-radius:12px;border:2px solid #cfd8ff">
+        <label for="nb-k" class="ayuda-ad" style="text-align:left;display:block">Clave de API web</label><input id="nb-k" type="text" autocapitalize="off" autocomplete="off" style="width:100%;font-size:1rem;padding:8px;border-radius:12px;border:2px solid #cfd8ff">
+        <label for="nb-c" class="ayuda-ad" style="text-align:left;display:block">Código de la familia</label><input id="nb-c" type="text" autocapitalize="off" autocomplete="off" style="width:100%;font-size:1rem;padding:8px;border-radius:12px;border:2px solid #cfd8ff">
+        <div class="btns"><button class="btn-ed" id="nb-sub" type="button">⬆️ Subir mis fotos y voces</button><button class="btn-ed" id="nb-baj" type="button">⬇️ Traer lo de la nube</button></div>
+        <p class="ayuda-ad" id="nb-msg" aria-live="polite">Al abrir la app con internet, trae sola lo nuevo. Para enviar tus cambios, pulsa «Subir».</p>
+      </div>
     </div>`;
   const msg = document.getElementById("cp-msg"), conf = document.getElementById("cp-conf");
+  (function () {
+    const nb = leerNube() || {}, m = document.getElementById("nb-msg");
+    ["p", "k", "c"].forEach(x => { document.getElementById("nb-" + x).value = nb[x] || ""; });
+    const guardarN = () => {
+      const n = { p: document.getElementById("nb-p").value.trim(), k: document.getElementById("nb-k").value.trim(), c: document.getElementById("nb-c").value.trim().replace(/[^A-Za-z0-9_-]/g, "") };
+      if (!n.p || !n.k || !n.c) { m.textContent = "Completa los tres datos (el código solo con letras, números, - o _)."; return false; }
+      try { localStorage.setItem(CLAVE_NUBE, JSON.stringify(n)); localStorage.removeItem(CLAVE_NUBE_H); } catch (e) {}
+      return true;
+    };
+    document.getElementById("nb-sub").onclick = async () => {
+      if (!guardarN()) return; m.textContent = "Subiendo…";
+      try { const c = await nubeSubir(); m.textContent = "¡Listo! Se subieron " + c + " fotos y voces."; } catch (e) { m.textContent = e.message || "No pude subir."; }
+    };
+    document.getElementById("nb-baj").onclick = async () => {
+      if (!guardarN()) return; m.textContent = "Trayendo…";
+      try { const r = await nubeBajar(false); m.textContent = "¡Listo! Ahora hay " + r.fotos + " fotos y " + r.voces + " voces de la nube."; } catch (e) { m.textContent = e.message || "No pude traer."; }
+    };
+  })();
   let pendiente = null;
   document.getElementById("cp-exp").onclick = async () => {
     msg.textContent = "Preparando la copia…";
@@ -3325,6 +3466,278 @@ function juegoAtrapa(area) {
   limpiezas.push(() => { vivo = false; cancelAnimationFrame(raf); });
 }
 
+
+/* ---------- Hablar juntos: frases, elegir entre dos, mi libro ---------- */
+const FR_START = ["Quiero", "Me gusta", "Veo"];
+const FR_OBJ = [
+  { id: "fo-agua", e: "💧", n: "Agua", f: "agua" }, { id: "fo-leche", e: "🥛", n: "Leche", f: "leche" }, { id: "fo-pan", e: "🍞", n: "Pan", f: "el pan" },
+  { id: "fo-manzana", e: "🍎", n: "Manzana", f: "la manzana" }, { id: "fo-galleta", e: "🍪", n: "Galleta", f: "la galleta" }, { id: "fo-platano", e: "🍌", n: "Plátano", f: "el plátano" },
+  { id: "fo-pelota", e: "⚽", n: "Pelota", f: "la pelota" }, { id: "fo-auto", e: "🚗", n: "Auto", f: "el auto" }, { id: "fo-libro", e: "📖", n: "Libro", f: "el libro" },
+  { id: "fo-osito", e: "🧸", n: "Osito", f: "el osito" }, { id: "fo-perro", e: "🐶", n: "Perro", f: "el perro" }, { id: "fo-gato", e: "🐱", n: "Gato", f: "el gato" },
+  { id: "fo-mama", e: "👩", n: "Mamá", f: "mamá", a: 1 }, { id: "fo-papa", e: "👨", n: "Papá", f: "papá", a: 1 }, { id: "fo-abuela", e: "👵", n: "Abuela", f: "abuela", a: 1 }
+];
+const EL_BASE = [
+  { id: "el-agua", e: "💧", n: "Agua", f: "agua" }, { id: "el-leche", e: "🥛", n: "Leche", f: "leche" },
+  { id: "el-manzana", e: "🍎", n: "Manzana", f: "la manzana" }, { id: "el-platano", e: "🍌", n: "Plátano", f: "el plátano" },
+  { id: "el-pan", e: "🍞", n: "Pan", f: "el pan" }, { id: "el-galleta", e: "🍪", n: "Galleta", f: "la galleta" },
+  { id: "el-jugar", e: "🧸", n: "Jugar", f: "jugar" }, { id: "el-dormir", e: "😴", n: "Dormir", f: "dormir" },
+  { id: "el-mama", e: "👩", n: "Mamá", f: "a mamá" }, { id: "el-papa", e: "👨", n: "Papá", f: "a papá" },
+  { id: "el-perro", e: "🐶", n: "Perro", f: "el perro" }, { id: "el-gato", e: "🐱", n: "Gato", f: "el gato" },
+  { id: "el-parque", e: "🌳", n: "Parque", f: "ir al parque" }, { id: "el-casa", e: "🏠", n: "Casa", f: "ir a casa" },
+  { id: "el-jugo", e: "🧃", n: "Jugo", f: "jugo" }, { id: "el-helado", e: "🍦", n: "Helado", f: "un helado" }
+];
+const LB_BASE = [
+  { id: "lb-mama", e: "👩", n: "Mamá", f: "Ella es mamá" }, { id: "lb-papa", e: "👨", n: "Papá", f: "Él es papá" },
+  { id: "lb-abuela", e: "👵", n: "Abuela", f: "Ella es la abuela" }, { id: "lb-abuelo", e: "👴", n: "Abuelo", f: "Él es el abuelo" },
+  { id: "lb-yo", e: "🧒", n: "Yo", f: "Este soy yo" }, { id: "lb-casa", e: "🏠", n: "Mi casa", f: "Esta es mi casa" },
+  { id: "lb-pieza", e: "🛏️", n: "Mi pieza", f: "Esta es mi pieza" }, { id: "lb-mascota", e: "🐾", n: "Mi mascota", f: "Esta es mi mascota" },
+  { id: "lb-comida", e: "🍽️", n: "Mi comida favorita", f: "Esta es mi comida favorita" }, { id: "lb-juguete", e: "🧸", n: "Mi juguete favorito", f: "Este es mi juguete favorito" }
+];
+function vistaHablar() {
+  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"]];
+  app.innerHTML = `
+    ${barraSuperior("#/m")}
+    <h1 class="titulo logo">${arcoiris("Hablar juntos")}</h1>
+    <nav class="grid-cat corto" aria-label="Hablar juntos">
+      ${t.map((x, i) => `<a class="cat${t.length % 2 && i === t.length - 1 ? " ancho" : ""}" href="${x[0]}" style="--c:${colorVar(x[3])}" aria-label="${x[1]}"><span class="e" aria-hidden="true">${x[2]}</span><span class="n">${x[1]}</span></a>`).join("")}
+    </nav>
+    <p class="ayuda-ad">Para jugar con un adulto al lado: nombrar, elegir y mirar fotos de la familia.</p>`;
+}
+// Barra de edición compartida (mantener presionado «Editar»)
+function barraEdicion(cont, ayuda, getEdit, setEdit, repintar, clave, prefijo) {
+  const edit = getEdit();
+  cont.innerHTML = edit
+    ? `<button class="btn-ed on" id="b-listo" type="button">✔ Listo</button><button class="btn-ed" id="b-rest" type="button">Volver a poner los quitados</button>`
+    : `<button class="btn-ed" id="b-editar" type="button" aria-label="Editar (mantener presionado)">✏️ Editar</button>`;
+  ayuda.textContent = edit ? "Toca un dibujo para cambiar su foto o su nombre. «Agregar» suma uno nuevo." : "Para adultos: mantenga presionado «Editar» para poner fotos y voces propias.";
+  if (edit) {
+    document.getElementById("b-listo").onclick = () => { setEdit(false); repintar(); };
+    document.getElementById("b-rest").onclick = () => { PERS.ocultos = PERS.ocultos.filter(x => !x.startsWith(prefijo)); guardarPers(); repintar(); };
+  } else mantener(document.getElementById("b-editar"), () => pedirPin(() => { setEdit(true); repintar(); }));
+}
+
+/* 1. Armar frases con dibujos */
+function vistaFrases() {
+  let edit = false, st = 0, sel = null, dichas = 0;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Armar frases")}</h1>
+    <div class="starters" id="starters" role="group" aria-label="Empezar la frase"></div>
+    <div class="tira-frase" id="tira" aria-live="polite"></div>
+    <div class="tablero-pedir" id="objs"></div>
+    <div class="barra-ed" id="barra-ed"></div><p class="ayuda-ad" id="ayuda-ad"></p>`;
+  const objs = document.getElementById("objs"), tira = document.getElementById("tira"), ss = document.getElementById("starters");
+  const frase = it => { const b = FR_OBJ.find(x => x.id === it.id); return FR_START[st] + " " + ((b && b.a && st !== 1) ? "a " : "") + it.f; };
+  function pintarTira() {
+    tira.innerHTML = `<span class="chip">${FR_START[st]}</span>` + (sel ? `${imagenDe(sel)}<span class="chip">${esc(sel.n)}</span><button class="btn-dilo" id="dilo" type="button" aria-label="Decir la frase">🔊</button>` : `<span class="chip suave">… toca un dibujo</span>`);
+    const d = document.getElementById("dilo"); if (d) d.onclick = () => decir(frase(sel), { rate: 0.78, pitch: 1.2 });
+  }
+  function pintar() {
+    ss.innerHTML = FR_START.map((s, i) => `<button type="button" class="starter${i === st ? " on" : ""}" data-i="${i}">${s}</button>`).join("");
+    ss.querySelectorAll(".starter").forEach(b => b.onclick = () => { st = +b.dataset.i; SFX.pop(); pintar(); if (sel) decir(frase(sel), { rate: 0.78, pitch: 1.2 }); });
+    const lista = itemsDe("frases", FR_OBJ);
+    objs.innerHTML = lista.map((it, i) => `<button class="tp" type="button" data-i="${i}" style="--c:${COL_T[i % COL_T.length]}" aria-label="${esc(it.n)}">${imagenDe(it)}<span class="nm">${esc(it.n)}</span>${edit ? `<span class="lapiz-e" aria-hidden="true">✏️</span>` : ""}</button>`).join("") + (edit ? `<button class="tp mas" type="button" id="agregar" aria-label="Agregar"><span class="im"><span aria-hidden="true">➕</span></span><span class="nm">Agregar</span></button>` : "");
+    objs.querySelectorAll(".tp[data-i]").forEach(b => b.onclick = () => {
+      const it = lista[+b.dataset.i];
+      if (edit) { abrirEditor({ item: it, clave: "frases", conFrase: true, alGuardar: pintar }); return; }
+      sel = it; SFX.pop(); pintarTira(); decir(frase(it), { rate: 0.78, pitch: 1.2 });
+      dichas++; if (dichas % 3 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); }
+    });
+    const ag = document.getElementById("agregar");
+    if (ag) ag.onclick = () => abrirEditor({ item: null, clave: "frases", conFrase: true, alGuardar: pintar });
+    pintarTira();
+    barraEdicion(document.getElementById("barra-ed"), document.getElementById("ayuda-ad"), () => edit, v => { edit = v; }, pintar, "frases", "fo-");
+  }
+  pintar();
+}
+
+/* 2. Elige uno de dos */
+function vistaElige() {
+  let edit = false, pares = [], ronda = 0, bloqueado = false, aciertos = 0;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Elige uno")}</h1>
+    <div id="zona"></div><div class="barra-ed" id="barra-ed"></div><p class="ayuda-ad" id="ayuda-ad"></p>`;
+  const zona = document.getElementById("zona");
+  function armar(lista) {
+    const ps = []; for (let i = 0; i < lista.length; i += 2) ps.push([lista[i], lista[(i + 1) % lista.length]]);
+    return barajar(ps).map(p => Math.random() < 0.5 ? p : [p[1], p[0]]);
+  }
+  function pintar() {
+    const lista = itemsDe("elige", EL_BASE);
+    if (edit) {
+      zona.innerHTML = `<div class="tablero-pedir">${lista.map((it, i) => `<button class="tp" type="button" data-i="${i}" style="--c:${COL_T[i % COL_T.length]}" aria-label="${esc(it.n)}">${imagenDe(it)}<span class="nm">${esc(it.n)}</span><span class="lapiz-e" aria-hidden="true">✏️</span></button>`).join("")}<button class="tp mas" type="button" id="agregar"><span class="im"><span aria-hidden="true">➕</span></span><span class="nm">Agregar</span></button></div>`;
+      zona.querySelectorAll(".tp[data-i]").forEach(b => b.onclick = () => abrirEditor({ item: lista[+b.dataset.i], clave: "elige", conFrase: true, alGuardar: pintar }));
+      document.getElementById("agregar").onclick = () => abrirEditor({ item: null, clave: "elige", conFrase: true, alGuardar: pintar });
+    } else {
+      if (lista.length < 2) { zona.innerHTML = `<p class="ayuda-ad">Agrega al menos dos cosas para elegir.</p>`; }
+      else { pares = armar(lista); ronda = 0; siguiente(); }
+    }
+    barraEdicion(document.getElementById("barra-ed"), document.getElementById("ayuda-ad"), () => edit, v => { edit = v; }, pintar, "elige", "el-");
+  }
+  function siguiente() {
+    bloqueado = false;
+    if (ronda >= pares.length) { pares = armar(itemsDe("elige", EL_BASE)); ronda = 0; }
+    const [a, b] = pares[ronda];
+    zona.innerHTML = `
+      <div class="pregunta" id="preg">¿Quieres <b>${esc(a.n)}</b> o <b>${esc(b.n)}</b>?</div>
+      <div class="elige-wrap">${[a, b].map((it, i) => `<button type="button" class="elige-c" data-i="${i}" style="--c:${COL_T[(ronda * 2 + i) % COL_T.length]}" aria-label="${esc(it.n)}">${imagenDe(it)}<span>${esc(it.n)}</span></button>`).join("")}</div>
+      <div class="fila-n"><button type="button" class="btn-ed" id="otra">⏭ Otra</button><button type="button" class="btn-ed" id="rep">🔁 Repetir</button></div>`;
+    const preguntar = () => decir(`¿Quieres ${a.n}, o ${b.n}?`, { rate: 0.75, pitch: 1.2 });
+    temporizadores.push(setTimeout(preguntar, 500));
+    document.getElementById("rep").onclick = preguntar;
+    document.getElementById("otra").onclick = () => { ronda++; siguiente(); };
+    zona.querySelectorAll(".elige-c").forEach(btn => btn.onclick = () => {
+      if (bloqueado) return; bloqueado = true;
+      const it = [a, b][+btn.dataset.i];
+      zona.querySelectorAll(".elige-c").forEach(x => x.classList.add(x === btn ? "elegida" : "otra"));
+      SFX.ding(2);
+      hablarItem(it, "¡Quiero " + it.f + "!", { rate: 0.78, pitch: 1.25 });
+      aciertos++; if (aciertos % 3 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); }
+      temporizadores.push(setTimeout(() => { ronda++; siguiente(); }, 2800));
+    });
+  }
+  pintar();
+}
+
+/* 3. Mi libro de fotos */
+function vistaLibroFotos(i) {
+  const lista = itemsDe("libro", LB_BASE);
+  if (!lista.length) { app.innerHTML = `${barraSuperior("#/f")}<p class="ayuda-ad">El libro está vacío.</p><div class="barra-ed" id="barra-ed"></div>`; i = 0; }
+  i = Math.max(0, Math.min(isNaN(i) ? 0 : i, Math.max(lista.length - 1, 0)));
+  const it = lista[i];
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Mi libro")}</h1>
+    ${it ? `<button type="button" class="pagina-libro" id="pag" aria-label="${esc(it.n)}">${imagenDe(it)}<span class="nom-libro">${esc(it.n)}</span><span class="oir-l" aria-hidden="true">🔊</span></button>
+    <div class="nav"><a href="${i > 0 ? "#/f/libro/" + (i - 1) : "#/f/libro/0"}" aria-label="Anterior">◀</a><b class="pag-n">${i + 1} / ${lista.length}</b><a href="${i < lista.length - 1 ? "#/f/libro/" + (i + 1) : "#/f"}" aria-label="Siguiente">▶</a></div>` : ""}
+    <div class="barra-ed" id="barra-ed"><button class="btn-ed" id="b-edit" type="button" aria-label="Editar esta página (mantener presionado)">✏️ Editar página</button><button class="btn-ed" id="b-nueva" type="button" aria-label="Página nueva (mantener presionado)">➕ Página nueva</button></div>
+    <p class="ayuda-ad">Para adultos: mantenga presionado para cambiar la foto, el nombre o grabar su voz.</p>`;
+  const decirPag = () => hablarItem(it, it.f, { rate: 0.75, pitch: 1.2 });
+  if (it) {
+    document.getElementById("pag").onclick = () => { SFX.pop(); decirPag(); };
+    temporizadores.push(setTimeout(decirPag, 600));
+    mantener(document.getElementById("b-edit"), () => pedirPin(() => abrirEditor({ item: it, clave: "libro", conFrase: true, alGuardar: () => { sinAnuncio = true; ruta(); sinAnuncio = false; } })));
+  } else document.getElementById("b-edit").hidden = true;
+  mantener(document.getElementById("b-nueva"), () => pedirPin(() => abrirEditor({ item: null, clave: "libro", conFrase: true, alGuardar: () => { location.hash = "#/f/libro/" + (itemsDe("libro", LB_BASE).length - 1); } })));
+}
+
+
+/* ---------- Imita a Wichi y cuentos sociales ---------- */
+const IM_ETAPAS = [
+  { id: "sonidos", n: "Sonidos", items: [["AAA", "aaah"], ["MMM", "mmmm"], ["OOO", "oooh"], ["UUU", "uuuh"], ["III", "iiih"], ["EEE", "eeeh"]] },
+  { id: "silabas", n: "Sílabas", items: [["PA", "pa"], ["MA", "ma"], ["BA", "ba"], ["TA", "ta"], ["PI", "pi"], ["MI", "mi"], ["PO", "po"], ["MO", "mo"]] },
+  { id: "palabras", n: "Palabras", items: [["Mamá", "mamá"], ["Papá", "papá"], ["Agua", "agua"], ["Pan", "pan"], ["Sí", "sí"], ["No", "no"], ["Más", "más"], ["Hola", "hola"], ["Ayuda", "ayuda"]] },
+  { id: "gestos", n: "Gestos", gesto: true, items: [["👋", "chao con la mano"], ["👏", "aplaudir"], ["😘", "mandar un beso"], ["🙌", "manos arriba"], ["👍", "pulgar arriba"], ["🤗", "dar un abrazo"]] }
+];
+// Escucha el micrófono hasta `ms` milisegundos; devuelve true si oyó un sonido.
+async function oirSonido(ms) {
+  const a = audio(); if (!a) throw new Error("sin audio");
+  const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
+  if (a.resume) a.resume();
+  const src = a.createMediaStreamSource(st), an = a.createAnalyser(); an.fftSize = 1024; src.connect(an);
+  const buf = new Float32Array(an.fftSize);
+  return new Promise(res => {
+    const ini = performance.now(); let piso = 0, n = 0, desde = 0, raf = 0, parado = false;
+    const fin = v => { if (parado) return; parado = true; cancelAnimationFrame(raf); try { src.disconnect(); } catch (e) {} st.getTracks().forEach(t => t.stop()); res(v); };
+    limpiezas.push(() => fin(false));
+    const lazo = now => {
+      if (parado) return; raf = requestAnimationFrame(lazo);
+      an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      const rms = Math.sqrt(s / buf.length), t = now - ini;
+      if (t < 700) { piso += rms; n++; return; }
+      const um = Math.max((n ? piso / n : 0.005) * 3.5, 0.03);
+      if (rms > um) { if (!desde) desde = now; if (now - desde > 120) fin(true); } else desde = 0;
+      if (t > ms) fin(false);
+    };
+    raf = requestAnimationFrame(lazo);
+  });
+}
+function vistaImita() {
+  let et = 0, k = 0, intentos = 0, ocupado = false;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Imita a Wichi")}</h1>
+    <div class="starters" id="etapas" role="group" aria-label="Qué imitar"></div>
+    <div class="imita-card" id="obj" aria-live="polite"></div>
+    <div class="imita-btns" id="btns"></div>
+    <p class="ayuda-ad" id="msg" aria-live="polite">Primero escucha a Wichi. Luego es tu turno. Cualquier intento vale. 💛</p>`;
+  const obj = document.getElementById("obj"), btns = document.getElementById("btns"), msg = document.getElementById("msg");
+  const E = () => IM_ETAPAS[et], T = () => E().items[k];
+  function exito() {
+    intentos++; registrar("voz", E().gesto ? T()[1] : T()[0]);
+    SFX.ding(intentos % 6); saltarWichi(); celebrar(); moverBoca("muy bien", 0.8);
+    decir(["¡Muy bien!", "¡Qué bien!", "¡Lo lograste!", "¡Bravo!"][intentos % 4], { rate: 0.85, pitch: 1.4 });
+    if (intentos % 3 === 0) { SFX.fanfarria(); darEstrella(); }
+    msg.textContent = "¡Intento " + intentos + "! Sigue cuando quieras.";
+  }
+  function escuchar() {
+    callarVoz(); const [, dice] = T(); const t = E().gesto ? "Haz como yo. " + dice : dice;
+    saltarWichi(); decir(t, { rate: 0.5, pitch: 1.25 }); moverBoca(t, 0.5);
+    if (!E().gesto) temporizadores.push(setTimeout(() => { decir(dice, { rate: 0.5, pitch: 1.25 }); moverBoca(dice, 0.5); }, 1900));
+  }
+  async function turno() {
+    if (ocupado) return; ocupado = true; msg.textContent = "Te escucho… 🎤";
+    try {
+      const ok = await oirSonido(4500);
+      msg.textContent = ok ? "" : "No te escuché. ¡Otra vez! 💛";
+      if (ok) exito(); else SFX.pop();
+    } catch (e) { msg.textContent = errorMic(e); }
+    ocupado = false;
+  }
+  function pintar() {
+    document.getElementById("etapas").innerHTML = IM_ETAPAS.map((x, i) => `<button type="button" class="starter${i === et ? " on" : ""}" data-i="${i}">${x.n}</button>`).join("");
+    document.querySelectorAll("#etapas .starter").forEach(b => b.onclick = () => { et = +b.dataset.i; k = 0; SFX.pop(); pintar(); });
+    obj.textContent = T()[0]; obj.classList.toggle("gesto", !!E().gesto);
+    btns.innerHTML = `<button type="button" id="b-esc">🔊 Escucha</button>${E().gesto ? "" : `<button type="button" id="b-mic">🎤 Tu turno</button>`}<button type="button" id="b-ok">⭐ ¡Lo intentó!</button><button type="button" id="b-sig">➡ Otra</button>`;
+    document.getElementById("b-esc").onclick = escuchar;
+    const m = document.getElementById("b-mic"); if (m) m.onclick = turno;
+    document.getElementById("b-ok").onclick = exito;
+    document.getElementById("b-sig").onclick = () => { k = (k + 1) % E().items.length; SFX.pop(); pintar(); temporizadores.push(setTimeout(escuchar, 300)); };
+  }
+  pintar();
+  temporizadores.push(setTimeout(escuchar, 900));
+}
+
+const CS_HIST = [
+  { id: "doctor", n: "Voy al doctor", e: "🩺", c: "--mar", p: [["🏠", "Hoy vamos al doctor."], ["🚗", "Vamos con mamá o papá."], ["🪑", "Esperamos en la sala. Podemos mirar un libro."], ["🩺", "El doctor me revisa con cuidado. Escucha mi corazón."], ["😮", "A veces puede doler un poquito, pero pasa rápido."], ["🎈", "¡Lo hice muy bien! Mamá y papá están contentos."]] },
+  { id: "dientes", n: "Lavo mis dientes", e: "🪥", c: "--pasto", p: [["🪥", "Es hora de lavar mis dientes."], ["💧", "Mojo el cepillo."], ["🦷", "Cepillo arriba y abajo."], ["🫧", "Saco la espuma de la boca."], ["😁", "¡Mis dientes quedaron limpios!"]] },
+  { id: "cumple", n: "Un cumpleaños", e: "🎂", c: "--rosa", p: [["🎂", "Hoy es un cumpleaños."], ["🎈", "Hay globos y mucha gente."], ["🎶", "Cantamos canciones."], ["🕯️", "Soplamos las velitas."], ["🍰", "Comemos torta y compartimos."], ["😊", "Fue un día muy feliz."]] },
+  { id: "jardin", n: "Voy al jardín", e: "🎒", c: "--naranja", p: [["🎒", "Hoy voy al jardín."], ["👋", "Le digo chao a mamá. Ella vuelve por mí."], ["🧒", "Juego con mis amigos."], ["🎨", "Pinto y canto con la tía."], ["🍎", "Como mi colación."], ["🏠", "Mamá viene a buscarme. ¡Qué contento!"]] },
+  { id: "enojo", n: "Cuando me enojo", e: "😠", c: "--coral", p: [["😠", "A veces me enojo. Es normal."], ["🌬️", "Respiro hondo: aire por la nariz y afuera por la boca."], ["🤗", "Pido un abrazo."], ["😌", "Me siento más tranquilo."]] },
+  { id: "pelo", n: "Me cortan el pelo", e: "💈", c: "--uva", p: [["💈", "Hoy me cortan el pelo."], ["🪑", "Me siento quieto en la silla."], ["✂️", "Las tijeras suenan chic chic. No duele."], ["🪞", "Me miro al espejo."], ["😎", "¡Qué lindo quedé!"]] }
+];
+const csBase = h => h.p.map((x, i) => ({ id: `cs-${h.id}-${i}`, e: x[0], n: "Página " + (i + 1), f: x[1] }));
+function vistaCuentosSoc() {
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Mis cuentos")}</h1>
+    <nav class="grid-cat corto" aria-label="Cuentos">
+      ${CS_HIST.map((h, i) => `<a class="cat${CS_HIST.length % 2 && i === CS_HIST.length - 1 ? " ancho" : ""}" href="#/f/cuentos/${h.id}/0" style="--c:${colorVar(h.c)}" aria-label="${h.n}"><span class="e" aria-hidden="true">${h.e}</span><span class="n">${h.n}</span></a>`).join("")}
+    </nav>
+    <p class="ayuda-ad">Cuentos cortos para anticipar lo que viene. Los adultos pueden poner fotos reales en cada página.</p>`;
+}
+function vistaCuentoSocial(id, i) {
+  const h = CS_HIST.find(x => x.id === id); if (!h) return vistaCuentosSoc();
+  const lista = itemsDe("cs-" + id, csBase(h));
+  i = Math.max(0, Math.min(isNaN(i) ? 0 : i, lista.length - 1));
+  const it = lista[i], ultima = i === lista.length - 1;
+  app.innerHTML = `
+    ${barraSuperior("#/f/cuentos")}
+    <h1 class="titulo logo">${arcoiris(h.n)}</h1>
+    <button type="button" class="pagina-libro" id="pag" aria-label="${esc(it.f)}">${imagenDe(it)}<span class="nom-libro cs-t">${esc(it.f)}</span><span class="oir-l" aria-hidden="true">🔊</span></button>
+    <div class="nav"><a href="${i > 0 ? `#/f/cuentos/${id}/${i - 1}` : `#/f/cuentos`}" aria-label="Anterior">◀</a><b class="pag-n">${i + 1} / ${lista.length}</b><a href="${ultima ? "#/f/cuentos" : `#/f/cuentos/${id}/${i + 1}`}" aria-label="${ultima ? "Terminar" : "Siguiente"}">${ultima ? "🎉" : "▶"}</a></div>
+    <div class="barra-ed"><button class="btn-ed" id="b-edit" type="button" aria-label="Editar esta página (mantener presionado)">✏️ Editar página</button><button class="btn-ed" id="b-nueva" type="button" aria-label="Página nueva (mantener presionado)">➕ Página nueva</button></div>
+    <p class="ayuda-ad">Para adultos: mantenga presionado para poner una foto real, cambiar el texto o grabar su voz.</p>`;
+  const decirPag = () => hablarItem(it, it.f, { rate: 0.75, pitch: 1.2 });
+  document.getElementById("pag").onclick = () => { SFX.pop(); decirPag(); };
+  temporizadores.push(setTimeout(decirPag, 600));
+  if (ultima) temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); }, 2600));
+  const recargar = () => { sinAnuncio = true; ruta(); sinAnuncio = false; };
+  mantener(document.getElementById("b-edit"), () => pedirPin(() => abrirEditor({ item: it, clave: "cs-" + id, conFrase: true, alGuardar: recargar })));
+  mantener(document.getElementById("b-nueva"), () => pedirPin(() => abrirEditor({ item: null, clave: "cs-" + id, conFrase: true, alGuardar: () => { location.hash = `#/f/cuentos/${id}/${itemsDe("cs-" + id, csBase(h)).length - 1}`; } })));
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -3351,6 +3764,7 @@ function frasePantalla(t, partes) {
     case "t": return "Vamos a pedir cosas. Toca un dibujo.";
     case "r": return partes[1] ? null : "Vamos a ver nuestro día";
     case "d": return "Vamos a dibujar. Elige un color.";
+    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
     case "o": return partes[2] !== undefined ? "Elige un color y toca el dibujo" : "Vamos a colorear";
     case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
     case "j": return partes[1] ? null : "Vamos a jugar. Elige un juego.";
@@ -3375,6 +3789,7 @@ function ruta() {
   else if (t === "p") fondo = "premios";
   else if (t === "d") fondo = "dibujo";
   else if (t === "o") fondo = "colorear";
+  else if (t === "f") fondo = "frases";
   else if (t === "s") fondo = "canciones";
   else if (t === "m" || t === "i" || t === "b") fondo = "menu";
   document.body.dataset.fondo = fondo;
@@ -3386,6 +3801,7 @@ function ruta() {
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
+  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
   else if (t === "o") { if (partes[2] !== undefined) vistaPaginaCol(partes[1], parseInt(partes[2], 10)); else if (partes[1]) vistaLibro(partes[1]); else vistaColorear(); }
   else if (t === "i") vistaInforme();
   else if (t === "b") vistaCopia();
@@ -3394,7 +3810,7 @@ function ruta() {
   else if (t === "s") { if (partes[1]) vistaCancion(partes[1]); else vistaCanciones(); }
   else if (t === "m") vistaInicio();
   else vistaPortada();
-  const tab = (t === "m" || t === "c" || t === "a" || (t === "k" && !partes[1])) ? "m" : t === "d" ? "d" : t === "o" ? "o" : t === "s" ? "s" : t === "t" ? "t" : t === "r" ? "r" : (t === "j" && !partes[1]) ? "j" : t === "p" ? "m" : null;
+  const tab = (t === "m" || t === "c" || t === "a" || (t === "k" && !partes[1])) ? "m" : t === "d" ? "d" : t === "f" ? "m" : t === "o" ? "o" : t === "s" ? "s" : t === "t" ? "t" : t === "r" ? "r" : (t === "j" && !partes[1]) ? "j" : t === "p" ? "m" : null;
   const barra = document.getElementById("tabs");
   barra.hidden = !tab; document.body.classList.toggle("con-tabs", !!tab);
   barra.querySelectorAll("a").forEach(x => x.classList.toggle("on", x.dataset.t === tab));
@@ -3411,6 +3827,8 @@ window.addEventListener("hashchange", ruta);
 (function () {
   const sel = document.getElementById("sel-idioma");
   sel.innerHTML = IDIOMAS.map(x => `<option value="${x[0]}"${x[0] === LG ? " selected" : ""}>${x[1]} ${x[2]} · ${x[3]}</option>`).join("");
+  const nm = document.getElementById("nom-masc"); nm.value = NM === "Wichi" ? "" : NM;
+  nm.onchange = () => { try { const v = nm.value.trim().slice(0, 16); if (v && v !== "Wichi") localStorage.setItem("hablemos.nm", v); else localStorage.removeItem("hablemos.nm"); } catch (e) {} location.reload(); };
   sel.onchange = () => { try { localStorage.setItem("hablemos.lg", sel.value); } catch (e) {} location.reload(); };
 })();
 document.getElementById("cerrar-hoja").onclick = () => { document.getElementById("hoja").hidden = true; };
@@ -3423,7 +3841,9 @@ aplicarIdioma();
 ruta();
 try { localStorage.removeItem("hablemos.boot"); } catch (e) {}
 if (location.search.indexOf("test") >= 0) window.__ev = s => eval(s);
+iniciarRenombre();
 setTimeout(() => revisarActualizacion(false), 4000);
+  setTimeout(() => { if (leerNube()) nubeBajar(true).then(r => { if (r.nuevos) { const t = location.hash.replace(/^#\/?/, "").split("/")[0]; if (!t || t === "m" || t === "t" || t === "r") { sinAnuncio = true; ruta(); sinAnuncio = false; } } }).catch(() => {}); }, 3000);
 }
 </script>
 </body>
