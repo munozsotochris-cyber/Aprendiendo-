@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 6;
+window.HABLEMOS_V = 5;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -624,16 +624,6 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .pagina-libro .im img { width: 100%; height: 100%; object-fit: cover; }
 .nom-libro { font-size: 1.7rem; font-weight: 900; text-align: center; }
 .oir-l { position: absolute; right: 18px; bottom: 16px; font-size: 1.8rem; }
-
-.imita-card { background: #fff; border-radius: 30px; text-align: center; padding: 22px 12px; font-size: clamp(3.2rem, 17vw, 5rem); font-weight: 900; color: #14307A; box-shadow: 0 7px 0 rgba(20,48,122,.25); margin-bottom: 14px; letter-spacing: .04em; }
-.imita-card.gesto { font-size: clamp(4.6rem, 26vw, 7rem); letter-spacing: 0; animation: gesto-m 1.2s ease-in-out infinite; }
-@keyframes gesto-m { 50% { transform: scale(1.1) rotate(-6deg); } }
-.imita-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-.imita-btns button { padding: 16px 8px; border-radius: 22px; border: 4px solid #fff; font-size: 1.15rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); background: linear-gradient(180deg, #5BC0FF, #1E82E8); box-shadow: 0 6px 0 #0F4FA8; min-width: 0; }
-.imita-btns button:nth-child(2) { background: linear-gradient(180deg, #FF8FB8, #E8387A); box-shadow: 0 6px 0 #A81F54; }
-.imita-btns button:nth-child(3) { background: linear-gradient(180deg, #7CFF9B, #19B35A); box-shadow: 0 6px 0 #0E7A3C; }
-.imita-btns button:nth-child(4) { background: linear-gradient(180deg, #FFC857, #F29A00); box-shadow: 0 6px 0 #A86500; }
-.cs-t { font-size: 1.35rem !important; line-height: 1.3; }
 </style>
 
 </head>
@@ -3494,12 +3484,12 @@ const LB_BASE = [
   { id: "lb-comida", e: "🍽️", n: "Mi comida favorita", f: "Esta es mi comida favorita" }, { id: "lb-juguete", e: "🧸", n: "Mi juguete favorito", f: "Este es mi juguete favorito" }
 ];
 function vistaHablar() {
-  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"]];
+  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"]];
   app.innerHTML = `
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("Hablar juntos")}</h1>
     <nav class="grid-cat corto" aria-label="Hablar juntos">
-      ${t.map((x, i) => `<a class="cat${t.length % 2 && i === t.length - 1 ? " ancho" : ""}" href="${x[0]}" style="--c:${colorVar(x[3])}" aria-label="${x[1]}"><span class="e" aria-hidden="true">${x[2]}</span><span class="n">${x[1]}</span></a>`).join("")}
+      ${t.map((x, i) => `<a class="cat${i === 2 ? " ancho" : ""}" href="${x[0]}" style="--c:${colorVar(x[3])}" aria-label="${x[1]}"><span class="e" aria-hidden="true">${x[2]}</span><span class="n">${x[1]}</span></a>`).join("")}
     </nav>
     <p class="ayuda-ad">Para jugar con un adulto al lado: nombrar, elegir y mirar fotos de la familia.</p>`;
 }
@@ -3622,122 +3612,6 @@ function vistaLibroFotos(i) {
   mantener(document.getElementById("b-nueva"), () => pedirPin(() => abrirEditor({ item: null, clave: "libro", conFrase: true, alGuardar: () => { location.hash = "#/f/libro/" + (itemsDe("libro", LB_BASE).length - 1); } })));
 }
 
-
-/* ---------- Imita a Wichi y cuentos sociales ---------- */
-const IM_ETAPAS = [
-  { id: "sonidos", n: "Sonidos", items: [["AAA", "aaah"], ["MMM", "mmmm"], ["OOO", "oooh"], ["UUU", "uuuh"], ["III", "iiih"], ["EEE", "eeeh"]] },
-  { id: "silabas", n: "Sílabas", items: [["PA", "pa"], ["MA", "ma"], ["BA", "ba"], ["TA", "ta"], ["PI", "pi"], ["MI", "mi"], ["PO", "po"], ["MO", "mo"]] },
-  { id: "palabras", n: "Palabras", items: [["Mamá", "mamá"], ["Papá", "papá"], ["Agua", "agua"], ["Pan", "pan"], ["Sí", "sí"], ["No", "no"], ["Más", "más"], ["Hola", "hola"], ["Ayuda", "ayuda"]] },
-  { id: "gestos", n: "Gestos", gesto: true, items: [["👋", "chao con la mano"], ["👏", "aplaudir"], ["😘", "mandar un beso"], ["🙌", "manos arriba"], ["👍", "pulgar arriba"], ["🤗", "dar un abrazo"]] }
-];
-// Escucha el micrófono hasta `ms` milisegundos; devuelve true si oyó un sonido.
-async function oirSonido(ms) {
-  const a = audio(); if (!a) throw new Error("sin audio");
-  const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
-  if (a.resume) a.resume();
-  const src = a.createMediaStreamSource(st), an = a.createAnalyser(); an.fftSize = 1024; src.connect(an);
-  const buf = new Float32Array(an.fftSize);
-  return new Promise(res => {
-    const ini = performance.now(); let piso = 0, n = 0, desde = 0, raf = 0, parado = false;
-    const fin = v => { if (parado) return; parado = true; cancelAnimationFrame(raf); try { src.disconnect(); } catch (e) {} st.getTracks().forEach(t => t.stop()); res(v); };
-    limpiezas.push(() => fin(false));
-    const lazo = now => {
-      if (parado) return; raf = requestAnimationFrame(lazo);
-      an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
-      const rms = Math.sqrt(s / buf.length), t = now - ini;
-      if (t < 700) { piso += rms; n++; return; }
-      const um = Math.max((n ? piso / n : 0.005) * 3.5, 0.03);
-      if (rms > um) { if (!desde) desde = now; if (now - desde > 120) fin(true); } else desde = 0;
-      if (t > ms) fin(false);
-    };
-    raf = requestAnimationFrame(lazo);
-  });
-}
-function vistaImita() {
-  let et = 0, k = 0, intentos = 0, ocupado = false;
-  app.innerHTML = `
-    ${barraSuperior("#/f")}
-    <h1 class="titulo logo">${arcoiris("Imita a Wichi")}</h1>
-    <div class="starters" id="etapas" role="group" aria-label="Qué imitar"></div>
-    <div class="imita-card" id="obj" aria-live="polite"></div>
-    <div class="imita-btns" id="btns"></div>
-    <p class="ayuda-ad" id="msg" aria-live="polite">Primero escucha a Wichi. Luego es tu turno. Cualquier intento vale. 💛</p>`;
-  const obj = document.getElementById("obj"), btns = document.getElementById("btns"), msg = document.getElementById("msg");
-  const E = () => IM_ETAPAS[et], T = () => E().items[k];
-  function exito() {
-    intentos++; registrar("voz", E().gesto ? T()[1] : T()[0]);
-    SFX.ding(intentos % 6); saltarWichi(); celebrar(); moverBoca("muy bien", 0.8);
-    decir(["¡Muy bien!", "¡Qué bien!", "¡Lo lograste!", "¡Bravo!"][intentos % 4], { rate: 0.85, pitch: 1.4 });
-    if (intentos % 3 === 0) { SFX.fanfarria(); darEstrella(); }
-    msg.textContent = "¡Intento " + intentos + "! Sigue cuando quieras.";
-  }
-  function escuchar() {
-    callarVoz(); const [, dice] = T(); const t = E().gesto ? "Haz como yo. " + dice : dice;
-    saltarWichi(); decir(t, { rate: 0.5, pitch: 1.25 }); moverBoca(t, 0.5);
-    if (!E().gesto) temporizadores.push(setTimeout(() => { decir(dice, { rate: 0.5, pitch: 1.25 }); moverBoca(dice, 0.5); }, 1900));
-  }
-  async function turno() {
-    if (ocupado) return; ocupado = true; msg.textContent = "Te escucho… 🎤";
-    try {
-      const ok = await oirSonido(4500);
-      msg.textContent = ok ? "" : "No te escuché. ¡Otra vez! 💛";
-      if (ok) exito(); else SFX.pop();
-    } catch (e) { msg.textContent = errorMic(e); }
-    ocupado = false;
-  }
-  function pintar() {
-    document.getElementById("etapas").innerHTML = IM_ETAPAS.map((x, i) => `<button type="button" class="starter${i === et ? " on" : ""}" data-i="${i}">${x.n}</button>`).join("");
-    document.querySelectorAll("#etapas .starter").forEach(b => b.onclick = () => { et = +b.dataset.i; k = 0; SFX.pop(); pintar(); });
-    obj.textContent = T()[0]; obj.classList.toggle("gesto", !!E().gesto);
-    btns.innerHTML = `<button type="button" id="b-esc">🔊 Escucha</button>${E().gesto ? "" : `<button type="button" id="b-mic">🎤 Tu turno</button>`}<button type="button" id="b-ok">⭐ ¡Lo intentó!</button><button type="button" id="b-sig">➡ Otra</button>`;
-    document.getElementById("b-esc").onclick = escuchar;
-    const m = document.getElementById("b-mic"); if (m) m.onclick = turno;
-    document.getElementById("b-ok").onclick = exito;
-    document.getElementById("b-sig").onclick = () => { k = (k + 1) % E().items.length; SFX.pop(); pintar(); temporizadores.push(setTimeout(escuchar, 300)); };
-  }
-  pintar();
-  temporizadores.push(setTimeout(escuchar, 900));
-}
-
-const CS_HIST = [
-  { id: "doctor", n: "Voy al doctor", e: "🩺", c: "--mar", p: [["🏠", "Hoy vamos al doctor."], ["🚗", "Vamos con mamá o papá."], ["🪑", "Esperamos en la sala. Podemos mirar un libro."], ["🩺", "El doctor me revisa con cuidado. Escucha mi corazón."], ["😮", "A veces puede doler un poquito, pero pasa rápido."], ["🎈", "¡Lo hice muy bien! Mamá y papá están contentos."]] },
-  { id: "dientes", n: "Lavo mis dientes", e: "🪥", c: "--pasto", p: [["🪥", "Es hora de lavar mis dientes."], ["💧", "Mojo el cepillo."], ["🦷", "Cepillo arriba y abajo."], ["🫧", "Saco la espuma de la boca."], ["😁", "¡Mis dientes quedaron limpios!"]] },
-  { id: "cumple", n: "Un cumpleaños", e: "🎂", c: "--rosa", p: [["🎂", "Hoy es un cumpleaños."], ["🎈", "Hay globos y mucha gente."], ["🎶", "Cantamos canciones."], ["🕯️", "Soplamos las velitas."], ["🍰", "Comemos torta y compartimos."], ["😊", "Fue un día muy feliz."]] },
-  { id: "jardin", n: "Voy al jardín", e: "🎒", c: "--naranja", p: [["🎒", "Hoy voy al jardín."], ["👋", "Le digo chao a mamá. Ella vuelve por mí."], ["🧒", "Juego con mis amigos."], ["🎨", "Pinto y canto con la tía."], ["🍎", "Como mi colación."], ["🏠", "Mamá viene a buscarme. ¡Qué contento!"]] },
-  { id: "enojo", n: "Cuando me enojo", e: "😠", c: "--coral", p: [["😠", "A veces me enojo. Es normal."], ["🌬️", "Respiro hondo: aire por la nariz y afuera por la boca."], ["🤗", "Pido un abrazo."], ["😌", "Me siento más tranquilo."]] },
-  { id: "pelo", n: "Me cortan el pelo", e: "💈", c: "--uva", p: [["💈", "Hoy me cortan el pelo."], ["🪑", "Me siento quieto en la silla."], ["✂️", "Las tijeras suenan chic chic. No duele."], ["🪞", "Me miro al espejo."], ["😎", "¡Qué lindo quedé!"]] }
-];
-const csBase = h => h.p.map((x, i) => ({ id: `cs-${h.id}-${i}`, e: x[0], n: "Página " + (i + 1), f: x[1] }));
-function vistaCuentosSoc() {
-  app.innerHTML = `
-    ${barraSuperior("#/f")}
-    <h1 class="titulo logo">${arcoiris("Mis cuentos")}</h1>
-    <nav class="grid-cat corto" aria-label="Cuentos">
-      ${CS_HIST.map((h, i) => `<a class="cat${CS_HIST.length % 2 && i === CS_HIST.length - 1 ? " ancho" : ""}" href="#/f/cuentos/${h.id}/0" style="--c:${colorVar(h.c)}" aria-label="${h.n}"><span class="e" aria-hidden="true">${h.e}</span><span class="n">${h.n}</span></a>`).join("")}
-    </nav>
-    <p class="ayuda-ad">Cuentos cortos para anticipar lo que viene. Los adultos pueden poner fotos reales en cada página.</p>`;
-}
-function vistaCuentoSocial(id, i) {
-  const h = CS_HIST.find(x => x.id === id); if (!h) return vistaCuentosSoc();
-  const lista = itemsDe("cs-" + id, csBase(h));
-  i = Math.max(0, Math.min(isNaN(i) ? 0 : i, lista.length - 1));
-  const it = lista[i], ultima = i === lista.length - 1;
-  app.innerHTML = `
-    ${barraSuperior("#/f/cuentos")}
-    <h1 class="titulo logo">${arcoiris(h.n)}</h1>
-    <button type="button" class="pagina-libro" id="pag" aria-label="${esc(it.f)}">${imagenDe(it)}<span class="nom-libro cs-t">${esc(it.f)}</span><span class="oir-l" aria-hidden="true">🔊</span></button>
-    <div class="nav"><a href="${i > 0 ? `#/f/cuentos/${id}/${i - 1}` : `#/f/cuentos`}" aria-label="Anterior">◀</a><b class="pag-n">${i + 1} / ${lista.length}</b><a href="${ultima ? "#/f/cuentos" : `#/f/cuentos/${id}/${i + 1}`}" aria-label="${ultima ? "Terminar" : "Siguiente"}">${ultima ? "🎉" : "▶"}</a></div>
-    <div class="barra-ed"><button class="btn-ed" id="b-edit" type="button" aria-label="Editar esta página (mantener presionado)">✏️ Editar página</button><button class="btn-ed" id="b-nueva" type="button" aria-label="Página nueva (mantener presionado)">➕ Página nueva</button></div>
-    <p class="ayuda-ad">Para adultos: mantenga presionado para poner una foto real, cambiar el texto o grabar su voz.</p>`;
-  const decirPag = () => hablarItem(it, it.f, { rate: 0.75, pitch: 1.2 });
-  document.getElementById("pag").onclick = () => { SFX.pop(); decirPag(); };
-  temporizadores.push(setTimeout(decirPag, 600));
-  if (ultima) temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); }, 2600));
-  const recargar = () => { sinAnuncio = true; ruta(); sinAnuncio = false; };
-  mantener(document.getElementById("b-edit"), () => pedirPin(() => abrirEditor({ item: it, clave: "cs-" + id, conFrase: true, alGuardar: recargar })));
-  mantener(document.getElementById("b-nueva"), () => pedirPin(() => abrirEditor({ item: null, clave: "cs-" + id, conFrase: true, alGuardar: () => { location.hash = `#/f/cuentos/${id}/${itemsDe("cs-" + id, csBase(h)).length - 1}`; } })));
-}
-
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -3764,7 +3638,7 @@ function frasePantalla(t, partes) {
     case "t": return "Vamos a pedir cosas. Toca un dibujo.";
     case "r": return partes[1] ? null : "Vamos a ver nuestro día";
     case "d": return "Vamos a dibujar. Elige un color.";
-    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
+    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : "Vamos a hablar juntos";
     case "o": return partes[2] !== undefined ? "Elige un color y toca el dibujo" : "Vamos a colorear";
     case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
     case "j": return partes[1] ? null : "Vamos a jugar. Elige un juego.";
@@ -3801,7 +3675,7 @@ function ruta() {
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
-  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
+  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else vistaHablar(); }
   else if (t === "o") { if (partes[2] !== undefined) vistaPaginaCol(partes[1], parseInt(partes[2], 10)); else if (partes[1]) vistaLibro(partes[1]); else vistaColorear(); }
   else if (t === "i") vistaInforme();
   else if (t === "b") vistaCopia();
