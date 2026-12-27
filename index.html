@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 11;
+window.HABLEMOS_V = 12;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -719,6 +719,22 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .lin-it { position: absolute; z-index: 1; font-size: 2.4rem; transform: translate(-50%, -50%); } .lin-it.vista { z-index: 5; animation: balanceo .8s ease-out; filter: drop-shadow(0 0 12px #FFD23F); }
 .manos-f { position: absolute; left: 12px; right: 12px; bottom: 24px; display: flex; gap: 14px; } .pad-m { flex: 1; aspect-ratio: 1; max-height: 40vh; border-radius: 36px; border: 6px solid #fff; background: radial-gradient(circle at 35% 30%, #fff, #8EE0FF); display: grid; place-items: center; font-size: 4.5rem; box-shadow: 0 8px 0 rgba(0,0,0,.3); touch-action: none; } .pad-m.on { background: radial-gradient(circle at 35% 30%, #fff, #7BE06A); transform: translateY(4px); }
 .estrella-m { position: absolute; left: 50%; top: 26%; transform: translateX(-50%) scale(calc(.6 + var(--k, 0) * 1.1)); font-size: 5rem; filter: grayscale(calc(1 - var(--k, 0))); transition: transform .1s; }
+.dif-g { position: absolute; left: 14px; right: 14px; top: 100px; bottom: 24px; display: grid; gap: 12px; align-content: center; }
+.dif-b, .fl-o, .mc-b { aspect-ratio: 1; border-radius: 26px; border: 5px solid #fff; background: radial-gradient(circle at 35% 30%, #fff, #E8F1FF); font-size: 3.4rem; box-shadow: 0 7px 0 rgba(0,0,0,.25); touch-action: manipulation; }
+.dif-b.bien, .fl-o.bien, .mc-b.bien, .tm-b.bien { background: radial-gradient(circle at 35% 30%, #fff, #A8EFA0); animation: golpe .3s ease; }
+.dif-b.no, .fl-o.no, .mc-b.no, .tm-b.no { animation: sacude .35s ease; }
+.fl-fila { position: absolute; left: 0; right: 0; top: 130px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; } .fl-i { font-size: 3.4rem; width: 70px; text-align: center; }
+.fl-ops { position: absolute; left: 14px; right: 14px; bottom: 40px; display: flex; gap: 12px; justify-content: center; } .fl-o { width: 28vw; max-width: 110px; }
+.sm-g { position: absolute; left: 14px; right: 14px; top: 110px; bottom: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sm-b { border-radius: 30px; border: 6px solid #fff; background: var(--k); opacity: .55; box-shadow: 0 8px 0 rgba(0,0,0,.3); touch-action: manipulation; } .sm-b.on { opacity: 1; filter: brightness(1.3); box-shadow: 0 0 40px var(--k), 0 8px 0 rgba(0,0,0,.3); }
+.tm-f { position: absolute; left: 0; right: 0; top: 110px; bottom: 30px; display: flex; gap: 14px; align-items: center; justify-content: center; } .tm-b { background: none; border: 0; padding: 4px; line-height: 1; border-radius: 24px; touch-action: manipulation; }
+.salas { position: absolute; left: 10px; right: 10px; top: 56px; display: flex; gap: 8px; justify-content: center; } .sala { flex: 1; display: grid; place-items: center; border-radius: 18px; border: 4px solid #fff; background: rgba(255,255,255,.6); font-size: 1.8rem; padding: 4px; } .sala b { font-size: .7rem; color: #14307a; } .sala.on { background: #FFD23F; }
+.mc-g { position: absolute; left: 14px; right: 14px; top: 170px; bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
+.hel-c { position: absolute; left: 0; right: 0; top: 90px; height: 330px; } .cono { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 7rem; filter: hue-rotate(-140deg) saturate(1.5); line-height: 1; }
+.bola { position: absolute; left: 50%; width: 92px; height: 92px; margin-left: -46px; border-radius: 50%; box-shadow: 0 5px 0 rgba(0,0,0,.2); animation: cae .3s ease-out; } @keyframes cae { from { transform: translateY(-60px); opacity: 0; } }
+.hel-s { position: absolute; left: 0; right: 0; bottom: 100px; display: flex; gap: 10px; justify-content: center; } .sab { width: 54px; height: 54px; border-radius: 50%; border: 5px solid #fff; background: var(--k); box-shadow: 0 5px 0 rgba(0,0,0,.25); touch-action: manipulation; }
+.chip-pal.on { background: #FFD23F; }
+.barra-r { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
 </style>
 
 </head>
@@ -1653,6 +1669,12 @@ function vistaJuegos() {
       <a class="cat" href="#/j/tren" style="--c:var(--naranja)" aria-label="Tren" ${fid("tile-j-tren", "Tren", "🚂")}><span class="e" aria-hidden="true">${emoImg("tile-j-tren", "🚂")}</span><span class="n">Tren</span></a>
       <a class="cat" href="#/j/ritmo" style="--c:var(--coral)" aria-label="Ritmo y palmas" ${fid("tile-j-ritmo", "Ritmo y palmas", "🥁")}><span class="e" aria-hidden="true">${emoImg("tile-j-ritmo", "🥁")}</span><span class="n">Ritmo y palmas</span></a>
       <a class="cat" href="#/j/palabra" style="--c:var(--naranja)" aria-label="Palabra de la semana" ${fid("tile-j-palabra", "Palabra de la semana", "⭐")}><span class="e" aria-hidden="true">${emoImg("tile-j-palabra", "⭐")}</span><span class="n">Palabra de la semana</span></a>
+      <a class="cat" href="#/j/diferente" style="--c:var(--mar)" aria-label="¿Cuál es diferente?" ${fid("tile-j-diferente", "¿Cuál es diferente?", "🔍")}><span class="e" aria-hidden="true">${emoImg("tile-j-diferente", "🔍")}</span><span class="n">¿Cuál es diferente?</span></a>
+      <a class="cat" href="#/j/falta" style="--c:var(--rosa)" aria-label="¿Qué falta?" ${fid("tile-j-falta", "¿Qué falta?", "🙈")}><span class="e" aria-hidden="true">${emoImg("tile-j-falta", "🙈")}</span><span class="n">¿Qué falta?</span></a>
+      <a class="cat" href="#/j/colores" style="--c:var(--uva)" aria-label="Luces de colores" ${fid("tile-j-colores", "Luces de colores", "🌈")}><span class="e" aria-hidden="true">${emoImg("tile-j-colores", "🌈")}</span><span class="n">Luces de colores</span></a>
+      <a class="cat" href="#/j/tamano" style="--c:var(--naranja)" aria-label="Grande y pequeño" ${fid("tile-j-tamano", "Grande y pequeño", "🐘")}><span class="e" aria-hidden="true">${emoImg("tile-j-tamano", "🐘")}</span><span class="n">Grande y pequeño</span></a>
+      <a class="cat" href="#/j/micasa" style="--c:var(--pasto)" aria-label="Mi casa" ${fid("tile-j-micasa", "Mi casa", "🏠")}><span class="e" aria-hidden="true">${emoImg("tile-j-micasa", "🏠")}</span><span class="n">Mi casa</span></a>
+      <a class="cat" href="#/j/helado" style="--c:var(--coral)" aria-label="Arma tu helado" ${fid("tile-j-helado", "Arma tu helado", "🍦")}><span class="e" aria-hidden="true">${emoImg("tile-j-helado", "🍦")}</span><span class="n">Arma tu helado</span></a>
       <a class="cat ancho" href="#/j/soplar" style="--c:var(--coral)" aria-label="Sopla velas" ${fid("tile-j-soplar", "Sopla velas", "🎂")}><span class="e" aria-hidden="true">${emoImg("tile-j-soplar", "🎂")}</span><span class="n">Sopla velas</span></a>
       <a class="cat" href="#/j/globos" style="--c:var(--mar)" aria-label="Globos" ${fid("tile-j-globos", "Globos", "🎈")}><span class="e" aria-hidden="true">${emoImg("tile-j-globos", "🎈")}</span><span class="n">Globos</span></a>
       <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas" ${fid("tile-j-estrellas", "Estrellas", "⭐")}><span class="e" aria-hidden="true">${emoImg("tile-j-estrellas", "⭐")}</span><span class="n">Estrellas</span></a>
@@ -1667,7 +1689,7 @@ function vistaJuegos() {
   activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo, palabra: juegoPalabra, soplar: juegoSoplar, latido: juegoLatido, ronroneo: juegoRonroneo, siente: juegoSiente, fuerza: juegoFuerza, caja: juegoCaja, campanas: juegoCampanas, arena: juegoArena, respira: juegoRespira, linterna: juegoLinterna, manos: juegoManos };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo, palabra: juegoPalabra, soplar: juegoSoplar, latido: juegoLatido, ronroneo: juegoRonroneo, siente: juegoSiente, fuerza: juegoFuerza, caja: juegoCaja, campanas: juegoCampanas, arena: juegoArena, respira: juegoRespira, linterna: juegoLinterna, manos: juegoManos, diferente: juegoDiferente, falta: juegoFalta, colores: juegoColores, tamano: juegoTamano, micasa: juegoMiCasa, helado: juegoHelado };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
@@ -2766,24 +2788,37 @@ const RUTINAS = [
   { id: "com", n: "Comida", e: "🍽️", color: "--pasto", pasos: [
     ["🧼", "Lavar las manos"], ["🪑", "Sentarse"], ["🍎", "Comer"], ["🥤", "Tomar agua"], ["🪥", "Lavar los dientes"], ["🧸", "Jugar"] ] },
   { id: "noc", n: "Noche", e: "🌙", color: "--uva", pasos: [
-    ["🍲", "Cenar"], ["🛁", "Bañarse"], ["🩳", "Ponerse el pijama"], ["🪥", "Lavar los dientes"], ["📖", "Leer un cuento"], ["😴", "A dormir"] ] }
+    ["🍲", "Cenar"], ["🛁", "Bañarse"], ["🩳", "Ponerse el pijama"], ["🪥", "Lavar los dientes"], ["📖", "Leer un cuento"], ["😴", "A dormir"] ] },
+  { id: "vest", n: "Vestirme", e: "👕", color: "--rosa", pasos: [["🩲", "Ponerme la ropa interior"], ["👕", "Ponerme la polera"], ["👖", "Ponerme el pantalón"], ["🧦", "Ponerme los calcetines"], ["👟", "Ponerme los zapatos"], ["🧥", "Ponerme la chaqueta"]] },
+  { id: "dien", n: "Lavar dientes", e: "🪥", color: "--mar", pasos: [["🧴", "Poner pasta"], ["🪥", "Cepillar arriba"], ["🪥", "Cepillar abajo"], ["🫧", "Escupir"], ["💧", "Enjuagar la boca"], ["😁", "Dientes limpios"]] },
+  { id: "bano", n: "Ir al baño", e: "🚽", color: "--pasto", pasos: [["🚽", "Sentarme en el baño"], ["🧻", "Limpiarme"], ["💦", "Tirar la cadena"], ["🧼", "Lavar las manos"], ["🧻", "Secar las manos"]] },
+  { id: "sal", n: "Salir", e: "🚗", color: "--coral", pasos: [["👟", "Ponerme los zapatos"], ["🧥", "Ponerme la chaqueta"], ["🎒", "Tomar mi mochila"], ["🔑", "Cerrar la puerta"], ["🚗", "Subir al auto"], ["🔒", "Ponerme el cinturón"]] },
+  { id: "lleg", n: "Llegar a casa", e: "🏠", color: "--naranja", pasos: [["🏠", "Llegar a casa"], ["👟", "Sacarme los zapatos"], ["🧼", "Lavar las manos"], ["🎒", "Dejar la mochila"], ["🥛", "Tomar una colación"], ["🧸", "Jugar"]] },
+  { id: "sie", n: "Siesta", e: "😴", color: "--uva", pasos: [["🚽", "Ir al baño"], ["🧸", "Tomar mi peluche"], ["🛏️", "Ir a la cama"], ["🌙", "Cerrar los ojos"], ["😴", "Dormir"], ["☀️", "Despertar"]] },
+  { id: "ord", n: "Ordenar", e: "🧹", color: "--sol", pasos: [["🧸", "Juntar los juguetes"], ["📦", "Guardar en la caja"], ["📚", "Guardar los libros"], ["🧹", "Barrer con mamá"], ["🙌", "Todo ordenado"]] },
+  { id: "afu", n: "Jugar afuera", e: "🌳", color: "--mar", pasos: [["🧴", "Ponerme bloqueador"], ["🧢", "Ponerme el gorro"], ["👟", "Ponerme los zapatos"], ["🌳", "Salir al patio"], ["⚽", "Jugar"], ["💧", "Tomar agua"], ["🧼", "Lavar las manos"]] }
 ];
 const baseRutina = r => r.pasos.map((p, i) => ({ id: `r-${r.id}-${i}`, e: p[0], n: p[1], f: p[1] }));
 
 function vistaRutinas() {
+  const R = todasRutinas();
   app.innerHTML = `
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("Mi día")}</h1>
     <nav class="grid-cat corto" aria-label="Rutinas">
-      ${RUTINAS.map((r, i) => `
-        <a class="cat${RUTINAS.length % 2 && i === RUTINAS.length - 1 ? " ancho" : ""}" href="#/r/${r.id}" style="--c:${colorVar(r.color)}" aria-label="${r.n}" ${fid("rutina-" + r.id, r.n, r.e)}>
-          <span class="e" aria-hidden="true">${emoImg("rutina-" + r.id, r.e)}</span><span class="n">${r.n}</span>
+      ${R.map((r, i) => `
+        <a class="cat${R.length % 2 && i === R.length - 1 ? " ancho" : ""}" href="#/r/${r.id}" style="--c:${colorVar(r.color)}" aria-label="${esc(r.n)}" ${fid("rutina-" + r.id, r.n, r.e)}>
+          <span class="e" aria-hidden="true">${emoImg("rutina-" + r.id, r.e)}</span><span class="n">${esc(r.n)}</span>
         </a>`).join("")}
-    </nav>`;
+    </nav>
+    <div class="barra-r"><button class="btn-ed" id="r-fotos" type="button" aria-label="Poner fotos (mantener presionado)">📷 Poner fotos</button><button class="btn-ed" id="r-nueva" type="button" aria-label="Nueva rutina (mantener presionado)">➕ Nueva rutina</button></div>
+    <p class="ayuda-ad">Para adultos: mantenga presionado un botón. «Poner fotos» cambia los dibujos por fotos de su casa. Dentro de cada rutina, «Editar» permite poner foto a cada paso. «Nueva rutina» crea una propia.</p>`;
+  mantener(document.getElementById("r-fotos"), () => { const b = document.getElementById("modo-fotos"); if (b) b.click(); });
+  mantener(document.getElementById("r-nueva"), () => pedirPin(nuevaRutina));
 }
 
 function vistaRutina(id) {
-  const r = RUTINAS.find(x => x.id === id);
+  const r = todasRutinas().find(x => x.id === id);
   if (!r) { location.hash = "#/r"; return; }
   let edit = false, hechos = 0, acabo = false;
   app.innerHTML = `
@@ -2799,7 +2834,7 @@ function vistaRutina(id) {
     cont.innerHTML = lista.map((it, i) => `
       <button class="paso${i < hechos ? " hecho" : ""}${i === hechos && !edit ? " ahora" : ""}" type="button" data-i="${i}" aria-label="${esc(it.n)}">
         ${imagenDe(it)}<span><span class="ahora-t">Ahora</span><span class="nm">${esc(it.n)}</span></span>
-      </button>`).join("") + (edit ? `<button class="paso" type="button" id="agregar"><span class="im"><span aria-hidden="true">➕</span></span><span class="nm">Agregar paso</span></button>` : "");
+      </button>`).join("") + (edit ? `<button class="paso" type="button" id="agregar"><span class="im"><span aria-hidden="true">➕</span></span><span class="nm">Agregar paso</span></button>` : (lista.length ? "" : `<p class="ayuda-ad">Esta rutina aún no tiene pasos. Mantenga presionado «Editar» para agregarlos con fotos.</p>`));
     cont.querySelectorAll(".paso[data-i]").forEach(b => b.onclick = () => {
       const i = parseInt(b.dataset.i, 10), it = lista[i];
       if (edit) { abrirEditor({ item: it, clave: "rut-" + r.id, conFrase: false, alGuardar: () => pintar(false) }); return; }
@@ -2814,13 +2849,15 @@ function vistaRutina(id) {
     const ag = document.getElementById("agregar");
     if (ag) ag.onclick = () => abrirEditor({ item: null, clave: "rut-" + r.id, conFrase: false, alGuardar: () => pintar(false) });
     barra.innerHTML = edit
-      ? `<button class="btn-ed on" id="listo" type="button">✔ Listo</button><button class="btn-ed" id="rest" type="button">Volver a poner los quitados</button>`
+      ? `<button class="btn-ed on" id="listo" type="button">✔ Listo</button><button class="btn-ed" id="rest" type="button">Volver a poner los quitados</button>${r.custom ? `<button class="btn-ed" id="borrar-r" type="button">🗑️ Borrar rutina</button>` : ""}`
       : `<button class="btn-ed" id="otra" type="button">🔄 Empezar de nuevo</button><button class="btn-ed" id="editar" type="button" aria-label="Editar (mantener presionado)">✏️ Editar</button>`;
     document.getElementById("ayuda-ad").textContent = edit
       ? "Toque un paso para cambiar su foto o su nombre."
       : "Para adultos: mantenga presionado «Editar» para usar fotos reales de su casa y su familia.";
     if (edit) {
       document.getElementById("listo").onclick = () => { edit = false; pintar(false); };
+      const br = document.getElementById("borrar-r");
+      if (br) br.onclick = () => { if (br.dataset.seguro) { guardarRutX(leerRutX().filter(x => x.id !== r.id)); location.hash = "#/r"; return; } br.dataset.seguro = "1"; br.textContent = "¿Seguro? Toque otra vez"; };
       document.getElementById("rest").onclick = () => { PERS.ocultos = PERS.ocultos.filter(x => !x.startsWith("r-" + r.id + "-")); guardarPers(); pintar(false); };
     } else {
       document.getElementById("otra").onclick = () => { hechos = 0; acabo = false; pintar(true); };
@@ -3284,7 +3321,9 @@ const LIBROS = {
   numeros: { nombre: "Números", emoji: "🔢", color: "--pasto", fondo: "numeros" },
   letras:  { nombre: "Letras", emoji: "🔤", color: "--mar", fondo: "letras" },
   animales:{ nombre: "Animales", emoji: "🐶", color: "--coral", fondo: "animales" },
-  frutas:  { nombre: "Frutas", emoji: "🍓", color: "--rosa", fondo: "comida" }
+  frutas:  { nombre: "Frutas", emoji: "🍓", color: "--rosa", fondo: "comida" },
+  vehiculos: { nombre: "Vehículos", emoji: "🚗", color: "--mar", fondo: "juegos" },
+  casa: { nombre: "Mi casa", emoji: "🏠", color: "--naranja", fondo: "cuentos" }
 };
 const ANIM = [
   ["Gato", "🐱", () => [Pa("M205 235Q285 225 262 150Q262 200 200 205Z"), E(150, 215, 58, 62), Pa("M103 92L106 40L142 68Z"), Pa("M197 92L194 40L158 68Z"), Ci(150, 122, 56), Ko(128, 115, 6), Ko(172, 115, 6), Pa("M144 135L156 135L150 144Z"), Li("M150 144Q140 156 130 150M150 144Q160 156 170 150M100 135L65 128M100 145L65 150M200 135L235 128M200 145L235 150")].join("")],
@@ -3352,13 +3391,15 @@ function paginaSvg(libro, i) {
   if (libro === "numeros") inner = svgNumero(i + 1);
   else if (libro === "letras") inner = svgLetra(i);
   else if (libro === "animales") inner = ANIM[i][2]();
+  else if (libro === "vehiculos") inner = VEHI[i][2]();
+  else if (libro === "casa") inner = CASA_C[i][2]();
   else inner = FRUT[i][2]();
   return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
 }
 function nombrePagina(libro, i) {
   if (libro === "numeros") return String(i + 1);
   if (libro === "letras") return LETRAS[i][0];
-  const a = libro === "animales" ? ANIM[i] : FRUT[i];
+  const a = libro === "animales" ? ANIM[i] : libro === "vehiculos" ? VEHI[i] : libro === "casa" ? CASA_C[i] : FRUT[i];
   return a[1];
 }
 const CLAVE_COL = "hablemos.col" + SUF;
@@ -3383,18 +3424,18 @@ function vistaLibro(libro) {
   app.innerHTML = `
     <div class="top"><a class="small-btn" href="#/o" aria-label="Volver">⬅️</a>${chispa()}<span class="pill" aria-label="Estrellas">⭐ ${leerEstrellas()}</span></div>
     <h1 class="titulo logo">${arcoiris(l.nombre)}</h1>
-    <div class="libro-grid">${Array.from({ length: 20 }, (_, i) => `<a class="pag-mini" href="#/o/${libro}/${i}" aria-label="Página ${i + 1}" data-i="${i}">${paginaSvg(libro, i)}${(col[libro + "-" + i] || {}).d ? '<b class="ok">⭐</b>' : ""}</a>`).join("")}</div>`;
+    <div class="libro-grid">${Array.from({ length: LARGO(libro) }, (_, i) => `<a class="pag-mini" href="#/o/${libro}/${i}" aria-label="Página ${i + 1}" data-i="${i}">${paginaSvg(libro, i)}${(col[libro + "-" + i] || {}).d ? '<b class="ok">⭐</b>' : ""}</a>`).join("")}</div>`;
   document.querySelectorAll(".pag-mini").forEach(a => pintarGuardado(a.querySelector("svg"), col[libro + "-" + a.dataset.i]));
 }
 function vistaPaginaCol(libro, i) {
-  const l = LIBROS[libro]; if (!l || !(i >= 0 && i < 20)) return vistaColorear();
+  const l = LIBROS[libro]; if (!l || !(i >= 0 && i < LARGO(libro))) return vistaColorear();
   const key = libro + "-" + i;
   app.innerHTML = `
     <div class="top"><a class="small-btn" href="#/o/${libro}" aria-label="Volver">⬅️</a>${chispa()}<span class="pill" aria-label="Estrellas">⭐ <b id="n-est">${leerEstrellas()}</b></span></div>
     <section class="colorear">
       <div class="lienzo" id="lienzo">${paginaSvg(libro, i)}</div>
       <div class="paleta" id="paleta">${COL_PAL.map((c, k) => `<button type="button" class="tinta${k === 0 ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="Color ${k + 1}"></button>`).join("")}<button type="button" class="tinta goma" data-c="#FFFFFF" aria-label="Goma">🧽</button><button type="button" class="tinta borra" id="limpiar-pag" aria-label="Borrar todo">🗑️</button></div>
-      <div class="nav"><a href="${i > 0 ? `#/o/${libro}/${i - 1}` : "#/o/" + libro}" aria-label="Anterior">◀</a><b class="pag-n">${i + 1} / 20</b><a href="${i < 19 ? `#/o/${libro}/${i + 1}` : "#/o/" + libro}" aria-label="Siguiente">▶</a></div>
+      <div class="nav"><a href="${i > 0 ? `#/o/${libro}/${i - 1}` : "#/o/" + libro}" aria-label="Anterior">◀</a><b class="pag-n">${i + 1} / ${LARGO(libro)}</b><a href="${i < LARGO(libro) - 1 ? `#/o/${libro}/${i + 1}` : "#/o/" + libro}" aria-label="Siguiente">▶</a></div>
     </section>`;
   const svg = document.querySelector("#lienzo svg");
   const zonas = [...svg.querySelectorAll(".z")];
@@ -4741,6 +4782,169 @@ function juegoManos(area) {
   aj(pl, true); aj(pr, false);
 }
 
+/* ---------- Más juegos: diferente, falta, colores, tamaño, mi casa, helado ---------- */
+function juegoDiferente(area) {
+  area.style.background = "linear-gradient(#C9F0FF, #8EC5FC)";
+  const PAR = [["🐶", "🐱"], ["🍎", "🍌"], ["🚗", "🚌"], ["⭐", "🌙"], ["🌞", "🌧️"], ["⚽", "🏀"], ["🧸", "🎈"], ["🐟", "🐦"], ["🍓", "🍇"], ["🌸", "🌳"]];
+  const N = [4, 6, 9][leerNivel() - 1], COLS = N === 4 ? 2 : 3;
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">¿Cuál es diferente? 🔍</p><div class="dif-g" id="dif" style="grid-template-columns:repeat(${COLS},1fr)"></div>`);
+  const g = document.getElementById("dif"), marc = document.getElementById("marc"); let ok = 0, vivo = true, bloq = false;
+  limpiezas.push(() => { vivo = false; });
+  function ronda() {
+    bloq = false; const [a, b] = barajar(PAR)[0].slice().sort(() => Math.random() - 0.5), r = Math.floor(Math.random() * N);
+    g.innerHTML = Array.from({ length: N }, (_, i) => `<button type="button" class="dif-b" data-ok="${i === r ? 1 : 0}" aria-label="Dibujo ${i + 1}">${i === r ? b : a}</button>`).join("");
+    g.querySelectorAll(".dif-b").forEach(x => x.addEventListener("pointerdown", ev => {
+      ev.preventDefault(); if (bloq) return;
+      if (x.dataset.ok === "1") { bloq = true; ok++; marc.textContent = ok; x.classList.add("bien"); SFX.ding(ok % 6); const r2 = x.getBoundingClientRect(); celebrar(r2.left + r2.width / 2, r2.top, ["⭐", "✨"], 6); decir("¡Ese es diferente!", { rate: 0.85, pitch: 1.4 }); if (ok % 5 === 0) { SFX.fanfarria(); darEstrella(); } Tj(ronda, 1600, () => vivo); }
+      else { SFX.pop(); x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 400); }
+    }));
+  }
+  ronda();
+}
+function juegoFalta(area) {
+  area.style.background = "linear-gradient(#FFE29F, #FFA99F)";
+  const TODOS = ["🍎", "🍌", "🐶", "🐱", "🚗", "⭐", "🧸", "🎈", "🐟", "🍓", "🌳", "⚽", "🐢", "🦋"], N = [3, 4, 5][leerNivel() - 1];
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p" id="fl-m"></p><div class="fl-fila" id="fl"></div><div class="fl-ops" id="fo"></div>`);
+  const fl = document.getElementById("fl"), fo = document.getElementById("fo"), m = document.getElementById("fl-m"), marc = document.getElementById("marc"); let vivo = true, ok = 0, falta = "", activo = false;
+  limpiezas.push(() => { vivo = false; });
+  const T = (fn, ms) => Tj(fn, ms, () => vivo);
+  function ronda() {
+    activo = false; fo.innerHTML = ""; const set = barajar(TODOS).slice(0, N + 2), vis = set.slice(0, N); falta = vis[Math.floor(Math.random() * N)];
+    m.textContent = "Mira bien… 👀"; fl.innerHTML = vis.map(e => `<span class="fl-i">${e}</span>`).join(""); decir("Mira bien", { rate: 0.85, pitch: 1.3 });
+    T(() => { fl.innerHTML = vis.map(() => `<span class="fl-i">🙈</span>`).join(""); }, 3200 - N * 100);
+    T(() => { const quedan = vis.filter(e => e !== falta); fl.innerHTML = quedan.map(e => `<span class="fl-i">${e}</span>`).join(""); m.textContent = "¿Qué falta? 🤔"; decir("¿Qué falta?", { rate: 0.85, pitch: 1.3 });
+      const ops = barajar([falta, set[N], set[N + 1]]); fo.innerHTML = ops.map(e => `<button type="button" class="fl-o" data-e="${e}">${e}</button>`).join(""); activo = true;
+      fo.querySelectorAll(".fl-o").forEach(b => b.addEventListener("pointerdown", ev => { ev.preventDefault(); if (!activo) return;
+        if (b.dataset.e === falta) { activo = false; ok++; marc.textContent = ok; b.classList.add("bien"); SFX.ding(ok % 6); celebrar(); decir("¡Muy bien!", { rate: 0.85, pitch: 1.4 }); if (ok % 4 === 0) { SFX.fanfarria(); darEstrella(); } T(ronda, 1800); }
+        else { SFX.pop(); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 400); } })); }, 4300 - N * 100);
+  }
+  ronda();
+}
+function juegoColores(area) {
+  area.style.background = "linear-gradient(#2B1055, #7597DE)";
+  const C = [["#FF3B3B", 262, "rojo"], ["#FFD400", 330, "amarillo"], ["#1DB954", 392, "verde"], ["#2979FF", 523, "azul"]];
+  const LON = [2, 3, 4][leerNivel() - 1];
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p" id="sm-m">Mira a Wichi 👀</p><div class="sm-g" id="sm">${C.map((c, i) => `<button type="button" class="sm-b" data-i="${i}" style="--k:${c[0]}" aria-label="${c[2]}" disabled></button>`).join("")}</div>`);
+  const bs = [...area.querySelectorAll(".sm-b")], m = document.getElementById("sm-m"), marc = document.getElementById("marc"); let vivo = true, sec = [], pos = 0, ok = 0, turno = false, ciclo = 0;
+  limpiezas.push(() => { vivo = false; });
+  const T = (fn, ms) => Tj(fn, ms, () => vivo);
+  function enc(i) { bs[i].classList.add("on"); tono(C[i][1], 0.35, "triangle", 0.3); setTimeout(() => bs[i].classList.remove("on"), 380); }
+  function mostrar() {
+    turno = false; pos = 0; bs.forEach(b => b.disabled = true); m.textContent = "Mira a Wichi 👀"; const c = ++ciclo;
+    sec.forEach((i, k) => T(() => enc(i), 900 + k * 700)); T(() => { if (c !== ciclo) return; turno = true; bs.forEach(b => b.disabled = false); m.textContent = "¡Tu turno! 👆"; }, 900 + sec.length * 700 + 200);
+  }
+  function nueva() { sec = Array.from({ length: Math.min(6, LON + Math.floor(ok / 3)) }, () => Math.floor(Math.random() * 4)); mostrar(); }
+  bs.forEach((b, i) => b.addEventListener("pointerdown", ev => {
+    ev.preventDefault(); if (!turno) return; enc(i);
+    if (i === sec[pos]) { pos++; if (pos === sec.length) { turno = false; ok++; marc.textContent = ok; celebrar(); SFX.ding(ok % 6); decir("¡Muy bien!", { rate: 0.85, pitch: 1.4 }); if (ok % 3 === 0) { SFX.fanfarria(); darEstrella(); } T(nueva, 1600); } }
+    else { turno = false; m.textContent = "Otra vez 💛"; T(mostrar, 1000); }
+  }));
+  T(nueva, 500);
+}
+function juegoTamano(area) {
+  area.style.background = "linear-gradient(#D4FC79, #96E6A1)";
+  const EM = ["🐘", "🐶", "🍎", "🚗", "⭐", "🐱", "🎈", "🧸"]; let ok = 0, vivo = true, bloq = false, grande = true;
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p" id="tm-m"></p><div class="tm-f" id="tm"></div>`);
+  const tm = document.getElementById("tm"), m = document.getElementById("tm-m"), marc = document.getElementById("marc");
+  limpiezas.push(() => { vivo = false; });
+  function ronda() {
+    bloq = false; grande = !grande; const e = barajar(EM)[0], tams = barajar([50, 90, 140]); m.textContent = grande ? "Toca el más grande 🐘" : "Toca el más pequeño 🐜"; decir(grande ? "Toca el más grande" : "Toca el más pequeño", { rate: 0.85, pitch: 1.3 });
+    tm.innerHTML = tams.map(t => `<button type="button" class="tm-b" data-t="${t}" style="font-size:${t}px" aria-label="Tamaño ${t}">${e}</button>`).join("");
+    tm.querySelectorAll(".tm-b").forEach(b => b.addEventListener("pointerdown", ev => { ev.preventDefault(); if (bloq) return; const t = +b.dataset.t;
+      if ((grande && t === 140) || (!grande && t === 50)) { bloq = true; ok++; marc.textContent = ok; SFX.ding(ok % 6); celebrar(); b.classList.add("bien"); if (ok % 5 === 0) { SFX.fanfarria(); darEstrella(); } Tj(ronda, 1500, () => vivo); }
+      else { SFX.pop(); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 400); } }));
+  }
+  ronda();
+}
+const CASA_J = {
+  "Dormitorio": [["🛏️", "la cama"], ["🧸", "el peluche"], ["👕", "la polera"], ["🪞", "el espejo"], ["👟", "los zapatos"]],
+  "Cocina": [["🍳", "la sartén"], ["🥄", "la cuchara"], ["🍽️", "el plato"], ["🥛", "el vaso"], ["🍎", "la fruta"]],
+  "Baño": [["🚽", "el inodoro"], ["🛁", "la tina"], ["🪥", "el cepillo"], ["🧼", "el jabón"], ["🧻", "el papel"]],
+  "Living": [["🛋️", "el sillón"], ["📺", "la tele"], ["🪴", "la planta"], ["💡", "la lámpara"], ["📚", "los libros"]]
+};
+function juegoMiCasa(area) {
+  area.style.background = "linear-gradient(#FFF1EB, #ACE0F9)";
+  const salas = Object.keys(CASA_J), ICO = { "Dormitorio": "🛏️", "Cocina": "🍳", "Baño": "🛁", "Living": "🛋️" };
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><div class="salas" id="salas">${salas.map((s, i) => `<button type="button" class="sala${i === 0 ? " on" : ""}" data-s="${s}">${ICO[s]}<b>${s}</b></button>`).join("")}</div><p class="pista-p" style="top:118px" id="mc-m"></p><div class="mc-g" id="mc"></div>`);
+  const mc = document.getElementById("mc"), m = document.getElementById("mc-m"), marc = document.getElementById("marc"); let sala = salas[0], ok = 0, obj = null, vivo = true, bloq = false;
+  limpiezas.push(() => { vivo = false; });
+  function ronda() {
+    bloq = false; const todos = CASA_J[sala], ops = barajar(todos).slice(0, 4); obj = ops[Math.floor(Math.random() * 4)];
+    m.textContent = "¿Dónde está " + obj[1] + "?"; decir("¿Dónde está " + obj[1] + "?", { rate: 0.8, pitch: 1.25 });
+    mc.innerHTML = ops.map(o => `<button type="button" class="mc-b" data-e="${o[0]}">${o[0]}</button>`).join("");
+    mc.querySelectorAll(".mc-b").forEach(b => b.addEventListener("pointerdown", ev => { ev.preventDefault(); if (bloq) return;
+      if (b.dataset.e === obj[0]) { bloq = true; ok++; marc.textContent = ok; b.classList.add("bien"); SFX.ding(ok % 6); celebrar(); decir("¡Sí! Es " + obj[1], { rate: 0.8, pitch: 1.3 }); if (ok % 4 === 0) { SFX.fanfarria(); darEstrella(); } Tj(ronda, 2000, () => vivo); }
+      else { SFX.pop(); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 400); } }));
+  }
+  area.querySelectorAll(".sala").forEach(b => b.addEventListener("pointerdown", ev => { ev.preventDefault(); sala = b.dataset.s; area.querySelectorAll(".sala").forEach(x => x.classList.toggle("on", x === b)); SFX.pop(); ronda(); }));
+  ronda();
+}
+function juegoHelado(area) {
+  area.style.background = "linear-gradient(#FFD6E8, #FFF5BA)";
+  const SAB = [["#FF8FB1", "frutilla"], ["#7B4A2B", "chocolate"], ["#FFF3B0", "vainilla"], ["#7ED8A4", "menta"], ["#FFB347", "naranja"]]; let bolas = [], listos = 0, vivo = true;
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">Arma tu helado 🍦</p><div class="hel-c" id="hel"><div class="cono">🔻</div></div><div class="hel-s">${SAB.map((s, i) => `<button type="button" class="sab" data-i="${i}" style="--k:${s[0]}" aria-label="${s[1]}"></button>`).join("")}</div><button class="tr-go" id="hel-ok" type="button">✅ ¡Listo!</button>`);
+  const hel = document.getElementById("hel"), marc = document.getElementById("marc");
+  limpiezas.push(() => { vivo = false; });
+  area.querySelectorAll(".sab").forEach(b => b.addEventListener("pointerdown", ev => { ev.preventDefault(); if (bolas.length >= 4) { SFX.pop(); return; }
+    const s = SAB[+b.dataset.i]; bolas.push(s); const d = document.createElement("div"); d.className = "bola"; d.style.background = `radial-gradient(circle at 35% 30%, #fff8, ${s[0]} 60%)`; d.style.bottom = (70 + (bolas.length - 1) * 52) + "px"; hel.appendChild(d);
+    SFX.pop(); tono(400 + bolas.length * 90, 0.15, "sine", 0.25); decir(s[1], { rate: 0.85, pitch: 1.3 }); }));
+  document.getElementById("hel-ok").onclick = () => {
+    if (!bolas.length) { SFX.pop(); return; }
+    listos++; marc.textContent = listos; const nom = bolas.map(b => b[1]).join(" y "); SFX.fanfarria(); celebrar(); decir("Un helado de " + nom + ". ¡Qué rico!", { rate: 0.8, pitch: 1.3 });
+    if (listos % 2 === 0) darEstrella(); bolas = []; setTimeout(() => { if (vivo) hel.querySelectorAll(".bola").forEach(x => x.remove()); }, 1800);
+  };
+}
+
+/* ---------- Libros para colorear nuevos ---------- */
+const VEHI = [
+  ["Auto", "🚗", () => [Re(40, 150, 220, 60, 22), Pa("M85 150L110 105L190 105L220 150Z"), Pa("M100 148L118 115L148 115L148 148Z"), Pa("M158 148L158 115L186 115L206 148Z"), Ci(90, 215, 28), Ci(210, 215, 28), Ko(90, 215, 8), Ko(210, 215, 8), Ci(250, 172, 8)].join("")],
+  ["Bus", "🚌", () => [Re(25, 90, 250, 120, 18), Re(38, 105, 40, 40, 6), Re(86, 105, 40, 40, 6), Re(134, 105, 40, 40, 6), Re(182, 105, 40, 40, 6), Re(232, 105, 32, 95, 6), Ci(80, 215, 26), Ci(210, 215, 26), Ko(80, 215, 8), Ko(210, 215, 8)].join("")],
+  ["Camión", "🚚", () => [Re(20, 100, 150, 110, 10), Pa("M170 140L170 210L275 210L275 165L240 140Z"), Pa("M180 150L180 175L232 175L222 150Z"), Ci(70, 222, 26), Ci(130, 222, 26), Ci(230, 222, 26), Ko(70, 222, 8), Ko(130, 222, 8), Ko(230, 222, 8)].join("")],
+  ["Tren", "🚂", () => [Re(50, 130, 170, 80, 12), Re(70, 95, 30, 40, 4), Ci(85, 75, 14), Ci(105, 55, 11), Re(170, 90, 60, 50, 6), Pa("M220 160L265 210L220 210Z"), Ci(85, 225, 22), Ci(140, 225, 22), Ci(195, 225, 22), Li("M20 250L280 250")].join("")],
+  ["Avión", "✈️", () => [E(150, 150, 120, 28), Pa("M140 150L90 70L120 70L190 150Z"), Pa("M140 150L90 230L120 230L190 150Z"), Pa("M45 150L20 110L55 110L80 150Z"), Ko(120, 148, 6), Ko(145, 148, 6), Ko(170, 148, 6)].join("")],
+  ["Barco", "🚢", () => [Pa("M30 190L270 190L235 245L65 245Z"), Re(110, 140, 80, 50, 6), Re(135, 105, 30, 35, 4), Ci(130, 165, 10), Ci(170, 165, 10), Li("M20 262Q45 248 70 262T120 262T170 262T220 262T270 262")].join("")],
+  ["Bicicleta", "🚲", () => [Ci(85, 200, 55), Ci(215, 200, 55), Li("M85 200L130 130L200 130L215 200M130 130L160 200L85 200M200 130L190 105L215 105"), Re(115, 110, 36, 12, 5), Ko(85, 200, 8), Ko(215, 200, 8)].join("")],
+  ["Moto", "🏍️", () => [Ci(75, 215, 40), Ci(225, 215, 40), Pa("M75 215L120 150L200 150L225 215Z"), Re(105, 135, 60, 16, 8), Li("M215 150L205 110L235 100"), Ko(75, 215, 9), Ko(225, 215, 9)].join("")],
+  ["Cohete", "🚀", () => [Pa("M150 20Q205 70 205 170L95 170Q95 70 150 20Z"), Ci(150, 100, 22), Pa("M95 150L55 210L95 195Z"), Pa("M205 150L245 210L205 195Z"), Pa("M120 175L150 255L180 175Z"), Re(115, 170, 70, 14, 5)].join("")],
+  ["Helicóptero", "🚁", () => [E(140, 170, 75, 45), Re(205, 160, 80, 16, 8), Ci(285, 168, 10), Re(60, 105, 170, 10, 5), Re(135, 110, 10, 30, 3), Pa("M95 150Q120 130 150 150L150 185L90 185Z"), Li("M80 235L210 235M105 215L100 235M175 215L180 235")].join("")],
+  ["Ambulancia", "🚑", () => [Re(30, 100, 240, 110, 16), Pa("M200 110L245 110L262 150L200 150Z"), Re(75, 125, 16, 56, 2), Re(55, 145, 56, 16, 2), Re(130, 85, 40, 14, 6), Ci(90, 220, 26), Ci(215, 220, 26), Ko(90, 220, 8), Ko(215, 220, 8)].join("")],
+  ["Tractor", "🚜", () => [Ci(95, 205, 55), Ci(230, 225, 34), Re(110, 130, 130, 60, 10), Re(115, 70, 80, 65, 8), Re(125, 82, 60, 40, 5), Re(215, 95, 14, 40, 4), Ko(95, 205, 10), Ko(230, 225, 8)].join("")]
+];
+const CASA_C = [
+  ["Casa", "🏠", () => [Re(55, 140, 190, 120, 6), Pa("M35 145L150 50L265 145Z"), Re(125, 190, 50, 70, 6), Re(75, 165, 36, 36, 4), Re(189, 165, 36, 36, 4), Re(205, 70, 28, 50, 3), Ci(40, 45, 22)].join("")],
+  ["Cama", "🛏️", () => [Re(35, 180, 230, 40, 8), Re(30, 120, 26, 100, 8), Re(56, 150, 208, 36, 10), E(95, 148, 36, 16), Re(40, 218, 14, 28, 3), Re(246, 218, 14, 28, 3)].join("")],
+  ["Silla", "🪑", () => [Re(95, 40, 110, 100, 10), Re(80, 140, 140, 30, 8), Re(85, 170, 18, 95, 4), Re(197, 170, 18, 95, 4)].join("")],
+  ["Mesa", "🍽️", () => [Re(135, 70, 30, 50, 8), Ci(150, 58, 16), Re(30, 120, 240, 30, 8), Re(55, 150, 22, 110, 4), Re(223, 150, 22, 110, 4)].join("")],
+  ["Lámpara", "💡", () => [Pa("M90 60L210 60L240 140L60 140Z"), Re(142, 140, 16, 100, 4), E(150, 250, 55, 14), Ko(150, 160, 5)].join("")],
+  ["Taza", "☕", () => [Pa("M70 110L230 110L215 230Q150 265 85 230Z"), Pa("M225 130Q285 130 280 180Q275 220 218 205L222 188Q255 195 258 175Q258 150 222 150Z"), Li("M110 90Q95 70 115 50M150 90Q135 70 155 45M190 90Q175 70 195 50"), E(150, 255, 95, 14)].join("")],
+  ["Reloj", "⏰", () => [Ci(80, 55, 22), Ci(220, 55, 22), Ci(150, 150, 105), Ci(150, 150, 85), Li("M150 150L150 95M150 150L195 165"), Ko(150, 80, 6), Ko(220, 150, 6), Ko(150, 220, 6), Ko(80, 150, 6)].join("")],
+  ["Zapato", "👟", () => [Re(30, 205, 240, 28, 12), Pa("M40 205L60 100Q70 70 100 80L160 130Q250 140 265 190L265 205Z"), Li("M105 105L125 125M120 95L140 115"), Estr(140, 165, 16)].join("")],
+  ["Paraguas", "☂️", () => [Pa("M30 150Q40 70 95 40L100 150Q65 125 30 150Z"), Pa("M95 40Q150 15 205 40L200 150Q180 120 150 150Q120 120 100 150Z"), Pa("M205 40Q260 70 270 150Q235 125 200 150Z"), Li("M150 150L150 235Q150 262 122 262")].join("")],
+  ["Llave", "🔑", () => [Ci(90, 130, 55), Ko(90, 130, 12), Re(130, 118, 150, 26, 6), Re(225, 144, 18, 30, 3), Re(255, 144, 18, 40, 3)].join("")],
+  ["Regalo", "🎁", () => [Re(60, 140, 180, 120, 8), Re(45, 105, 210, 40, 8), Re(137, 105, 26, 155, 3), Ci(120, 85, 26), Ci(180, 85, 26), Ci(150, 95, 14)].join("")],
+  ["Puerta", "🚪", () => [Re(80, 40, 140, 230, 10), Re(100, 60, 100, 90, 6), Re(100, 165, 100, 85, 6), Ci(190, 170, 10)].join("")]
+];
+const LARGO = libro => libro === "vehiculos" ? VEHI.length : libro === "casa" ? CASA_C.length : 20;
+
+/* ---------- Rutinas del hogar: más opciones y rutinas propias ---------- */
+const CLAVE_RUTX = "hablemos.rutx";
+function leerRutX() { try { const a = JSON.parse(localStorage.getItem(CLAVE_RUTX) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function guardarRutX(a) { try { localStorage.setItem(CLAVE_RUTX, JSON.stringify(a)); } catch (e) {} }
+const todasRutinas = () => RUTINAS.concat(leerRutX().map(x => ({ id: x.id, n: x.n, e: x.e, color: x.color || "--mar", pasos: [], custom: true })));
+function nuevaRutina() {
+  const div = document.createElement("div"); div.className = "hoja editor";
+  const EMS = ["🏠", "🧹", "🚗", "🛒", "🎂", "🐶", "🌳", "🎨", "🏫", "👵", "🏥", "✈️"];
+  div.innerHTML = `<div class="panel" role="dialog" aria-label="Nueva rutina"><h2>Nueva rutina</h2>
+    <label>Nombre<input id="rn-n" type="text" maxlength="20" autocomplete="off" placeholder="Por ejemplo: Ir a la abuela"></label>
+    <div class="chips-pal" id="rn-e">${EMS.map((e, i) => `<button type="button" class="chip-pal${i === 0 ? " on" : ""}" data-e="${e}">${e}</button>`).join("")}</div>
+    <div class="fila"><button class="ok" id="rn-ok" type="button">Crear</button><button id="rn-no" type="button">Cancelar</button></div></div>`;
+  document.body.appendChild(div); let em = EMS[0];
+  div.querySelectorAll("#rn-e .chip-pal").forEach(b => b.onclick = () => { em = b.dataset.e; div.querySelectorAll("#rn-e .chip-pal").forEach(x => x.classList.toggle("on", x === b)); });
+  div.querySelector("#rn-no").onclick = () => div.remove();
+  div.querySelector("#rn-ok").onclick = () => { const n = div.querySelector("#rn-n").value.trim(); if (!n) { div.querySelector("#rn-n").focus(); return; }
+    const a = leerRutX(), id = "x" + Date.now().toString(36); a.push({ id, n, e: em, color: ["--mar", "--rosa", "--naranja", "--pasto", "--uva", "--coral"][a.length % 6] }); guardarRutX(a); div.remove(); location.hash = "#/r/" + id; };
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -4759,7 +4963,7 @@ document.addEventListener("pointerdown", ev => {
 });
 setInterval(() => { if (!document.querySelector(".chispa.habla")) saltarWichi(); }, 9000);
 
-const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo", palabra: "a buscar la palabra de la semana", soplar: "a soplar las velas", latido: "a sentir el latido", ronroneo: "a acariciar a Wichi", siente: "a sentir y escuchar", fuerza: "a sentir suave y fuerte", caja: "a buscar la caja que tiembla", campanas: "a tocar las campanas", arena: "a dibujar en la arena", respira: "a respirar tranquilos", linterna: "a buscar con la linterna", manos: "con las dos manos" };
+const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo", palabra: "a buscar la palabra de la semana", soplar: "a soplar las velas", latido: "a sentir el latido", ronroneo: "a acariciar a Wichi", siente: "a sentir y escuchar", fuerza: "a sentir suave y fuerte", caja: "a buscar la caja que tiembla", campanas: "a tocar las campanas", arena: "a dibujar en la arena", respira: "a respirar tranquilos", linterna: "a buscar con la linterna", manos: "con las dos manos", diferente: "a buscar el diferente", falta: "a ver qué falta", colores: "con las luces de colores", tamano: "a ver grande y pequeño", micasa: "a recorrer la casa", helado: "a armar un helado" };
 function frasePantalla(t, partes) {
   switch (t) {
     case "m": return "¡Este es el menú! ¿Qué quieres hacer?";
