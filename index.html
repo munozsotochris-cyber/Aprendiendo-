@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 5;
+window.HABLEMOS_V = 7;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -624,6 +624,38 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .pagina-libro .im img { width: 100%; height: 100%; object-fit: cover; }
 .nom-libro { font-size: 1.7rem; font-weight: 900; text-align: center; }
 .oir-l { position: absolute; right: 18px; bottom: 16px; font-size: 1.8rem; }
+
+.imita-card { background: #fff; border-radius: 30px; text-align: center; padding: 22px 12px; font-size: clamp(3.2rem, 17vw, 5rem); font-weight: 900; color: #14307A; box-shadow: 0 7px 0 rgba(20,48,122,.25); margin-bottom: 14px; letter-spacing: .04em; }
+.imita-card.gesto { font-size: clamp(4.6rem, 26vw, 7rem); letter-spacing: 0; animation: gesto-m 1.2s ease-in-out infinite; }
+@keyframes gesto-m { 50% { transform: scale(1.1) rotate(-6deg); } }
+.imita-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.imita-btns button { padding: 16px 8px; border-radius: 22px; border: 4px solid #fff; font-size: 1.15rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); background: linear-gradient(180deg, #5BC0FF, #1E82E8); box-shadow: 0 6px 0 #0F4FA8; min-width: 0; }
+.imita-btns button:nth-child(2) { background: linear-gradient(180deg, #FF8FB8, #E8387A); box-shadow: 0 6px 0 #A81F54; }
+.imita-btns button:nth-child(3) { background: linear-gradient(180deg, #7CFF9B, #19B35A); box-shadow: 0 6px 0 #0E7A3C; }
+.imita-btns button:nth-child(4) { background: linear-gradient(180deg, #FFC857, #F29A00); box-shadow: 0 6px 0 #A86500; }
+.cs-t { font-size: 1.35rem !important; line-height: 1.3; }
+.sticker.bloq { filter: none; opacity: .9; }
+.sticker.bloq .sil { filter: brightness(0); opacity: .22; font-size: 2.6rem; }
+.burb { position: absolute; bottom: -110px; padding: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,.95); background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 10%, var(--c) 62%, rgba(255,255,255,.25)); box-shadow: inset -8px -8px 16px rgba(255,255,255,.45), 0 6px 12px rgba(0,60,120,.25); animation: subeb var(--d, 7s) linear forwards; touch-action: none; cursor: pointer; z-index: 2; }
+@keyframes subeb { to { transform: translateY(calc(-1 * var(--alto, 700px))); } }
+.luces { position: absolute; left: 14px; right: 14px; top: 78px; bottom: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: center; }
+.luz { aspect-ratio: 1; border-radius: 50%; border: 6px solid #fff; background: #3b3560; box-shadow: 0 8px 0 rgba(0,0,0,.35); font-size: 2.4rem; filter: grayscale(1) brightness(.7); touch-action: manipulation; }
+.luz.on { background: radial-gradient(circle at 35% 30%, #fff, var(--k) 55%); box-shadow: 0 0 30px var(--k), 0 8px 0 rgba(0,0,0,.35); filter: none; }
+.pais { position: absolute; left: 0; bottom: 168px; display: flex; font-size: 3.2rem; white-space: nowrap; transition: transform .35s ease-out; }
+.pais span { width: 80px; flex: none; text-align: center; }
+.via { position: absolute; left: 0; right: 0; bottom: 134px; height: 16px; background: repeating-linear-gradient(90deg, #6b4a2b 0 14px, #9a7048 14px 28px); border-top: 6px solid #666; }
+.tren { position: absolute; left: 20%; bottom: 142px; font-size: 5rem; line-height: 1; transform: scaleX(-1); }
+.tren.bota { animation: botat .3s ease; } @keyframes botat { 40% { transform: scaleX(-1) translateY(-14px); } }
+.tr-go { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 1.6rem; font-weight: 800; padding: 14px 28px; border-radius: 40px; border: 5px solid #fff; background: linear-gradient(#FF8A5C, #FF4D6D); color: #fff; box-shadow: 0 8px 0 rgba(0,0,0,.3); touch-action: manipulation; }
+.rt { position: absolute; inset: 52px 12px 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-around; }
+.rt-msg { margin: 0; font-size: 1.5rem; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); text-align: center; }
+.rt-w { height: 140px; display: grid; place-items: center; }
+.rt-pts { display: flex; gap: 10px; min-height: 30px; }
+.rt-pts i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.35); border: 3px solid #fff; }
+.rt-pts i.on { background: #FFD23F; box-shadow: 0 0 14px #FFD23F; }
+.rt-pad { width: min(60vw, 230px); aspect-ratio: 1; border-radius: 50%; border: 8px solid #fff; background: radial-gradient(circle at 35% 30%, #fff, #FFB703 55%); font-size: 5rem; box-shadow: 0 10px 0 rgba(0,0,0,.35); touch-action: manipulation; }
+.rt-pad:disabled { opacity: .55; filter: saturate(.4); }
+.rt-pad.toca { animation: golpe .22s ease; }
 </style>
 
 </head>
@@ -658,6 +690,11 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
       <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
       <li>La app funciona sin internet y no envía nada a ningún lado. El micrófono solo se usa en el juego «Hazme ruido» y al grabar voces; no se guarda nada salvo las voces que usted grabe.</li>
     </ul>
+    <div class="voces" id="perfiles">
+      <label for="sel-perfil"><b>👧👦 ¿Quién juega?</b> (cada niño o niña tiene sus propias estrellas, pegatinas, colores e informe)</label>
+      <select id="sel-perfil"></select>
+      <div style="display:flex;gap:6px;margin-top:6px"><input id="perfil-nuevo" type="text" maxlength="14" autocomplete="off" placeholder="Nombre" style="flex:1;min-width:0;font-size:1rem;padding:8px;border-radius:12px;border:2px solid #cfd8ff"><button class="btn-ed" id="perfil-add" type="button">➕ Agregar</button></div>
+    </div>
     <div class="voces" id="nombre-mascota">
       <label for="nom-masc"><b>🐱 Nombre de la mascota</b> (la app lo dirá en voz alta)</label>
       <input id="nom-masc" type="text" maxlength="16" autocomplete="off" placeholder="Wichi" style="width:100%;font-size:1.05rem;padding:8px;border-radius:12px;border:2px solid #cfd8ff">
@@ -959,21 +996,25 @@ function activarChips() {
 }
 
 const PREMIOS = [
-  { n: 3, e: "🐣", t: "Pollito" }, { n: 6, e: "🦋", t: "Mariposa" }, { n: 10, e: "🐬", t: "Delfín" },
-  { n: 15, e: "🦁", t: "León" }, { n: 20, e: "🚀", t: "Cohete" }, { n: 30, e: "🌈", t: "Arcoíris" },
-  { n: 40, e: "🦄", t: "Unicornio" }, { n: 50, e: "🏆", t: "Trofeo" }, { n: 70, e: "👑", t: "Corona" },
-  { n: 100, e: "🏅", t: "Medalla de oro" }
+  { n: 1, e: "🐱", t: "Gatito" }, { n: 2, e: "🐟", t: "Pececito" }, { n: 3, e: "🐣", t: "Pollito" },
+  { n: 5, e: "🐶", t: "Perrito" }, { n: 6, e: "🦋", t: "Mariposa" }, { n: 8, e: "🐢", t: "Tortuga" },
+  { n: 10, e: "🐬", t: "Delfín" }, { n: 12, e: "🐘", t: "Elefante" }, { n: 15, e: "🦁", t: "León" },
+  { n: 18, e: "🐙", t: "Pulpo" }, { n: 20, e: "🚀", t: "Cohete" }, { n: 25, e: "🦒", t: "Jirafa" },
+  { n: 30, e: "🌈", t: "Arcoíris" }, { n: 35, e: "🐼", t: "Panda" }, { n: 40, e: "🦄", t: "Unicornio" },
+  { n: 45, e: "🦖", t: "Dinosaurio" }, { n: 50, e: "🏆", t: "Trofeo" }, { n: 60, e: "🛸", t: "Platillo volador" },
+  { n: 70, e: "👑", t: "Corona" }, { n: 85, e: "🎡", t: "Rueda de la fortuna" }, { n: 100, e: "🏅", t: "Medalla de oro" },
+  { n: 125, e: "🏰", t: "Castillo" }, { n: 150, e: "🌟", t: "Súper estrella" }
 ];
 function mostrarPremio(pr) {
   if (document.querySelector(".premio-ov")) return;
   const ov = document.createElement("div");
   ov.className = "premio-ov";
   ov.innerHTML = `<div class="premio" role="dialog" aria-label="Nuevo premio">
-    <h2>¡Nuevo premio!</h2><span class="e">${pr.e}</span><div style="font-size:1.6rem">${pr.t}</div>
+    <h2>¡Nueva pegatina!</h2><span class="e">${pr.e}</span><div style="font-size:1.6rem">${pr.t}</div>
     <div>${pr.n} estrellas</div><button class="ok" type="button">¡Genial!</button></div>`;
   document.body.appendChild(ov);
   SFX.fanfarria(); celebrar(undefined, undefined, ["⭐", "✨", "🎉", "🎈"], 18);
-  decir(`¡Nuevo premio! Ganaste: ${pr.t}`, { rate: 0.8, pitch: 1.4 });
+  decir(`¡Nueva pegatina! Ganaste: ${pr.t}`, { rate: 0.8, pitch: 1.4 });
   ov.querySelector(".ok").onclick = () => ov.remove();
 }
 function banco() {
@@ -1148,8 +1189,14 @@ function callarVoz() {
   else if (TTS) { try { TTS.cancel(); } catch (e) {} }
 }
 
+/* ---------- Perfiles ---------- */
+const CLAVE_PF = "hablemos.perfil", CLAVE_PFS = "hablemos.perfiles";
+function leerPerfiles() { try { const a = JSON.parse(localStorage.getItem(CLAVE_PFS) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+const PERFIL = (() => { try { const id = localStorage.getItem(CLAVE_PF) || ""; return leerPerfiles().some(p => p.id === id) ? id : ""; } catch (e) { return ""; } })();
+const SUF = PERFIL ? "." + PERFIL : "";
+
 /* ---------- Estrellas ---------- */
-const CLAVE = "hablemos.estrellas";
+const CLAVE = "hablemos.estrellas" + SUF;
 function leerEstrellas() { try { return parseInt(localStorage.getItem(CLAVE) || "0", 10) || 0; } catch (e) { return 0; } }
 function sumarEstrella() {
   const n = leerEstrellas() + 1;
@@ -1159,7 +1206,7 @@ function sumarEstrella() {
   return n;
 }
 
-const CLAVE_G = "hablemos.guardado";
+const CLAVE_G = "hablemos.guardado" + SUF;
 const CLAVE_U = "hablemos.ultima";
 function ultimaRuta() { try { return localStorage.getItem(CLAVE_U) || "#/m"; } catch (e) { return "#/m"; } }
 function guardarProgreso() {
@@ -1169,7 +1216,7 @@ function guardarProgreso() {
 function leerGuardado() { try { return JSON.parse(localStorage.getItem(CLAVE_G) || "null"); } catch (e) { return null; } }
 const GEAR = `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="fill:#fff;filter:drop-shadow(0 2px 0 rgba(20,48,122,.5))"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>`;
 function arcoiris(t) { return [...t].map((l, i) => `<span style="--k:${i}">${l === " " ? "&nbsp;" : l}</span>`).join(""); }
-const NOMBRE = "Alessandro";
+const NOMBRE = PERFIL ? ((leerPerfiles().find(p => p.id === PERFIL) || {}).n || "amigo") : "Alessandro";
 const SALUDO = `¡Hola, ${NOMBRE}!`;
 const FRASES = [SALUDO, "¡Hola! Soy Wichi.", "¡Vamos a jugar!", "¡Qué divertido!", "¡Tú puedes!", "¡Muy bien!", "¡Aprendamos juntos!"];
 
@@ -1524,7 +1571,11 @@ function vistaJuegos() {
       <a class="cat" href="#/j/donde" style="--c:var(--pasto)" aria-label="¿Dónde está?" ${fid("tile-j-donde", "¿Dónde está?", "🙈")}><span class="e" aria-hidden="true">${emoImg("tile-j-donde", "🙈")}</span><span class="n">¿Dónde está?</span></a>
       <a class="cat" href="#/j/comer" style="--c:var(--rosa)" aria-label="Dar de comer" ${fid("tile-j-comer", "Dar de comer", "🍎")}><span class="e" aria-hidden="true">${emoImg("tile-j-comer", "🍎")}</span><span class="n">Dar de comer</span></a>
       <a class="cat" href="#/j/tambores" style="--c:var(--coral)" aria-label="Tambores" ${fid("tile-j-tambores", "Tambores", "🥁")}><span class="e" aria-hidden="true">${emoImg("tile-j-tambores", "🥁")}</span><span class="n">Tambores</span></a>
-      <a class="cat ancho" href="#/j/atrapa" style="--c:var(--mar)" aria-label="Atrapa pescados" ${fid("tile-j-atrapa", "Atrapa pescados", "🐟")}><span class="e" aria-hidden="true">${emoImg("tile-j-atrapa", "🐟")}</span><span class="n">Atrapa pescados</span></a>
+      <a class="cat" href="#/j/atrapa" style="--c:var(--mar)" aria-label="Atrapa pescados" ${fid("tile-j-atrapa", "Atrapa pescados", "🐟")}><span class="e" aria-hidden="true">${emoImg("tile-j-atrapa", "🐟")}</span><span class="n">Atrapa pescados</span></a>
+      <a class="cat" href="#/j/burbujas" style="--c:var(--mar)" aria-label="Burbujas" ${fid("tile-j-burbujas", "Burbujas", "🫧")}><span class="e" aria-hidden="true">${emoImg("tile-j-burbujas", "🫧")}</span><span class="n">Burbujas</span></a>
+      <a class="cat" href="#/j/luces" style="--c:var(--rosa)" aria-label="Luces" ${fid("tile-j-luces", "Luces", "💡")}><span class="e" aria-hidden="true">${emoImg("tile-j-luces", "💡")}</span><span class="n">Luces</span></a>
+      <a class="cat" href="#/j/tren" style="--c:var(--naranja)" aria-label="Tren" ${fid("tile-j-tren", "Tren", "🚂")}><span class="e" aria-hidden="true">${emoImg("tile-j-tren", "🚂")}</span><span class="n">Tren</span></a>
+      <a class="cat ancho" href="#/j/ritmo" style="--c:var(--coral)" aria-label="Ritmo y palmas" ${fid("tile-j-ritmo", "Ritmo y palmas", "🥁")}><span class="e" aria-hidden="true">${emoImg("tile-j-ritmo", "🥁")}</span><span class="n">Ritmo y palmas</span></a>
       <a class="cat" href="#/j/globos" style="--c:var(--mar)" aria-label="Globos" ${fid("tile-j-globos", "Globos", "🎈")}><span class="e" aria-hidden="true">${emoImg("tile-j-globos", "🎈")}</span><span class="n">Globos</span></a>
       <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas" ${fid("tile-j-estrellas", "Estrellas", "⭐")}><span class="e" aria-hidden="true">${emoImg("tile-j-estrellas", "⭐")}</span><span class="n">Estrellas</span></a>
       <a class="cat" href="#/j/memoria" style="--c:var(--rosa)" aria-label="Memoria" ${fid("tile-j-memoria", "Memoria", "🃏")}><span class="e" aria-hidden="true">${emoImg("tile-j-memoria", "🃏")}</span><span class="n">Memoria</span></a>
@@ -1538,7 +1589,7 @@ function vistaJuegos() {
   activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
@@ -1983,14 +2034,14 @@ function vistaPremios() {
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("¡Mis premios!")}</h1>
     <div class="estado">
-      <div>⭐ ${n} ${n === 1 ? "estrella" : "estrellas"}</div>
+      <div>⭐ ${n} ${n === 1 ? "estrella" : "estrellas"} · 🎟️ ${PREMIOS.filter(x => n >= x.n).length} de ${PREMIOS.length} pegatinas</div>
       <div class="progreso" aria-hidden="true"><i style="--p:${pct}%"></i></div>
       <div>${sig ? `Te faltan ${sig.n - n} para ganar ${sig.e} ${sig.t}` : "¡Tienes todos los premios! 🎉"}</div>
     </div>
     <div class="album" aria-label="Pegatinas">
       ${PREMIOS.map((p, i) => n >= p.n
         ? `<button class="sticker" type="button" data-i="${i}" aria-label="${p.t}"><span>${p.e}</span><small>${p.t}</small></button>`
-        : `<div class="sticker bloq" aria-label="Bloqueado, ${p.n} estrellas"><span>🔒</span><small>${p.n} ⭐</small></div>`).join("")}
+        : `<div class="sticker bloq" aria-label="Bloqueado, ${p.n} estrellas"><span class="sil">${p.e}</span><small>${p.n} ⭐</small></div>`).join("")}
     </div>`;
   document.querySelectorAll(".sticker[data-i]").forEach(b => b.onclick = () => {
     const p = PREMIOS[parseInt(b.dataset.i, 10)];
@@ -2344,7 +2395,7 @@ function vistaCancion(id) {
 }
 
 /* ---------- Registro de uso (para el informe) ---------- */
-const CLAVE_R = "hablemos.reg";
+const CLAVE_R = "hablemos.reg" + SUF;
 function leerReg() { try { return JSON.parse(localStorage.getItem(CLAVE_R) || "[]"); } catch (e) { return []; } }
 function registrar(k, n) {
   try {
@@ -3191,7 +3242,7 @@ function nombrePagina(libro, i) {
   const a = libro === "animales" ? ANIM[i] : FRUT[i];
   return a[1];
 }
-const CLAVE_COL = "hablemos.col";
+const CLAVE_COL = "hablemos.col" + SUF;
 function leerCol() { try { return JSON.parse(localStorage.getItem(CLAVE_COL) || "{}") || {}; } catch (e) { return {}; } }
 function guardarCol(o) { try { localStorage.setItem(CLAVE_COL, JSON.stringify(o)); } catch (e) {} }
 function pintarGuardado(svg, fills) {
@@ -3484,12 +3535,12 @@ const LB_BASE = [
   { id: "lb-comida", e: "🍽️", n: "Mi comida favorita", f: "Esta es mi comida favorita" }, { id: "lb-juguete", e: "🧸", n: "Mi juguete favorito", f: "Este es mi juguete favorito" }
 ];
 function vistaHablar() {
-  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"]];
+  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"]];
   app.innerHTML = `
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("Hablar juntos")}</h1>
     <nav class="grid-cat corto" aria-label="Hablar juntos">
-      ${t.map((x, i) => `<a class="cat${i === 2 ? " ancho" : ""}" href="${x[0]}" style="--c:${colorVar(x[3])}" aria-label="${x[1]}"><span class="e" aria-hidden="true">${x[2]}</span><span class="n">${x[1]}</span></a>`).join("")}
+      ${t.map((x, i) => `<a class="cat${t.length % 2 && i === t.length - 1 ? " ancho" : ""}" href="${x[0]}" style="--c:${colorVar(x[3])}" aria-label="${x[1]}"><span class="e" aria-hidden="true">${x[2]}</span><span class="n">${x[1]}</span></a>`).join("")}
     </nav>
     <p class="ayuda-ad">Para jugar con un adulto al lado: nombrar, elegir y mirar fotos de la familia.</p>`;
 }
@@ -3612,6 +3663,276 @@ function vistaLibroFotos(i) {
   mantener(document.getElementById("b-nueva"), () => pedirPin(() => abrirEditor({ item: null, clave: "libro", conFrase: true, alGuardar: () => { location.hash = "#/f/libro/" + (itemsDe("libro", LB_BASE).length - 1); } })));
 }
 
+
+/* ---------- Imita a Wichi y cuentos sociales ---------- */
+const IM_ETAPAS = [
+  { id: "sonidos", n: "Sonidos", items: [["AAA", "aaah"], ["MMM", "mmmm"], ["OOO", "oooh"], ["UUU", "uuuh"], ["III", "iiih"], ["EEE", "eeeh"]] },
+  { id: "silabas", n: "Sílabas", items: [["PA", "pa"], ["MA", "ma"], ["BA", "ba"], ["TA", "ta"], ["PI", "pi"], ["MI", "mi"], ["PO", "po"], ["MO", "mo"]] },
+  { id: "palabras", n: "Palabras", items: [["Mamá", "mamá"], ["Papá", "papá"], ["Agua", "agua"], ["Pan", "pan"], ["Sí", "sí"], ["No", "no"], ["Más", "más"], ["Hola", "hola"], ["Ayuda", "ayuda"]] },
+  { id: "gestos", n: "Gestos", gesto: true, items: [["👋", "chao con la mano"], ["👏", "aplaudir"], ["😘", "mandar un beso"], ["🙌", "manos arriba"], ["👍", "pulgar arriba"], ["🤗", "dar un abrazo"]] }
+];
+// Escucha el micrófono hasta `ms` milisegundos; devuelve true si oyó un sonido.
+async function oirSonido(ms) {
+  const a = audio(); if (!a) throw new Error("sin audio");
+  const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
+  if (a.resume) a.resume();
+  const src = a.createMediaStreamSource(st), an = a.createAnalyser(); an.fftSize = 1024; src.connect(an);
+  const buf = new Float32Array(an.fftSize);
+  return new Promise(res => {
+    const ini = performance.now(); let piso = 0, n = 0, desde = 0, raf = 0, parado = false;
+    const fin = v => { if (parado) return; parado = true; cancelAnimationFrame(raf); try { src.disconnect(); } catch (e) {} st.getTracks().forEach(t => t.stop()); res(v); };
+    limpiezas.push(() => fin(false));
+    const lazo = now => {
+      if (parado) return; raf = requestAnimationFrame(lazo);
+      an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      const rms = Math.sqrt(s / buf.length), t = now - ini;
+      if (t < 700) { piso += rms; n++; return; }
+      const um = Math.max((n ? piso / n : 0.005) * 3.5, 0.03);
+      if (rms > um) { if (!desde) desde = now; if (now - desde > 120) fin(true); } else desde = 0;
+      if (t > ms) fin(false);
+    };
+    raf = requestAnimationFrame(lazo);
+  });
+}
+function vistaImita() {
+  let et = 0, k = 0, intentos = 0, ocupado = false;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Imita a Wichi")}</h1>
+    <div class="starters" id="etapas" role="group" aria-label="Qué imitar"></div>
+    <div class="imita-card" id="obj" aria-live="polite"></div>
+    <div class="imita-btns" id="btns"></div>
+    <p class="ayuda-ad" id="msg" aria-live="polite">Primero escucha a Wichi. Luego es tu turno. Cualquier intento vale. 💛</p>`;
+  const obj = document.getElementById("obj"), btns = document.getElementById("btns"), msg = document.getElementById("msg");
+  const E = () => IM_ETAPAS[et], T = () => E().items[k];
+  function exito() {
+    intentos++; registrar("voz", E().gesto ? T()[1] : T()[0]);
+    SFX.ding(intentos % 6); saltarWichi(); celebrar(); moverBoca("muy bien", 0.8);
+    decir(["¡Muy bien!", "¡Qué bien!", "¡Lo lograste!", "¡Bravo!"][intentos % 4], { rate: 0.85, pitch: 1.4 });
+    if (intentos % 3 === 0) { SFX.fanfarria(); darEstrella(); }
+    msg.textContent = "¡Intento " + intentos + "! Sigue cuando quieras.";
+  }
+  function escuchar() {
+    callarVoz(); const [, dice] = T(); const t = E().gesto ? "Haz como yo. " + dice : dice;
+    saltarWichi(); decir(t, { rate: 0.5, pitch: 1.25 }); moverBoca(t, 0.5);
+    if (!E().gesto) temporizadores.push(setTimeout(() => { decir(dice, { rate: 0.5, pitch: 1.25 }); moverBoca(dice, 0.5); }, 1900));
+  }
+  async function turno() {
+    if (ocupado) return; ocupado = true; msg.textContent = "Te escucho… 🎤";
+    try {
+      const ok = await oirSonido(4500);
+      msg.textContent = ok ? "" : "No te escuché. ¡Otra vez! 💛";
+      if (ok) exito(); else SFX.pop();
+    } catch (e) { msg.textContent = errorMic(e); }
+    ocupado = false;
+  }
+  function pintar() {
+    document.getElementById("etapas").innerHTML = IM_ETAPAS.map((x, i) => `<button type="button" class="starter${i === et ? " on" : ""}" data-i="${i}">${x.n}</button>`).join("");
+    document.querySelectorAll("#etapas .starter").forEach(b => b.onclick = () => { et = +b.dataset.i; k = 0; SFX.pop(); pintar(); });
+    obj.textContent = T()[0]; obj.classList.toggle("gesto", !!E().gesto);
+    btns.innerHTML = `<button type="button" id="b-esc">🔊 Escucha</button>${E().gesto ? "" : `<button type="button" id="b-mic">🎤 Tu turno</button>`}<button type="button" id="b-ok">⭐ ¡Lo intentó!</button><button type="button" id="b-sig">➡ Otra</button>`;
+    document.getElementById("b-esc").onclick = escuchar;
+    const m = document.getElementById("b-mic"); if (m) m.onclick = turno;
+    document.getElementById("b-ok").onclick = exito;
+    document.getElementById("b-sig").onclick = () => { k = (k + 1) % E().items.length; SFX.pop(); pintar(); temporizadores.push(setTimeout(escuchar, 300)); };
+  }
+  pintar();
+  temporizadores.push(setTimeout(escuchar, 900));
+}
+
+const CS_HIST = [
+  { id: "doctor", n: "Voy al doctor", e: "🩺", c: "--mar", p: [["🏠", "Hoy vamos al doctor."], ["🚗", "Vamos con mamá o papá."], ["🪑", "Esperamos en la sala. Podemos mirar un libro."], ["🩺", "El doctor me revisa con cuidado. Escucha mi corazón."], ["😮", "A veces puede doler un poquito, pero pasa rápido."], ["🎈", "¡Lo hice muy bien! Mamá y papá están contentos."]] },
+  { id: "dientes", n: "Lavo mis dientes", e: "🪥", c: "--pasto", p: [["🪥", "Es hora de lavar mis dientes."], ["💧", "Mojo el cepillo."], ["🦷", "Cepillo arriba y abajo."], ["🫧", "Saco la espuma de la boca."], ["😁", "¡Mis dientes quedaron limpios!"]] },
+  { id: "cumple", n: "Un cumpleaños", e: "🎂", c: "--rosa", p: [["🎂", "Hoy es un cumpleaños."], ["🎈", "Hay globos y mucha gente."], ["🎶", "Cantamos canciones."], ["🕯️", "Soplamos las velitas."], ["🍰", "Comemos torta y compartimos."], ["😊", "Fue un día muy feliz."]] },
+  { id: "jardin", n: "Voy al jardín", e: "🎒", c: "--naranja", p: [["🎒", "Hoy voy al jardín."], ["👋", "Le digo chao a mamá. Ella vuelve por mí."], ["🧒", "Juego con mis amigos."], ["🎨", "Pinto y canto con la tía."], ["🍎", "Como mi colación."], ["🏠", "Mamá viene a buscarme. ¡Qué contento!"]] },
+  { id: "enojo", n: "Cuando me enojo", e: "😠", c: "--coral", p: [["😠", "A veces me enojo. Es normal."], ["🌬️", "Respiro hondo: aire por la nariz y afuera por la boca."], ["🤗", "Pido un abrazo."], ["😌", "Me siento más tranquilo."]] },
+  { id: "pelo", n: "Me cortan el pelo", e: "💈", c: "--uva", p: [["💈", "Hoy me cortan el pelo."], ["🪑", "Me siento quieto en la silla."], ["✂️", "Las tijeras suenan chic chic. No duele."], ["🪞", "Me miro al espejo."], ["😎", "¡Qué lindo quedé!"]] }
+];
+const csBase = h => h.p.map((x, i) => ({ id: `cs-${h.id}-${i}`, e: x[0], n: "Página " + (i + 1), f: x[1] }));
+function vistaCuentosSoc() {
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Mis cuentos")}</h1>
+    <nav class="grid-cat corto" aria-label="Cuentos">
+      ${CS_HIST.map((h, i) => `<a class="cat${CS_HIST.length % 2 && i === CS_HIST.length - 1 ? " ancho" : ""}" href="#/f/cuentos/${h.id}/0" style="--c:${colorVar(h.c)}" aria-label="${h.n}"><span class="e" aria-hidden="true">${h.e}</span><span class="n">${h.n}</span></a>`).join("")}
+    </nav>
+    <p class="ayuda-ad">Cuentos cortos para anticipar lo que viene. Los adultos pueden poner fotos reales en cada página.</p>`;
+}
+function vistaCuentoSocial(id, i) {
+  const h = CS_HIST.find(x => x.id === id); if (!h) return vistaCuentosSoc();
+  const lista = itemsDe("cs-" + id, csBase(h));
+  i = Math.max(0, Math.min(isNaN(i) ? 0 : i, lista.length - 1));
+  const it = lista[i], ultima = i === lista.length - 1;
+  app.innerHTML = `
+    ${barraSuperior("#/f/cuentos")}
+    <h1 class="titulo logo">${arcoiris(h.n)}</h1>
+    <button type="button" class="pagina-libro" id="pag" aria-label="${esc(it.f)}">${imagenDe(it)}<span class="nom-libro cs-t">${esc(it.f)}</span><span class="oir-l" aria-hidden="true">🔊</span></button>
+    <div class="nav"><a href="${i > 0 ? `#/f/cuentos/${id}/${i - 1}` : `#/f/cuentos`}" aria-label="Anterior">◀</a><b class="pag-n">${i + 1} / ${lista.length}</b><a href="${ultima ? "#/f/cuentos" : `#/f/cuentos/${id}/${i + 1}`}" aria-label="${ultima ? "Terminar" : "Siguiente"}">${ultima ? "🎉" : "▶"}</a></div>
+    <div class="barra-ed"><button class="btn-ed" id="b-edit" type="button" aria-label="Editar esta página (mantener presionado)">✏️ Editar página</button><button class="btn-ed" id="b-nueva" type="button" aria-label="Página nueva (mantener presionado)">➕ Página nueva</button></div>
+    <p class="ayuda-ad">Para adultos: mantenga presionado para poner una foto real, cambiar el texto o grabar su voz.</p>`;
+  const decirPag = () => hablarItem(it, it.f, { rate: 0.75, pitch: 1.2 });
+  document.getElementById("pag").onclick = () => { SFX.pop(); decirPag(); };
+  temporizadores.push(setTimeout(decirPag, 600));
+  if (ultima) temporizadores.push(setTimeout(() => { SFX.fanfarria(); celebrar(); darEstrella(); }, 2600));
+  const recargar = () => { sinAnuncio = true; ruta(); sinAnuncio = false; };
+  mantener(document.getElementById("b-edit"), () => pedirPin(() => abrirEditor({ item: it, clave: "cs-" + id, conFrase: true, alGuardar: recargar })));
+  mantener(document.getElementById("b-nueva"), () => pedirPin(() => abrirEditor({ item: null, clave: "cs-" + id, conFrase: true, alGuardar: () => { location.hash = `#/f/cuentos/${id}/${itemsDe("cs-" + id, csBase(h)).length - 1}`; } })));
+}
+
+/* ---------- Motivar y divertir: burbujas, luces, tren, ritmo, perfiles ---------- */
+function Tj(fn, ms, vivo) { temporizadores.push(setTimeout(() => { if (vivo()) fn(); }, ms)); }
+
+/* Burbujas */
+function juegoBurbujas(area) {
+  area.style.background = "linear-gradient(#6EC6FF, #B9E8FF 60%, #E6FBFF)";
+  area.style.setProperty("--alto", area.clientHeight + 180 + "px");
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">¡Revienta las burbujas! 🫧</p>`);
+  const marc = document.getElementById("marc");
+  const cols = ["rgba(255,120,170,.55)", "rgba(255,210,63,.55)", "rgba(63,191,127,.5)", "rgba(142,125,255,.55)", "rgba(77,182,255,.55)", "rgba(255,159,67,.55)"];
+  const F = [523, 587, 659, 784, 880, 1047, 1175];
+  let n = 0, vivas = 0, vivo = true;
+  function nueva() {
+    if (!vivo || vivas >= 12) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "burb"; b.setAttribute("aria-label", "Burbuja");
+    const s = 62 + Math.random() * 48;
+    b.style.width = b.style.height = s + "px";
+    b.style.left = (4 + Math.random() * 78) + "%";
+    b.style.setProperty("--d", (6 + Math.random() * 4) + "s");
+    b.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
+    vivas++;
+    b.addEventListener("animationend", () => { if (b.isConnected) { b.remove(); vivas--; } });
+    b.addEventListener("pointerdown", ev => {
+      ev.preventDefault(); if (!b.isConnected) return;
+      const r = b.getBoundingClientRect(); b.remove(); vivas--;
+      SFX.pop(); tono(F[Math.floor(Math.random() * F.length)], 0.25, "sine", 0.35);
+      celebrar(r.left + r.width / 2, r.top + r.height / 2, ["✨", "🫧", "💫"], 4);
+      n++; marc.textContent = n;
+      if (n % 10 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Muy bien!", { rate: 0.85, pitch: 1.4 }); }
+    });
+    area.appendChild(b);
+  }
+  for (let i = 0; i < 4; i++) nueva();
+  const iv = setInterval(nueva, 650);
+  limpiezas.push(() => { vivo = false; clearInterval(iv); });
+}
+
+/* Luces */
+function juegoLuces(area) {
+  area.style.background = "linear-gradient(#1B1464, #5B3FA0)";
+  const cols = ["#FF4D6D", "#FFB703", "#2EC4B6", "#8E7DFF", "#4DB6FF", "#FF7FB0", "#7BE06A", "#FF9F43", "#FFE66D"];
+  const F = [262, 294, 330, 349, 392, 440, 494, 523, 587];
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">¡Prende las luces! 💡</p>
+    <div class="luces">${cols.map((c, i) => `<button type="button" class="luz" data-i="${i}" style="--k:${c}" aria-label="Luz ${i + 1}">💡</button>`).join("")}</div>`);
+  const marc = document.getElementById("marc"), luces = [...area.querySelectorAll(".luz")];
+  let rondas = 0, bloqueo = false, vivo = true;
+  limpiezas.push(() => { vivo = false; });
+  luces.forEach((l, i) => l.addEventListener("pointerdown", ev => {
+    ev.preventDefault(); if (bloqueo) return;
+    l.classList.toggle("on");
+    tono(F[i], 0.35, "triangle", 0.45, 0, F[i] * 1.01);
+    if (l.classList.contains("on")) { const r = l.getBoundingClientRect(); celebrar(r.left + r.width / 2, r.top + 10, ["✨"], 3); }
+    if (luces.every(x => x.classList.contains("on"))) {
+      bloqueo = true; rondas++; marc.textContent = rondas;
+      SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Todas las luces!", { rate: 0.85, pitch: 1.4 });
+      Tj(() => { luces.forEach(x => x.classList.remove("on")); bloqueo = false; }, 2000, () => vivo);
+    }
+  }));
+}
+
+/* Tren */
+function juegoTren(area) {
+  area.style.background = "linear-gradient(#8FD3FF, #D8F3FF 55%, #9BE07A 56%, #5DBB4B)";
+  const esc = ["🌳", "🏠", "🌻", "⛰️", "🐄", "🌲", "🌷", "🐑", "🏡", "🌳", "🌼", "🐴", "🌳", "🏠", "🌻", "🌲", "🦆", "🌷", "🌳", "🏡"];
+  const todo = esc.concat(esc, esc);
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">¡Toca para que ande el tren! 🚂</p>
+    <div class="pais" id="pais">${todo.map(e => `<span>${e}</span>`).join("")}</div>
+    <div class="via"></div><div class="tren" id="tren">🚂</div>
+    <button class="tr-go" id="tr-go" type="button">🚂 ¡Chu chu!</button>`);
+  const marc = document.getElementById("marc"), pais = document.getElementById("pais"), tren = document.getElementById("tren"), go = document.getElementById("tr-go");
+  let pos = 0, taps = 0, vivo = true;
+  limpiezas.push(() => { vivo = false; });
+  go.addEventListener("pointerdown", ev => {
+    ev.preventDefault();
+    taps++; pos++; marc.textContent = taps;
+    pais.style.transform = `translateX(${-pos * 80}px)`;
+    tren.classList.remove("bota"); void tren.offsetWidth; tren.classList.add("bota");
+    ruido(0.12, 0.2, 900); tono(180 + (taps % 4) * 25, 0.1, "square", 0.12);
+    const r = tren.getBoundingClientRect(); celebrar(r.left + r.width * 0.2, r.top, ["☁️"], 2);
+    if (taps % 6 === 0) tono(880, 0.45, "sine", 0.3, 0, 700);
+    if (taps % 4 === 0) decir("¡Chu chu!", { rate: 0.9, pitch: 1.3 });
+    if (taps % 12 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Llegamos a la estación!", { rate: 0.85, pitch: 1.4 }); }
+    if (pos >= 20) Tj(() => {
+      if (pos < 20) return;
+      pais.style.transition = "none"; pos -= 20; pais.style.transform = `translateX(${-pos * 80}px)`;
+      void pais.offsetWidth; pais.style.transition = "";
+    }, 380, () => vivo);
+  });
+}
+
+/* Ritmo y palmas */
+function juegoRitmo(area) {
+  area.style.background = "linear-gradient(#FF9A8B, #FF6A88 50%, #8E7DFF)";
+  const nivel = leerNivel(), N = [2, 3, 4][nivel - 1], GAP = [800, 650, 520][nivel - 1];
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div>
+    <div class="rt"><p class="rt-msg" id="rt-msg" aria-live="polite"></p><div class="rt-w" id="rt-w">${chispa()}</div>
+    <div class="rt-pts" id="rt-pts" aria-hidden="true"></div>
+    <button class="rt-pad" id="rt-pad" type="button" aria-label="Tambor" disabled>🥁</button></div>`);
+  const marc = document.getElementById("marc"), msg = document.getElementById("rt-msg"), pts = document.getElementById("rt-pts"), pad = document.getElementById("rt-pad");
+  let vivo = true, rondas = 0, tomados = 0, fase = "", ciclo = 0;
+  limpiezas.push(() => { vivo = false; });
+  const T = (fn, ms) => Tj(fn, ms, () => vivo);
+  const puntos = () => { pts.innerHTML = Array.from({ length: N }, () => "<i></i>").join(""); };
+  function brinca() { const c = area.querySelector("#rt-w canvas"); if (c) { c.classList.remove("salta"); void c.offsetWidth; c.classList.add("salta"); } }
+  function golpe() {
+    tono(300, 0.2, "sine", 0.6, 0, 110); ruido(0.08, 0.12, 2500);
+    pad.classList.remove("toca"); void pad.offsetWidth; pad.classList.add("toca");
+  }
+  function escucha() {
+    fase = "escucha"; ciclo++; pad.disabled = true; puntos(); msg.textContent = "Escucha a Wichi 👂";
+    for (let i = 0; i < N; i++) T(() => { golpe(); brinca(); if (pts.children[i]) pts.children[i].classList.add("on"); }, 900 + i * GAP);
+    T(turno, 900 + (N - 1) * GAP + 800);
+  }
+  function turno() {
+    fase = "turno"; tomados = 0; const c = ++ciclo; puntos(); pad.disabled = false; msg.textContent = "¡Tu turno! 🥁";
+    T(() => { if (c === ciclo && fase === "turno") escucha(); }, 9000);
+  }
+  const FR = ["¡Muy bien!", "¡Qué ritmo!", "¡Lo lograste!", "¡Bravo!"];
+  function bien() {
+    rondas++; marc.textContent = rondas; fase = "listo"; msg.textContent = "¡Bravo! 🎉";
+    SFX.ding(); celebrar(undefined, undefined, ["🎵", "⭐", "✨"], 10); brinca();
+    decir(FR[rondas % FR.length], { rate: 0.85, pitch: 1.4 });
+    if (rondas % 2 === 0) darEstrella();
+    T(escucha, 2200);
+  }
+  pad.addEventListener("pointerdown", ev => {
+    ev.preventDefault();
+    if (fase !== "turno" || tomados >= N) return;
+    golpe(); if (pts.children[tomados]) pts.children[tomados].classList.add("on"); tomados++;
+    if (tomados === N) { ciclo++; pad.disabled = true; T(bien, 450); }
+  });
+  msg.textContent = "Mira a Wichi 👀";
+  T(escucha, 400);
+}
+
+/* Perfiles: cada niño tiene sus propias estrellas, colores e informe */
+function iniciarPerfiles() {
+  const sel = document.getElementById("sel-perfil"), inp = document.getElementById("perfil-nuevo"), add = document.getElementById("perfil-add");
+  if (!sel) return;
+  const lista = leerPerfiles();
+  sel.innerHTML = `<option value="">Alessandro (principal)</option>` + lista.map(p => `<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("");
+  sel.value = PERFIL;
+  sel.onchange = () => { try { localStorage.setItem(CLAVE_PF, sel.value); } catch (e) {} location.reload(); };
+  add.onclick = () => {
+    const n = (inp.value || "").trim().slice(0, 14);
+    if (!n) { inp.focus(); return; }
+    const id = "p" + Date.now().toString(36);
+    lista.push({ id, n });
+    try { localStorage.setItem(CLAVE_PFS, JSON.stringify(lista)); localStorage.setItem(CLAVE_PF, id); } catch (e) { return; }
+    location.reload();
+  };
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -3630,7 +3951,7 @@ document.addEventListener("pointerdown", ev => {
 });
 setInterval(() => { if (!document.querySelector(".chispa.habla")) saltarWichi(); }, 9000);
 
-const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados" };
+const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo" };
 function frasePantalla(t, partes) {
   switch (t) {
     case "m": return "¡Este es el menú! ¿Qué quieres hacer?";
@@ -3638,7 +3959,7 @@ function frasePantalla(t, partes) {
     case "t": return "Vamos a pedir cosas. Toca un dibujo.";
     case "r": return partes[1] ? null : "Vamos a ver nuestro día";
     case "d": return "Vamos a dibujar. Elige un color.";
-    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : "Vamos a hablar juntos";
+    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
     case "o": return partes[2] !== undefined ? "Elige un color y toca el dibujo" : "Vamos a colorear";
     case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
     case "j": return partes[1] ? null : "Vamos a jugar. Elige un juego.";
@@ -3675,7 +3996,7 @@ function ruta() {
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
-  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else vistaHablar(); }
+  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
   else if (t === "o") { if (partes[2] !== undefined) vistaPaginaCol(partes[1], parseInt(partes[2], 10)); else if (partes[1]) vistaLibro(partes[1]); else vistaColorear(); }
   else if (t === "i") vistaInforme();
   else if (t === "b") vistaCopia();
@@ -3716,6 +4037,7 @@ ruta();
 try { localStorage.removeItem("hablemos.boot"); } catch (e) {}
 if (location.search.indexOf("test") >= 0) window.__ev = s => eval(s);
 iniciarRenombre();
+iniciarPerfiles();
 setTimeout(() => revisarActualizacion(false), 4000);
   setTimeout(() => { if (leerNube()) nubeBajar(true).then(r => { if (r.nuevos) { const t = location.hash.replace(/^#\/?/, "").split("/")[0]; if (!t || t === "m" || t === "t" || t === "r") { sinAnuncio = true; ruta(); sinAnuncio = false; } } }).catch(() => {}); }, 3000);
 }
