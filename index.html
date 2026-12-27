@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 8;
+window.HABLEMOS_V = 10;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -269,7 +269,12 @@ canvas.fuegos { position: absolute; inset: 0; width: 100%; height: 100%; touch-a
 .hoja .panel {
   background: var(--blanco); border-radius: 32px 32px 0 0; padding: 22px max(20px, env(safe-area-inset-left, 0px)) max(22px, env(safe-area-inset-bottom, 0px));
   font-weight: 600; font-size: 1.05rem; line-height: 1.5; max-width: 760px; width: 100%; margin: 0 auto;
+  max-height: calc(100dvh - 20px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box;
 }
+.hoja .panel::-webkit-scrollbar { width: 12px; } .hoja .panel::-webkit-scrollbar-thumb { background: #8E7DFF; border-radius: 8px; border: 3px solid #fff; } .hoja .panel::-webkit-scrollbar-track { background: #EEF1FF; }
+.hoja .cerrar { position: sticky; bottom: 0; box-shadow: 0 -10px 0 var(--blanco); }
+.bajar { position: sticky; bottom: 70px; display: block; margin: 0 0 8px auto; width: 56px; height: 56px; border-radius: 50%; border: 4px solid #fff; background: #8E7DFF; color: #fff; font-size: 1.6rem; box-shadow: 0 4px 0 rgba(0,0,0,.3); z-index: 2; }
+.bajar[hidden] { display: none; }
 .hoja h2 { margin: 0 0 8px; font-size: 1.4rem; font-weight: 800; }
 .hoja ul { padding-left: 1.2rem; margin: 0 0 16px; display: grid; gap: 8px; }
 .hoja .cerrar { background: var(--tinta); color: var(--blanco); border-radius: 999px; min-height: 52px; width: 100%; font-size: 1.1rem; }
@@ -677,6 +682,18 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .pausa .adulto { margin-top: 22px; font-size: .9rem; padding: 10px 16px; border-radius: 18px; border: 2px solid rgba(255,255,255,.6); background: rgba(255,255,255,.15); color: #fff; }
 .tabla-d { overflow-x: auto; } .tabla-d table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 .tabla-d th, .tabla-d td { padding: 4px 6px; text-align: center; border-bottom: 1px solid #dfe6ff; } .tabla-d td:first-child, .tabla-d th:first-child { text-align: left; white-space: nowrap; }
+.velas { position: absolute; left: 0; right: 0; top: 34%; display: flex; justify-content: center; gap: 20px; }
+.vela { width: 36px; height: 130px; padding: 0; border: 0; border-radius: 8px 8px 4px 4px; background: linear-gradient(90deg, #fff, #ffd0e6 70%, #ffb3d4); position: relative; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.vela .ll { position: absolute; left: 50%; top: -42px; transform: translateX(-50%); font-size: 2.3rem; transition: opacity .3s, transform .3s; }
+.vela.off .ll { opacity: 0; transform: translateX(-50%) translateY(-24px); }
+.rima { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.rima p { margin: 3px 0; opacity: .45; font-weight: 700; } .rima p.on { opacity: 1; font-weight: 800; color: #14307a; }
+.par { display: flex; gap: 10px; justify-content: center; align-items: center; margin: 8px 0 14px; transition: gap .4s; } .par.junto { gap: 0; }
+.par .mas-s { font-size: 2rem; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); } .par.junto .mas-s { display: none; }
+.pcard { width: min(40vw, 150px); aspect-ratio: 1; border-radius: 26px; border: 5px solid #fff; background: linear-gradient(#fff, #EAF1FB); display: grid; place-items: center; align-content: center; gap: 2px; box-shadow: 0 6px 0 rgba(0,0,0,.25); font-size: 3.2rem; touch-action: manipulation; }
+.pcard b { font-size: 1.1rem; color: #14307a; }
+.consejo { text-align: center; padding: 20px; } .consejo p { font-size: 1.25rem; font-weight: 700; margin: 8px 0; } .consejo small { opacity: .7; }
+.imita-btns button:disabled { opacity: .5; }
 </style>
 
 </head>
@@ -739,6 +756,7 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
     <button class="btn-ed" id="abrir-copia" type="button" style="width:100%;margin-bottom:10px">🔄 Copia, compartir y actualizar</button>
     <button class="btn-ed" id="modo-fotos" type="button" style="width:100%;margin-bottom:10px">📷 Poner fotos propias en la app</button>
     <button class="btn-ed" id="abrir-informe" type="button" style="width:100%;margin-bottom:10px">📊 Informe para adultos</button>
+    <button class="bajar" id="bajar-hoja" type="button" aria-label="Ir al final">⬇️</button>
     <button class="cerrar" id="cerrar-hoja" type="button">Cerrar</button>
   </div>
 </div>
@@ -1604,6 +1622,7 @@ function vistaJuegos() {
       <a class="cat" href="#/j/tren" style="--c:var(--naranja)" aria-label="Tren" ${fid("tile-j-tren", "Tren", "🚂")}><span class="e" aria-hidden="true">${emoImg("tile-j-tren", "🚂")}</span><span class="n">Tren</span></a>
       <a class="cat" href="#/j/ritmo" style="--c:var(--coral)" aria-label="Ritmo y palmas" ${fid("tile-j-ritmo", "Ritmo y palmas", "🥁")}><span class="e" aria-hidden="true">${emoImg("tile-j-ritmo", "🥁")}</span><span class="n">Ritmo y palmas</span></a>
       <a class="cat" href="#/j/palabra" style="--c:var(--naranja)" aria-label="Palabra de la semana" ${fid("tile-j-palabra", "Palabra de la semana", "⭐")}><span class="e" aria-hidden="true">${emoImg("tile-j-palabra", "⭐")}</span><span class="n">Palabra de la semana</span></a>
+      <a class="cat ancho" href="#/j/soplar" style="--c:var(--coral)" aria-label="Sopla velas" ${fid("tile-j-soplar", "Sopla velas", "🎂")}><span class="e" aria-hidden="true">${emoImg("tile-j-soplar", "🎂")}</span><span class="n">Sopla velas</span></a>
       <a class="cat" href="#/j/globos" style="--c:var(--mar)" aria-label="Globos" ${fid("tile-j-globos", "Globos", "🎈")}><span class="e" aria-hidden="true">${emoImg("tile-j-globos", "🎈")}</span><span class="n">Globos</span></a>
       <a class="cat" href="#/j/estrellas" style="--c:var(--naranja)" aria-label="Estrellas" ${fid("tile-j-estrellas", "Estrellas", "⭐")}><span class="e" aria-hidden="true">${emoImg("tile-j-estrellas", "⭐")}</span><span class="n">Estrellas</span></a>
       <a class="cat" href="#/j/memoria" style="--c:var(--rosa)" aria-label="Memoria" ${fid("tile-j-memoria", "Memoria", "🃏")}><span class="e" aria-hidden="true">${emoImg("tile-j-memoria", "🃏")}</span><span class="n">Memoria</span></a>
@@ -1617,7 +1636,7 @@ function vistaJuegos() {
   activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo, palabra: juegoPalabra };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo, palabra: juegoPalabra, soplar: juegoSoplar };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
@@ -2430,6 +2449,7 @@ function registrar(k, n) {
     const a = leerReg(); a.push({ t: Date.now(), k, n: n || "" });
     if (a.length > 3000) a.splice(0, a.length - 3000);
     localStorage.setItem(CLAVE_R, JSON.stringify(a));
+    setTimeout(() => { try { revisarMetas(); } catch (x) {} }, 0);
   } catch (e) { /* sin espacio: se ignora */ }
 }
 
@@ -2861,7 +2881,7 @@ function calcularInforme(nd) {
   const hp = Object.entries(horas).sort((a, b) => b[1] - a[1])[0];
   return { nd, ini: hoy0 - (nd - 1) * DIA, fin: hoy0, sem, topL: contar(sem, "tab").slice(0, 8), imiL: contar(sem, "voz").slice(0, 8), dijoL: contar(sem, "dijo").slice(0, 8), animoL: contar(sem, "animo"),
     dias, diasUso: dias.filter(d => d.total).length,
-    pedidos: cnt(sem, "tab"), pedidosAnt: cnt(ant, "tab"), sonidos: mic(sem), sonidosAnt: mic(ant), imitaciones: imi(sem), imitacionesAnt: imi(ant), dijo: cnt(sem, "dijo"), palabraVeces: cnt(sem, "pal"),
+    pedidos: cnt(sem, "tab"), pedidosAnt: cnt(ant, "tab"), sonidos: mic(sem), sonidosAnt: mic(ant), imitaciones: imi(sem), imitacionesAnt: imi(ant), dijo: cnt(sem, "dijo"), senas: cnt(sem, "sena"), palabraVeces: cnt(sem, "pal"),
     pasos: cnt(sem, "paso"), rutinas: cnt(sem, "rut"), horaPico: hp ? hp[0] + ":00" : null, hay: reg.length > 0 };
 }
 function textoInforme(r) {
@@ -2874,6 +2894,7 @@ function textoInforme(r) {
   L.push("- Sonidos hechos en «Hazme ruido»: " + r.sonidos + " (período anterior: " + r.sonidosAnt + ")");
   L.push("- Intentos de imitar sonidos, sílabas, palabras o gestos: " + r.imitaciones + " (período anterior: " + r.imitacionesAnt + ")");
   L.push("- Palabras que dijo, marcadas por un adulto con «¡Lo dije!»: " + r.dijo);
+  L.push("- Gestos practicados: " + r.senas);
   if (pw) L.push("- Palabra de la semana: " + pw.n + " (" + r.palabraVeces + " veces)");
   L.push("- Pasos de rutina hechos: " + r.pasos + ", rutinas completas: " + r.rutinas);
   if (r.horaPico) L.push("- Hora con más pedidos: " + r.horaPico);
@@ -3601,7 +3622,7 @@ const LB_BASE = [
   { id: "lb-comida", e: "🍽️", n: "Mi comida favorita", f: "Esta es mi comida favorita" }, { id: "lb-juguete", e: "🧸", n: "Mi juguete favorito", f: "Este es mi juguete favorito" }
 ];
 function vistaHablar() {
-  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"], ["#/f/palabra", "Palabra de la semana", "⭐", "--naranja"], ["#/f/animo", "¿Cómo me siento?", "😊", "--rosa"]];
+  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"], ["#/f/palabra", "Palabra de la semana", "⭐", "--naranja"], ["#/f/animo", "¿Cómo me siento?", "😊", "--rosa"], ["#/f/sonidos", "¿Quién hace así?", "🐮", "--pasto"], ["#/j/soplar", "Sopla velas", "🎂", "--coral"], ["#/f/caritas", "Caritas", "😛", "--mar"], ["#/f/completa", "Completa la rima", "🎵", "--uva"], ["#/f/senas", "Gestos", "🙌", "--naranja"], ["#/f/dos", "Dos palabras", "➕", "--rosa"], ["#/f/consejo", "Consejo del día", "💡", "--pasto"], ["#/f/metas", "Metas de la semana", "🏅", "--mar"]];
   app.innerHTML = `
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("Hablar juntos")}</h1>
@@ -4170,6 +4191,277 @@ async function compartirTexto(tx, asunto) {
   throw new Error("sin compartir");
 }
 
+/* ---------- Más para hablar: sonidos, soplar, caritas, rimas, gestos, dos palabras, consejos, metas ---------- */
+async function turnoMicGen(msg, ms, alOk) {
+  msg.textContent = "Te escucho… 🎤";
+  try { const ok = await oirSonido(ms); msg.textContent = ok ? "" : "No te escuché. ¡Otra vez! 💛"; if (ok) alOk(); else SFX.pop(); }
+  catch (e) { msg.textContent = errorMic(e); }
+}
+function exitoGen(contador, sonido) {
+  registrar("voz", sonido); SFX.ding(contador % 6); saltarWichi(); celebrar();
+  decir(["¡Muy bien!", "¡Qué bien!", "¡Lo lograste!", "¡Bravo!"][contador % 4], { rate: 0.85, pitch: 1.4 });
+  if (contador % 3 === 0) { SFX.fanfarria(); darEstrella(); }
+}
+
+/* 1. Sonidos de animales y vehículos */
+const ONO = [["🐮", "La vaca", "muuu"], ["🐶", "El perro", "guau guau"], ["🐱", "El gato", "miau"], ["🐑", "La oveja", "beee"], ["🐷", "El chancho", "oinc oinc"], ["🐴", "El caballo", "iii jiii"], ["🦆", "El pato", "cuac cuac"], ["🐔", "La gallina", "pío pío"], ["🚗", "El auto", "brrrum"], ["🚂", "El tren", "chu chu"], ["🚑", "La ambulancia", "ni no ni no"], ["🐝", "La abeja", "zzzz"], ["🐍", "La serpiente", "sssss"], ["🦁", "El león", "grrr"]];
+function vistaSonidos() {
+  let sel = -1, n = 0, ocupado = false;
+  const pintar = () => {
+    if (sel < 0) {
+      app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("¿Quién hace así?")}</h1>
+        <div class="tablero-pedir" id="ono">${ONO.map((o, i) => `<button class="tp" type="button" data-i="${i}" style="--c:${COL_T[i % COL_T.length]}" aria-label="${o[1]}"><span class="im"><span aria-hidden="true">${o[0]}</span></span><span class="nm">${o[1]}</span></button>`).join("")}</div>`;
+      app.querySelectorAll("#ono .tp").forEach(b => b.onclick = () => { sel = +b.dataset.i; SFX.pop(); pintar(); temporizadores.push(setTimeout(escuchar, 300)); });
+      return;
+    }
+    const o = ONO[sel];
+    app.innerHTML = `${barraSuperior("#/f/sonidos")}<h1 class="titulo logo">${arcoiris(o[1])}</h1>
+      <div class="imita-card" style="font-size:5rem">${o[0]}</div><div class="dicho" id="dicho">${o[1]} dice «${o[2]}»</div>
+      <div class="imita-btns"><button type="button" id="b-esc">🔊 Escucha</button><button type="button" id="b-mic">🎤 Tu turno</button><button type="button" id="b-ok">⭐ ¡Lo intentó!</button><button type="button" id="b-otro">⬅ Otros</button></div>
+      <p class="ayuda-ad" id="msg" aria-live="polite">Cualquier sonido vale. 💛</p>`;
+    const msg = document.getElementById("msg");
+    document.getElementById("b-esc").onclick = escuchar;
+    document.getElementById("b-ok").onclick = () => { n++; exitoGen(n, o[2]); msg.textContent = "¡Intento " + n + "!"; };
+    document.getElementById("b-mic").onclick = async () => { if (ocupado) return; ocupado = true; await turnoMicGen(msg, 4500, () => { n++; exitoGen(n, o[2]); msg.textContent = "¡Intento " + n + "!"; }); ocupado = false; };
+    document.getElementById("b-otro").onclick = () => { sel = -1; pintar(); };
+  };
+  function escuchar() {
+    if (sel < 0) return; const o = ONO[sel]; callarVoz(); saltarWichi();
+    const t = o[1] + " dice " + o[2];
+    decir(t, { rate: 0.55, pitch: 1.25 }); moverBoca(t, 0.55);
+    temporizadores.push(setTimeout(() => decir(o[2], { rate: 0.5, pitch: 1.3 }), 2300));
+  }
+  pintar();
+}
+
+/* 2a. Sopla las velas */
+function juegoSoplar(area) {
+  area.style.background = "linear-gradient(#FFB88C, #DE6262)";
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p" id="sp-msg">¡Sopla para apagar las velas! 🎂</p>
+    <div class="velas" id="velas">${[0, 1, 2, 3, 4].map(i => `<button type="button" class="vela" data-i="${i}" aria-label="Vela ${i + 1}"><span class="ll">🔥</span></button>`).join("")}</div>
+    <button class="tr-go" id="sp-go" type="button">🎤 Soplar</button>`);
+  const marc = document.getElementById("marc"), msg = document.getElementById("sp-msg"), velas = [...area.querySelectorAll(".vela")];
+  let vivo = true, rondas = 0, st = null, raf = 0, bloqueo = false;
+  const T = (fn, ms) => Tj(fn, ms, () => vivo);
+  function parar() { cancelAnimationFrame(raf); if (st) { st.getTracks().forEach(t => t.stop()); st = null; } }
+  limpiezas.push(() => { vivo = false; parar(); });
+  function apagar(v) {
+    if (!v || v.classList.contains("off")) return; v.classList.add("off"); SFX.pop(); tono(500, 0.15, "sine", 0.25, 0, 200);
+    const r = v.getBoundingClientRect(); celebrar(r.left + r.width / 2, r.top, ["💨"], 2);
+    if (velas.every(x => x.classList.contains("off"))) fin();
+  }
+  function fin() {
+    if (bloqueo) return; bloqueo = true; rondas++; marc.textContent = rondas; registrar("voz", "soplar");
+    SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Apagaste todas las velas!", { rate: 0.85, pitch: 1.4 });
+    T(() => { velas.forEach(x => x.classList.remove("off")); bloqueo = false; }, 2600);
+  }
+  velas.forEach(v => v.addEventListener("pointerdown", ev => { ev.preventDefault(); apagar(v); }));
+  document.getElementById("sp-go").addEventListener("click", async () => {
+    if (st) { parar(); msg.textContent = "¡Sopla para apagar las velas! 🎂"; return; }
+    try {
+      const a = audio(); if (!a) throw new Error("sin audio");
+      st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+      if (a.resume) a.resume();
+      const src = a.createMediaStreamSource(st), an = a.createAnalyser(); an.fftSize = 1024; src.connect(an);
+      const buf = new Float32Array(an.fftSize); msg.textContent = "¡Sopla fuerte! 💨"; document.getElementById("sp-go").textContent = "⏹ Parar";
+      const ini = performance.now(); let piso = 0, nn = 0, desde = 0, ultimo = 0;
+      const lazo = now => {
+        if (!vivo || !st) return; raf = requestAnimationFrame(lazo);
+        an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        const rms = Math.sqrt(s / buf.length), t = now - ini;
+        if (t < 700) { piso += rms; nn++; return; }
+        const um = Math.max((nn ? piso / nn : 0.005) * 3, 0.04);
+        if (rms > um) { if (!desde) desde = now; if (now - desde > 150 && now - ultimo > 450 && !bloqueo) { ultimo = now; apagar(velas.find(x => !x.classList.contains("off"))); } } else desde = 0;
+      };
+      raf = requestAnimationFrame(lazo);
+    } catch (e) { st = null; msg.textContent = errorMic(e); }
+  });
+}
+
+/* 2b. Caritas con la boca */
+const CARAS = [["😗", "Un besito", "Haz un besito con los labios"], ["😛", "Lengua afuera", "Saca la lengua"], ["😮", "Boca grande", "Abre la boca bien grande"], ["🐟", "Boca de pez", "Aprieta los cachetes como un pez"], ["😁", "Sonrisa grande", "Sonríe mostrando los dientes"], ["😤", "Cachetes inflados", "Llena los cachetes de aire"], ["👅", "Lengua arriba", "Lleva la lengua hacia la nariz"], ["😙", "Sopla un beso", "Sopla despacito, como a una vela"]];
+function vistaCaritas() {
+  let k = 0, n = 0;
+  const pintar = () => {
+    const c = CARAS[k];
+    app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("Caritas")}</h1>
+      <div class="imita-card" style="font-size:5.5rem">${c[0]}</div><div class="dicho" id="dicho">${esc(c[1])}</div>
+      <div class="imita-btns"><button type="button" id="b-esc">🔊 Mira y escucha</button><button type="button" id="b-ok">⭐ ¡Lo hizo!</button><button type="button" id="b-sig">➡ Otra</button></div>
+      <p class="ayuda-ad">Para adultos: hágala frente a un espejo o frente a su hijo. Estos movimientos de la boca preparan los sonidos.</p>`;
+    document.getElementById("b-esc").onclick = () => { callarVoz(); saltarWichi(); const t = "Haz como yo. " + c[2]; decir(t, { rate: 0.6, pitch: 1.25 }); moverBoca(t, 0.6); };
+    document.getElementById("b-ok").onclick = () => { n++; exitoGen(n, "cara: " + c[1]); };
+    document.getElementById("b-sig").onclick = () => { k = (k + 1) % CARAS.length; SFX.pop(); pintar(); temporizadores.push(setTimeout(() => document.getElementById("b-esc").onclick(), 300)); };
+  };
+  pintar(); temporizadores.push(setTimeout(() => document.getElementById("b-esc").onclick(), 800));
+}
+
+/* 3. Rimas para completar (originales, dichas por Wichi) */
+const RIMAS = [
+  { e: "🦆", t: "El patito", l: ["Patito pequeño, nada en la laguna,", "mueve sus patitas bajo la luna.", "Cuando ve a su mamá, muy contento,", "grita fuerte y dice…"], fin: "cuac cuac" },
+  { e: "🐮", t: "La vaca", l: ["La vaca Manchitas come pasto verde,", "camina despacito y nunca se pierde.", "Cuando llega la mañana,", "ella saluda y dice…"], fin: "muuu" },
+  { e: "🚂", t: "El trencito", l: ["Sale el trencito de la estación,", "cruza los cerros con mucho vapor.", "Para avisar que ya se va,", "hace…"], fin: "chu chu" },
+  { e: "🐶", t: "El perrito", l: ["Mi perrito Bruno mueve la colita,", "corre por el patio y salta de alegría.", "Cuando llega alguien a mi casa,", "él ladra y dice…"], fin: "guau guau" },
+  { e: "🐱", t: "El gatito", l: ["Wichi el gatito se despierta al sol,", "estira sus patitas con un gran bostezo.", "Y cuando quiere un abrazo,", "me dice…"], fin: "miau" },
+  { e: "🚗", t: "El autito", l: ["Mi autito rojo sale a pasear,", "por la calle larga, sin parar.", "Cuando arranca el motor,", "hace…"], fin: "brrrum" }
+];
+function vistaCompleta() {
+  let k = 0, n = 0, listo = false, ocupado = false;
+  const pintar = () => {
+    const r = RIMAS[k]; listo = false;
+    app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("Completa la rima")}</h1>
+      <div class="imita-card rima" style="font-size:1.2rem">${r.e}<div id="lin">${r.l.map(l => `<p>${esc(l)}</p>`).join("")}<p class="fin">…</p></div></div>
+      <div class="imita-btns"><button type="button" id="b-esc">▶ Escucha</button><button type="button" id="b-mic" disabled>🎤 Tu turno</button><button type="button" id="b-ok" disabled>⭐ ¡Lo dijo!</button><button type="button" id="b-sig">➡ Otra</button></div>
+      <p class="ayuda-ad" id="msg" aria-live="polite">Wichi dice la rima y se detiene. ¡Tú pones el sonido final! 💛</p>`;
+    const msg = document.getElementById("msg"), ps = [...document.querySelectorAll("#lin p")];
+    const habilitar = () => { listo = true; ps[4].textContent = "…"; ps[4].classList.add("on"); document.getElementById("b-mic").disabled = false; document.getElementById("b-ok").disabled = false; msg.textContent = "¡Tu turno! Di «" + r.fin + "». 💛"; };
+    function escuchar() {
+      callarVoz(); saltarWichi(); ps.forEach(p => p.classList.remove("on")); document.getElementById("b-mic").disabled = true; document.getElementById("b-ok").disabled = true;
+      let t = 300;
+      r.l.forEach((l, i) => { temporizadores.push(setTimeout(() => { ps.forEach(p => p.classList.remove("on")); ps[i].classList.add("on"); decir(l, { rate: 0.65, pitch: 1.25 }); moverBoca(l, 0.65); }, t)); t += 1100 + l.length * 80; });
+      temporizadores.push(setTimeout(habilitar, t + 200));
+    }
+    const exito = () => { n++; ps[4].textContent = r.fin + " 🎉"; exitoGen(n, r.fin); temporizadores.push(setTimeout(() => decir(r.fin, { rate: 0.6, pitch: 1.3 }), 1200)); };
+    document.getElementById("b-esc").onclick = escuchar;
+    document.getElementById("b-ok").onclick = () => { if (listo) exito(); };
+    document.getElementById("b-mic").onclick = async () => { if (!listo || ocupado) return; ocupado = true; await turnoMicGen(msg, 5000, exito); ocupado = false; };
+    document.getElementById("b-sig").onclick = () => { k = (k + 1) % RIMAS.length; SFX.pop(); pintar(); temporizadores.push(setTimeout(escuchar, 400)); };
+    temporizadores.push(setTimeout(escuchar, 700));
+  };
+  pintar();
+}
+
+/* 4. Gestos simples */
+const SENAS = [["🙌", "Más", "Junta las puntas de los dedos de las dos manos, una y otra vez.", "más"], ["🤚", "Terminé", "Abre las dos manos y gíralas hacia afuera.", "terminé"], ["🆘", "Ayuda", "Pon una mano abierta bajo la otra cerrada y súbelas.", "ayuda"], ["💧", "Agua", "Haz como que tomas de un vaso.", "agua"], ["🍽️", "Comer", "Lleva los dedos juntos hacia la boca.", "comer"], ["😴", "Dormir", "Apoya la mejilla en las manos juntas.", "dormir"], ["🫴", "Quiero", "Estira la mano abierta hacia lo que quieres.", "quiero"], ["👋", "Hola / Chao", "Mueve la mano abierta de lado a lado.", "hola"], ["😘", "Gracias", "Toca los labios con los dedos y baja la mano hacia la otra persona.", "gracias"], ["🤗", "Abrazo", "Abre los brazos y luego cruza los brazos sobre el pecho.", "abrazo"]];
+function vistaSenas() {
+  let k = 0, n = 0;
+  const pintar = () => {
+    const s = SENAS[k];
+    app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("Gestos")}</h1>
+      <div class="imita-card" style="font-size:5rem">${s[0]}</div><div class="dicho" id="dicho">${esc(s[1])}</div>
+      <p class="ayuda-ad" style="text-align:center;font-size:1rem">${esc(s[2])}</p>
+      <div class="imita-btns"><button type="button" id="b-esc">🔊 Hazlo conmigo</button><button type="button" id="b-ok">⭐ ¡Lo hizo!</button><button type="button" id="b-sig">➡ Otro</button></div>
+      <p class="ayuda-ad">Para adultos: son gestos simples para usar en casa, no una lengua de señas formal. Hágalos siempre junto con la palabra.</p>`;
+    document.getElementById("b-esc").onclick = () => { callarVoz(); saltarWichi(); const t = "Esto es " + s[3] + ". Hazlo conmigo."; decir(t, { rate: 0.6, pitch: 1.25 }); moverBoca(t, 0.6); };
+    document.getElementById("b-ok").onclick = () => { n++; registrar("sena", s[1]); SFX.ding(n % 6); saltarWichi(); celebrar(); decir("¡Muy bien!", { rate: 0.85, pitch: 1.4 }); if (n % 3 === 0) { SFX.fanfarria(); darEstrella(); } };
+    document.getElementById("b-sig").onclick = () => { k = (k + 1) % SENAS.length; SFX.pop(); pintar(); temporizadores.push(setTimeout(() => document.getElementById("b-esc").onclick(), 300)); };
+  };
+  pintar(); temporizadores.push(setTimeout(() => document.getElementById("b-esc").onclick(), 800));
+}
+
+/* 5. De una palabra a dos */
+const PARES2 = [["➕", "más", "🥛", "leche"], ["➕", "más", "💧", "agua"], ["🫴", "quiero", "🍞", "pan"], ["👋", "ven", "👩", "mamá"], ["👋", "ven", "👨", "papá"], ["🔓", "abre", "🚪", "puerta"], ["👋", "hola", "👩", "mamá"], ["👋", "chao", "👨", "papá"], ["🆘", "ayuda", "👩", "mamá"], ["🍽️", "come", "🍞", "pan"], ["🥤", "bebe", "💧", "agua"], ["🫴", "quiero", "🧸", "juguete"]];
+function vistaDos() {
+  let k = 0, n = 0, a = false, b = false, ocupado = false;
+  const pintar = () => {
+    const p = PARES2[k]; a = b = false;
+    app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("Dos palabras")}</h1>
+      <div class="par"><button type="button" class="pcard" id="pa"><span>${p[0]}</span><b>${esc(p[1])}</b></button><span class="mas-s">+</span><button type="button" class="pcard" id="pb"><span>${p[2]}</span><b>${esc(p[3])}</b></button></div>
+      <div class="dicho" id="dicho">Toca cada dibujo</div>
+      <div class="imita-btns"><button type="button" id="b-j" disabled>🧲 Juntar</button><button type="button" id="b-mic" disabled>🎤 Tu turno</button><button type="button" id="b-ok" disabled>⭐ ¡Lo intentó!</button><button type="button" id="b-sig">➡ Otra</button></div>
+      <p class="ayuda-ad" id="msg" aria-live="polite">Primero cada palabra, luego las dos juntas. 💛</p>`;
+    const msg = document.getElementById("msg"), frase = p[1] + " " + p[3];
+    const revisar = () => { if (a && b) document.getElementById("b-j").disabled = false; };
+    document.getElementById("pa").onclick = () => { a = true; SFX.pop(); decir(p[1], { rate: 0.55, pitch: 1.25 }); revisar(); };
+    document.getElementById("pb").onclick = () => { b = true; SFX.pop(); decir(p[3], { rate: 0.55, pitch: 1.25 }); revisar(); };
+    document.getElementById("b-j").onclick = () => {
+      document.querySelector(".par").classList.add("junto"); document.getElementById("dicho").textContent = frase; SFX.ding(2); saltarWichi();
+      decir(frase, { rate: 0.5, pitch: 1.25 }); moverBoca(frase, 0.5);
+      document.getElementById("b-mic").disabled = false; document.getElementById("b-ok").disabled = false; msg.textContent = "¡Tu turno! Di «" + frase + "». 💛";
+    };
+    const exito = () => { n++; exitoGen(n, frase); };
+    document.getElementById("b-ok").onclick = exito;
+    document.getElementById("b-mic").onclick = async () => { if (ocupado) return; ocupado = true; await turnoMicGen(msg, 5000, exito); ocupado = false; };
+    document.getElementById("b-sig").onclick = () => { k = (k + 1) % PARES2.length; SFX.pop(); pintar(); };
+  };
+  pintar();
+}
+
+/* 6. Consejo del día para la familia */
+const CONSEJOS = [
+  "Nombre lo que hace mientras cocina, viste o baña: «ahora lavamos las manos».",
+  "Espere 5 segundos antes de ayudar. Dele tiempo para intentar un sonido o un gesto.",
+  "Póngase a la altura de su cara para que vea su boca cuando habla.",
+  "Si hace un sonido, repítalo y agregue una palabra: «mmm… mamá».",
+  "Hable con frases cortas, solo una o dos palabras más de las que él o ella usa.",
+  "Ofrezca dos opciones mostrándolas con las manos: «¿agua o leche?».",
+  "Lea el mismo cuento muchas veces. La repetición es lo que enseña.",
+  "Apague la tele mientras juegan. El ruido de fondo dificulta escucharlo a usted.",
+  "Celebre cualquier intento, aunque no sea una palabra clara.",
+  "Jueguen a turnos: usted un golpe de tambor, él o ella otro.",
+  "En una canción conocida, haga una pausa antes del final para que complete.",
+  "Si dice algo mal, no lo corrija: repita la palabra bien, con naturalidad.",
+  "Haga preguntas simples y espere: «¿dónde está la pelota?».",
+  "Acompañe la palabra con un gesto: «chao» moviendo la mano.",
+  "Tengan 10 minutos al día sin pantallas, solo para jugar juntos.",
+  "Póngale voz a los juguetes: el auto hace «brrrum», el perro «guau».",
+  "Siga su interés: hable de lo que mira o toca en ese momento.",
+  "Si pide señalando, diga la palabra y entregue la cosa: «¡agua!».",
+  "Cante suavemente mientras lo baña o lo viste.",
+  "Si aún no se ha hecho un control de audición, consúltelo con su pediatra. Es de lo primero que se revisa.",
+  "Comente más y pregunte menos. Muchas preguntas seguidas pueden agobiar.",
+  "Escondan un juguete y búsquenlo juntos diciendo «¿dónde está?».",
+  "Anuncie lo que van a hacer antes de salir: «vamos al parque».",
+  "Use siempre las mismas palabras en las mismas rutinas: baño, comida, sueño.",
+  "Muestre emociones con la cara y nómbrelas: «¡qué alegría!».",
+  "Con burbujas, espere a que pida «más» (con sonido o gesto) antes de seguir.",
+  "Mejor poco y seguido que mucho y forzado. Si se cansa, paren y vuelvan después.",
+  "Anote los sonidos o palabras nuevas, aunque sean aproximadas. Sirven para la consulta."
+];
+function vistaConsejo() {
+  const hoy = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  let k = hoy % CONSEJOS.length;
+  const pintar = () => {
+    app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("Consejo del día")}</h1>
+      <div class="tarjeta consejo"><div style="font-size:3rem" aria-hidden="true">💡</div><p>${esc(CONSEJOS[k])}</p><small>${k + 1} de ${CONSEJOS.length}</small></div>
+      <div class="imita-btns"><button type="button" id="c-ant">⬅ Anterior</button><button type="button" id="c-sig">Otro ➡</button></div>
+      <p class="ayuda-ad">Para adultos. Estas ideas no reemplazan la evaluación de un fonoaudiólogo.</p>`;
+    document.getElementById("c-ant").onclick = () => { k = (k + CONSEJOS.length - 1) % CONSEJOS.length; pintar(); };
+    document.getElementById("c-sig").onclick = () => { k = (k + 1) % CONSEJOS.length; pintar(); };
+  };
+  pintar();
+}
+
+/* 7. Metas de la semana */
+const CLAVE_META = "hablemos.metas" + SUF, CLAVE_INS = "hablemos.insig" + SUF;
+function lunes0() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() - ((d.getDay() + 6) % 7) * 86400000; }
+function progresoMetas() {
+  const t0 = lunes0(), r = leerReg().filter(x => x.t >= t0), cnt = k => r.filter(x => x.k === k).length;
+  return [
+    { id: "dias", e: "📅", t: "Usar la app 5 días", meta: 5, val: new Set(r.map(x => claveDia(x.t))).size },
+    { id: "voz", e: "🗣️", t: "Hacer 10 intentos de voz", meta: 10, val: cnt("voz") },
+    { id: "tab", e: "💬", t: "Pedir 10 cosas con el tablero", meta: 10, val: cnt("tab") },
+    { id: "animo", e: "😊", t: "Contar cómo se siente 3 veces", meta: 3, val: cnt("animo") },
+    { id: "pal", e: "⭐", t: "Practicar la palabra de la semana 5 veces", meta: 5, val: cnt("pal") },
+    { id: "sena", e: "🙌", t: "Hacer 5 gestos", meta: 5, val: cnt("sena") }
+  ];
+}
+function leerMetas() { try { const o = JSON.parse(localStorage.getItem(CLAVE_META) || "null"); if (o && o.s === lunes0()) return o; } catch (e) {} return { s: lunes0(), ok: [] }; }
+function leerInsig() { try { return parseInt(localStorage.getItem(CLAVE_INS) || "0", 10) || 0; } catch (e) { return 0; } }
+function mostrarMeta(m) {
+  if (document.querySelector(".premio-ov")) return;
+  const ov = document.createElement("div"); ov.className = "premio-ov";
+  ov.innerHTML = `<div class="premio" role="dialog" aria-label="Meta cumplida"><h2>¡Meta cumplida!</h2><span class="e">${m.e}</span><div style="font-size:1.4rem">${esc(m.t)}</div><div>🏅 Nueva insignia</div><button class="ok" type="button">¡Genial!</button></div>`;
+  document.body.appendChild(ov); SFX.fanfarria(); celebrar(undefined, undefined, ["⭐", "✨", "🎉", "🏅"], 18);
+  decir("¡Meta cumplida! Ganaste una insignia.", { rate: 0.8, pitch: 1.4 });
+  ov.querySelector(".ok").onclick = () => ov.remove();
+}
+function revisarMetas() {
+  const st = leerMetas(), nuevas = progresoMetas().filter(m => m.val >= m.meta && !st.ok.includes(m.id));
+  if (!nuevas.length) return;
+  nuevas.forEach(m => st.ok.push(m.id));
+  try { localStorage.setItem(CLAVE_META, JSON.stringify(st)); localStorage.setItem(CLAVE_INS, String(leerInsig() + nuevas.length)); } catch (e) {}
+  sumarEstrella();
+  const intentar = (n) => { if (document.querySelector(".premio-ov") && n < 6) setTimeout(() => intentar(n + 1), 2500); else mostrarMeta(nuevas[0]); };
+  setTimeout(() => intentar(0), 2500);
+}
+function vistaMetas() {
+  const st = leerMetas(), ms = progresoMetas(), f = t => new Date(t).toLocaleDateString("es-CL", { day: "numeric", month: "long" });
+  app.innerHTML = `${barraSuperior("#/f")}<h1 class="titulo logo">${arcoiris("Metas de la semana")}</h1>
+    <div class="estado"><div>🏅 ${leerInsig()} ${leerInsig() === 1 ? "insignia ganada" : "insignias ganadas"}</div><div>Semana desde el ${f(st.s)}</div></div>
+    <div class="rep">${ms.map(m => { const ok = m.val >= m.meta; return `<div class="tarjeta"><h2>${m.e} ${esc(m.t)}${ok ? " ✅" : ""}</h2><div class="progreso" aria-hidden="true"><i style="--p:${Math.min(100, Math.round(m.val / m.meta * 100))}%"></i></div><p class="ayuda-ad">${Math.min(m.val, m.meta)} de ${m.meta}</p></div>`; }).join("")}</div>
+    <p class="ayuda-ad">Las metas empiezan de nuevo cada lunes. Cada meta cumplida da una insignia y una estrella.</p>`;
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -4188,7 +4480,7 @@ document.addEventListener("pointerdown", ev => {
 });
 setInterval(() => { if (!document.querySelector(".chispa.habla")) saltarWichi(); }, 9000);
 
-const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo", palabra: "a buscar la palabra de la semana" };
+const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo", palabra: "a buscar la palabra de la semana", soplar: "a soplar las velas" };
 function frasePantalla(t, partes) {
   switch (t) {
     case "m": return "¡Este es el menú! ¿Qué quieres hacer?";
@@ -4196,7 +4488,7 @@ function frasePantalla(t, partes) {
     case "t": return ({ parque: "Estamos en el parque. Toca un dibujo.", doctor: "Vamos al doctor. Toca un dibujo.", super: "Vamos al supermercado. Toca un dibujo.", abuelos: "Vamos a la casa de los abuelos. Toca un dibujo." })[partes[1]] || "Vamos a pedir cosas. Toca un dibujo.";
     case "r": return partes[1] ? null : "Vamos a ver nuestro día";
     case "d": return "Vamos a dibujar. Elige un color.";
-    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "palabra" ? "Esta es la palabra de la semana" : partes[1] === "animo" ? "¿Cómo te sientes hoy?" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
+    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "palabra" ? "Esta es la palabra de la semana" : partes[1] === "sonidos" ? "¿Quién hace así?" : partes[1] === "caritas" ? "Hacemos caritas" : partes[1] === "completa" ? "Completa la rima conmigo" : partes[1] === "senas" ? "Vamos a hacer gestos" : partes[1] === "dos" ? "Juntamos dos palabras" : partes[1] === "consejo" ? "Un consejo para los adultos" : partes[1] === "metas" ? "Mira las metas de la semana" : partes[1] === "animo" ? "¿Cómo te sientes hoy?" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
     case "o": return partes[2] !== undefined ? "Elige un color y toca el dibujo" : "Vamos a colorear";
     case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
     case "j": return partes[1] ? null : "Vamos a jugar. Elige un juego.";
@@ -4233,7 +4525,7 @@ function ruta() {
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
-  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "palabra") vistaPalabraSem(); else if (partes[1] === "animo") vistaAnimo(); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
+  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "sonidos") vistaSonidos(); else if (partes[1] === "caritas") vistaCaritas(); else if (partes[1] === "completa") vistaCompleta(); else if (partes[1] === "senas") vistaSenas(); else if (partes[1] === "dos") vistaDos(); else if (partes[1] === "consejo") vistaConsejo(); else if (partes[1] === "metas") vistaMetas(); else if (partes[1] === "palabra") vistaPalabraSem(); else if (partes[1] === "animo") vistaAnimo(); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
   else if (t === "o") { if (partes[2] !== undefined) vistaPaginaCol(partes[1], parseInt(partes[2], 10)); else if (partes[1]) vistaLibro(partes[1]); else vistaColorear(); }
   else if (t === "i") vistaInforme();
   else if (t === "b") vistaCopia();
@@ -4262,6 +4554,13 @@ window.addEventListener("hashchange", ruta);
   const nm = document.getElementById("nom-masc"); nm.value = NM === "Wichi" ? "" : NM;
   nm.onchange = () => { try { const v = nm.value.trim().slice(0, 16); if (v && v !== "Wichi") localStorage.setItem("hablemos.nm", v); else localStorage.removeItem("hablemos.nm"); } catch (e) {} location.reload(); };
   sel.onchange = () => { try { localStorage.setItem("hablemos.lg", sel.value); } catch (e) {} location.reload(); };
+})();
+(function () {
+  const pn = document.querySelector("#hoja .panel"), bj = document.getElementById("bajar-hoja");
+  const ver = () => { bj.hidden = pn.scrollHeight - pn.scrollTop - pn.clientHeight < 60; };
+  pn.addEventListener("scroll", ver); new MutationObserver(ver).observe(document.getElementById("hoja"), { attributes: true });
+  bj.onclick = () => pn.scrollTo({ top: pn.scrollHeight, behavior: "smooth" });
+  setTimeout(ver, 300);
 })();
 document.getElementById("cerrar-hoja").onclick = () => { document.getElementById("hoja").hidden = true; };
 document.getElementById("abrir-copia").onclick = () => { document.getElementById("hoja").hidden = true; location.hash = "#/b"; };
