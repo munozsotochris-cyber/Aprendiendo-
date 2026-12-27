@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 10;
+window.HABLEMOS_V = 11;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -694,6 +694,31 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .pcard b { font-size: 1.1rem; color: #14307a; }
 .consejo { text-align: center; padding: 20px; } .consejo p { font-size: 1.25rem; font-weight: 700; margin: 8px 0; } .consejo small { opacity: .7; }
 .imita-btns button:disabled { opacity: .5; }
+.vib-sw { display: flex; gap: 10px; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; margin: 0 0 10px; background: rgba(255,255,255,.8); border-radius: 20px; padding: 8px 14px; }
+.vib-sw input { width: 24px; height: 24px; }
+.corazon { position: absolute; left: 50%; top: 32%; transform: translateX(-50%); font-size: 9rem; line-height: 1; background: none; border: 0; padding: 0; animation: late var(--p, 1100ms) ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(120,0,40,.45)); touch-action: none; }
+.corazon.toca { filter: drop-shadow(0 0 30px #fff) drop-shadow(0 10px 18px rgba(120,0,40,.45)); }
+@keyframes late { 0%, 100% { transform: translateX(-50%) scale(1); } 15% { transform: translateX(-50%) scale(1.18); } 30% { transform: translateX(-50%) scale(1.02); } 45% { transform: translateX(-50%) scale(1.12); } }
+.modos { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; gap: 12px; justify-content: center; }
+.modo { font-size: 1.2rem; font-weight: 800; padding: 12px 18px; border-radius: 28px; border: 4px solid #fff; background: rgba(255,255,255,.55); color: #14307a; } .modo.on { background: #FFD23F; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+.gato-r { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); width: min(78vw, 300px); touch-action: none; } .gato-r img { width: 100%; display: block; pointer-events: none; user-select: none; }
+.gato-r.rr img { animation: rr .09s linear infinite; } @keyframes rr { 50% { transform: translateX(2px) rotate(.6deg); } }
+.siente-g { position: absolute; left: 14px; right: 14px; top: 90px; bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
+.sbtn { border-radius: 26px; border: 5px solid #fff; background: linear-gradient(#fff, #E6EEFF); box-shadow: 0 7px 0 rgba(0,0,0,.25); display: grid; place-items: center; padding: 14px 4px; touch-action: manipulation; } .sbtn span { font-size: 3.4rem; } .sbtn b { color: #14307a; }
+.tiembla { animation: tiembla .12s linear 8; } @keyframes tiembla { 25% { transform: translate(-4px, 2px) rotate(-3deg); } 75% { transform: translate(4px, -2px) rotate(3deg); } }
+.barras { position: absolute; left: 14px; right: 14px; top: 100px; bottom: 24px; display: flex; gap: 10px; align-items: flex-end; }
+.barra { flex: 1; border-radius: 18px 18px 8px 8px; border: 5px solid #fff; background: linear-gradient(#FFD23F, #FF8A5C); display: grid; align-content: end; padding-bottom: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.25); touch-action: manipulation; } .barra b { font-size: .78rem; color: #14307a; } .barra.on { background: linear-gradient(#7BE06A, #2EC4B6); }
+.cajas { position: absolute; left: 10px; right: 10px; top: 36%; display: flex; gap: 10px; justify-content: center; }
+.caja { width: 30vw; max-width: 130px; aspect-ratio: 1; font-size: 3.6rem; border-radius: 24px; border: 5px solid #fff; background: radial-gradient(circle at 35% 30%, #fff, #FFE3A3); box-shadow: 0 7px 0 rgba(0,0,0,.25); touch-action: manipulation; } .caja.abierta { background: radial-gradient(circle at 35% 30%, #fff, #B6F0B2); }
+.campanas { position: absolute; left: 0; right: 0; top: 34%; display: flex; justify-content: center; gap: 6px; }
+.campana { width: 17vw; max-width: 74px; font-size: 3rem; background: none; border: 0; padding: 0; transform-origin: 50% 0; touch-action: none; } .campana.suena { animation: balanceo .7s ease-out; } @keyframes balanceo { 20% { transform: rotate(28deg); } 40% { transform: rotate(-22deg); } 60% { transform: rotate(14deg); } 80% { transform: rotate(-6deg); } }
+.arena { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.resp-w { position: absolute; left: 0; right: 0; top: 24%; display: grid; place-items: center; } .resp { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 4rem; background: radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,.35)); border: 4px solid #fff; transition: transform 4s ease-in-out; box-shadow: 0 0 40px rgba(255,255,255,.7); } .resp.in { transform: scale(1.9); }
+.resp-gato { position: absolute; left: 0; right: 0; bottom: 14px; display: grid; place-items: center; }
+.lin-ov { position: absolute; inset: 0; z-index: 3; --x: 50%; --y: 50%; background: radial-gradient(circle 78px at var(--x) var(--y), transparent 0 55%, rgba(6,9,28,.97) 100%); touch-action: none; }
+.lin-it { position: absolute; z-index: 1; font-size: 2.4rem; transform: translate(-50%, -50%); } .lin-it.vista { z-index: 5; animation: balanceo .8s ease-out; filter: drop-shadow(0 0 12px #FFD23F); }
+.manos-f { position: absolute; left: 12px; right: 12px; bottom: 24px; display: flex; gap: 14px; } .pad-m { flex: 1; aspect-ratio: 1; max-height: 40vh; border-radius: 36px; border: 6px solid #fff; background: radial-gradient(circle at 35% 30%, #fff, #8EE0FF); display: grid; place-items: center; font-size: 4.5rem; box-shadow: 0 8px 0 rgba(0,0,0,.3); touch-action: none; } .pad-m.on { background: radial-gradient(circle at 35% 30%, #fff, #7BE06A); transform: translateY(4px); }
+.estrella-m { position: absolute; left: 50%; top: 26%; transform: translateX(-50%) scale(calc(.6 + var(--k, 0) * 1.1)); font-size: 5rem; filter: grayscale(calc(1 - var(--k, 0))); transition: transform .1s; }
 </style>
 
 </head>
@@ -728,6 +753,9 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
       <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
       <li>La app funciona sin internet y no envía nada a ningún lado. El micrófono solo se usa en el juego «Hazme ruido» y al grabar voces; no se guarda nada salvo las voces que usted grabe.</li>
     </ul>
+    <div class="voces" id="vibracion">
+      <label><input type="checkbox" id="chk-vib" checked> <b>📳 Vibración</b> en los juegos de sentidos</label>
+    </div>
     <div class="voces" id="limite">
       <label for="sel-lim"><b>⏱️ Tiempo por sesión</b> (Wichi avisa y la app se pone en pausa)</label>
       <select id="sel-lim"><option value="0">Sin límite</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option></select>
@@ -1456,6 +1484,9 @@ function vistaInicio() {
       <a class="cat ancho" href="#/o" style="--c:var(--naranja)" aria-label="Libros para colorear" ${fid("tile-o", "Libros para colorear", "🖍️")}>
         <span class="e" aria-hidden="true">${emoImg("tile-o", "🖍️")}</span><span class="n">Libros para colorear</span>
       </a>
+      <a class="cat ancho" href="#/z" style="--c:var(--pasto)" aria-label="Sentidos" ${fid("tile-z", "Sentidos", "🌈")}>
+        <span class="e" aria-hidden="true">${emoImg("tile-z", "🌈")}</span><span class="n">Sentidos</span>
+      </a>
       <a class="cat ancho" href="#/j" style="--c:var(--uva)" aria-label="Juegos" ${fid("tile-j", "Juegos", "🎈")}>
         <span class="e" aria-hidden="true">${emoImg("tile-j", "🎈")}</span><span class="n">Juegos</span>
       </a>
@@ -1636,14 +1667,14 @@ function vistaJuegos() {
   activarChips();
 }
 
-const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo, palabra: juegoPalabra, soplar: juegoSoplar };
+const JUEGOS = { globos: juegoGlobos, estrellas: juegoEstrellas, fuegos: juegoFuegos, contar: juegoContar, asociar: juegoAsociar, memoria: juegoMemoria, encuentra: juegoEncuentra, formas: juegoEncajaFormas, sombras: juegoSombras, puzle: juegoPuzle, voz: juegoVoz, techos: juegoTechos, piano: juegoPiano, donde: juegoDonde, comer: juegoComer, tambores: juegoTambores, atrapa: juegoAtrapa, burbujas: juegoBurbujas, luces: juegoLuces, tren: juegoTren, ritmo: juegoRitmo, palabra: juegoPalabra, soplar: juegoSoplar, latido: juegoLatido, ronroneo: juegoRonroneo, siente: juegoSiente, fuerza: juegoFuerza, caja: juegoCaja, campanas: juegoCampanas, arena: juegoArena, respira: juegoRespira, linterna: juegoLinterna, manos: juegoManos };
 
 function vistaJuego(id) {
   const arrancar = JUEGOS[id];
   if (!arrancar) return irInicio();
   app.innerHTML = `
     <div class="top">
-      <a class="small-btn" href="${(id === "contar" || id === "asociar") ? "#/a" : "#/j"}" aria-label="Volver">⬅️</a>
+      <a class="small-btn" href="${(id === "contar" || id === "asociar") ? "#/a" : SENT_IDS.includes(id) ? "#/z" : "#/j"}" aria-label="Volver">⬅️</a>
       ${chispa()}
       <span class="pill" aria-label="Estrellas">⭐ <b id="n-est">${leerEstrellas()}</b></span>
     </div>
@@ -2881,7 +2912,7 @@ function calcularInforme(nd) {
   const hp = Object.entries(horas).sort((a, b) => b[1] - a[1])[0];
   return { nd, ini: hoy0 - (nd - 1) * DIA, fin: hoy0, sem, topL: contar(sem, "tab").slice(0, 8), imiL: contar(sem, "voz").slice(0, 8), dijoL: contar(sem, "dijo").slice(0, 8), animoL: contar(sem, "animo"),
     dias, diasUso: dias.filter(d => d.total).length,
-    pedidos: cnt(sem, "tab"), pedidosAnt: cnt(ant, "tab"), sonidos: mic(sem), sonidosAnt: mic(ant), imitaciones: imi(sem), imitacionesAnt: imi(ant), dijo: cnt(sem, "dijo"), senas: cnt(sem, "sena"), palabraVeces: cnt(sem, "pal"),
+    pedidos: cnt(sem, "tab"), pedidosAnt: cnt(ant, "tab"), sonidos: mic(sem), sonidosAnt: mic(ant), imitaciones: imi(sem), imitacionesAnt: imi(ant), dijo: cnt(sem, "dijo"), senas: cnt(sem, "sena"), sentidos: cnt(sem, "sent"), palabraVeces: cnt(sem, "pal"),
     pasos: cnt(sem, "paso"), rutinas: cnt(sem, "rut"), horaPico: hp ? hp[0] + ":00" : null, hay: reg.length > 0 };
 }
 function textoInforme(r) {
@@ -2895,6 +2926,7 @@ function textoInforme(r) {
   L.push("- Intentos de imitar sonidos, sílabas, palabras o gestos: " + r.imitaciones + " (período anterior: " + r.imitacionesAnt + ")");
   L.push("- Palabras que dijo, marcadas por un adulto con «¡Lo dije!»: " + r.dijo);
   L.push("- Gestos practicados: " + r.senas);
+  L.push("- Juegos de sentidos (vibración, arena, respiración…): " + r.sentidos);
   if (pw) L.push("- Palabra de la semana: " + pw.n + " (" + r.palabraVeces + " veces)");
   L.push("- Pasos de rutina hechos: " + r.pasos + ", rutinas completas: " + r.rutinas);
   if (r.horaPico) L.push("- Hora con más pedidos: " + r.horaPico);
@@ -4432,7 +4464,8 @@ function progresoMetas() {
     { id: "tab", e: "💬", t: "Pedir 10 cosas con el tablero", meta: 10, val: cnt("tab") },
     { id: "animo", e: "😊", t: "Contar cómo se siente 3 veces", meta: 3, val: cnt("animo") },
     { id: "pal", e: "⭐", t: "Practicar la palabra de la semana 5 veces", meta: 5, val: cnt("pal") },
-    { id: "sena", e: "🙌", t: "Hacer 5 gestos", meta: 5, val: cnt("sena") }
+    { id: "sena", e: "🙌", t: "Hacer 5 gestos", meta: 5, val: cnt("sena") },
+    { id: "sent", e: "🌈", t: "Hacer 5 juegos de sentidos", meta: 5, val: cnt("sent") }
   ];
 }
 function leerMetas() { try { const o = JSON.parse(localStorage.getItem(CLAVE_META) || "null"); if (o && o.s === lunes0()) return o; } catch (e) {} return { s: lunes0(), ok: [] }; }
@@ -4462,6 +4495,252 @@ function vistaMetas() {
     <p class="ayuda-ad">Las metas empiezan de nuevo cada lunes. Cada meta cumplida da una insignia y una estrella.</p>`;
 }
 
+/* ---------- Sentidos: juegos sensoriales con vibración ---------- */
+const CLAVE_VIB = "hablemos.vib";
+function vibOn() { try { return localStorage.getItem(CLAVE_VIB) !== "0"; } catch (e) { return true; } }
+function vibra(p) {
+  if (!vibOn()) return;
+  const arr = Array.isArray(p) ? p : [p];
+  const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+  if (H && H.vibrate) {
+    let t = 0;
+    arr.forEach((d, i) => { if (i % 2 === 0) setTimeout(() => { try { H.vibrate({ duration: Math.max(10, d) }); } catch (e) {} }, t); t += d; });
+    return;
+  }
+  try { if (navigator.vibrate) navigator.vibrate(arr); } catch (e) {}
+}
+function vibraYa() { try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {} }
+function patronSon(patron, f, tipo, vol) { let t = 0; patron.forEach((d, i) => { if (i % 2 === 0) tono(f, Math.min(d, 400) / 1000, tipo || "sine", vol || 0.25, t / 1000); t += d; }); }
+function sentir(patron, f, tipo, vol) { vibra(patron); patronSon(patron, f, tipo, vol); }
+const SENT_IDS = ["latido", "ronroneo", "siente", "fuerza", "caja", "campanas", "arena", "respira", "linterna", "manos"];
+const SENT_INFO = [
+  ["latido", "Siente el latido", "❤️", "--rosa"], ["ronroneo", "Acaricia a Wichi", "🐱", "--naranja"], ["siente", "Siente y escucha", "☔", "--mar"],
+  ["fuerza", "Suave y fuerte", "🎚️", "--uva"], ["caja", "La caja que tiembla", "🎁", "--coral"], ["campanas", "Campanas", "🔔", "--sol"],
+  ["arena", "Arena mágica", "🏖️", "--naranja"], ["respira", "Respira con Wichi", "🌬️", "--mar"], ["linterna", "Linterna", "🔦", "--uva"], ["manos", "Las dos manos", "🙌", "--pasto"]
+];
+function vistaSentidos() {
+  app.innerHTML = `
+    <div class="top"><a class="small-btn" href="#/m" aria-label="Inicio">🏠</a>${chispa()}<span class="pill" aria-label="Estrellas">⭐ ${leerEstrellas()}</span></div>
+    <h1 class="titulo logo">${arcoiris("Sentidos")}</h1>
+    <label class="vib-sw"><input type="checkbox" id="chk-vib2" ${vibOn() ? "checked" : ""}> <span>📳 Vibración</span></label>
+    <div class="grid-cat" id="sent-grid">
+      ${SENT_INFO.map((s, i) => `<a class="cat${(SENT_INFO.length % 2 && i === SENT_INFO.length - 1) ? " ancho" : ""}" href="#/j/${s[0]}" style="--c:var(${s[3]})" aria-label="${s[1]}" ${fid("tile-z-" + s[0], s[1], s[2])}><span class="e" aria-hidden="true">${emoImg("tile-z-" + s[0], s[2])}</span><span class="n">${s[1]}</span></a>`).join("")}
+    </div>
+    <p class="ayuda-ad">Para adultos: juegue junto al niño. Algunos niños son sensibles al ruido o a la vibración; si se molesta, apague la vibración o termine el juego. La vibración necesita la versión nueva de la app instalada en el teléfono.</p>`;
+  const c = document.getElementById("chk-vib2");
+  c.onchange = () => { try { localStorage.setItem(CLAVE_VIB, c.checked ? "1" : "0"); } catch (e) {} const c1 = document.getElementById("chk-vib"); if (c1) c1.checked = c.checked; if (c.checked) vibra(120); };
+}
+function iniciarVib() {
+  const c = document.getElementById("chk-vib"); if (!c) return;
+  c.checked = vibOn();
+  c.onchange = () => { try { localStorage.setItem(CLAVE_VIB, c.checked ? "1" : "0"); } catch (e) {} if (c.checked) vibra(120); };
+}
+function sentIni(id, area, fondo) { area.style.background = fondo; registrar("sent", id); limpiezas.push(() => vibraYa()); }
+
+/* Latido */
+function juegoLatido(area) {
+  sentIni("latido", area, "linear-gradient(#FFB6C8, #FF6A88 60%, #B8326B)");
+  area.insertAdjacentHTML("beforeend", `<p class="pista-p">Pon el dedo en el corazón y siente ❤️</p><button type="button" class="corazon" id="cor" aria-label="Corazón">❤️</button>
+    <div class="modos"><button type="button" class="modo on" data-p="1100">🐢 Tranquilo</button><button type="button" class="modo" data-p="560">🐇 Rápido</button></div>`);
+  const cor = document.getElementById("cor"); let toc = false, per = 1100, iv = 0, lat = 0, vivo = true;
+  function latido() { tono(80, 0.12, "sine", 0.3, 0, 50); tono(70, 0.1, "sine", 0.22, 0.18, 45); if (toc) { vibra([70, 90, 60]); lat++; if (lat % 20 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); } } }
+  function arrancar() { clearInterval(iv); cor.style.setProperty("--p", per + "ms"); iv = setInterval(() => { if (vivo) latido(); }, per); }
+  limpiezas.push(() => { vivo = false; clearInterval(iv); });
+  const dn = ev => { ev.preventDefault(); toc = true; cor.classList.add("toca"); }, up = () => { toc = false; cor.classList.remove("toca"); };
+  cor.addEventListener("pointerdown", dn); ["pointerup", "pointercancel", "pointerleave"].forEach(e => cor.addEventListener(e, up));
+  area.querySelectorAll(".modo").forEach(b => b.onclick = () => { area.querySelectorAll(".modo").forEach(x => x.classList.remove("on")); b.classList.add("on"); per = +b.dataset.p; SFX.pop(); arrancar(); });
+  arrancar();
+}
+
+/* Ronroneo */
+function juegoRonroneo(area) {
+  sentIni("ronroneo", area, "linear-gradient(#FFE29F, #FFA99F)");
+  area.insertAdjacentHTML("beforeend", `<p class="pista-p">Acaricia a Wichi con el dedo 🐱</p><div class="gato-r" id="gr"><img src="${MASCOTA}" alt="Wichi" draggable="false"></div>`);
+  const gr = document.getElementById("gr"); let toc = false, mov = 0, vivo = true, seg = 0, ult = 0;
+  limpiezas.push(() => { vivo = false; });
+  gr.addEventListener("pointerdown", ev => { ev.preventDefault(); toc = true; mov = performance.now(); });
+  gr.addEventListener("pointermove", ev => { if (toc) mov = performance.now(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(e => gr.addEventListener(e, () => { toc = false; gr.classList.remove("rr"); }));
+  const iv = setInterval(() => {
+    if (!vivo) return; const ahora = performance.now();
+    if (toc && ahora - mov < 280) {
+      gr.classList.add("rr"); vibra(45); tono(95, 0.1, "triangle", 0.12, 0, 70);
+      if (ahora - ult > 900) { ult = ahora; const r = gr.getBoundingClientRect(); celebrar(r.left + r.width * (0.3 + Math.random() * 0.4), r.top + 30, ["💛"], 1); }
+      seg += 0.09; if (seg >= 15) { seg = 0; SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Qué lindo ronroneo!", { rate: 0.85, pitch: 1.4 }); }
+    } else gr.classList.remove("rr");
+  }, 90);
+  limpiezas.push(() => clearInterval(iv));
+}
+
+/* Siente y escucha */
+const SIENTE = [
+  { n: "La lluvia", e: "☔", p: [20, 50, 20, 70, 20, 40, 20, 90, 20, 60, 20, 50, 20, 80, 20, 40, 20, 70], f: 1600, tipo: "sine", vol: 0.1 },
+  { n: "El trueno", e: "⛈️", p: [600, 100, 300, 100, 150], f: 70, tipo: "sawtooth", vol: 0.3 },
+  { n: "Las olas", e: "🌊", p: [40, 120, 80, 100, 140, 80, 220, 60, 300], f: 260, tipo: "triangle", vol: 0.2 },
+  { n: "El tambor", e: "🥁", p: [120, 230, 120, 230, 120, 230, 300], f: 140, tipo: "sine", vol: 0.45 },
+  { n: "El ronroneo", e: "🐱", p: [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30], f: 95, tipo: "triangle", vol: 0.18 },
+  { n: "El motor", e: "🚜", p: [60, 40, 60, 40, 60, 40, 60, 40, 60, 40, 60, 40, 60, 40], f: 85, tipo: "square", vol: 0.12 }
+];
+function juegoSiente(area) {
+  sentIni("siente", area, "linear-gradient(#9BD4FF, #C9B8FF)");
+  area.insertAdjacentHTML("beforeend", `<p class="pista-p">Toca, siente y escucha 📳</p><div class="siente-g">${SIENTE.map((s, i) => `<button type="button" class="sbtn" data-i="${i}" aria-label="${s.n}"><span>${s.e}</span><b>${s.n}</b></button>`).join("")}</div>`);
+  let n = 0;
+  area.querySelectorAll(".sbtn").forEach(b => b.addEventListener("pointerdown", ev => {
+    ev.preventDefault(); const s = SIENTE[+b.dataset.i];
+    sentir(s.p, s.f, s.tipo, s.vol); if (s.n === "La lluvia") ruido(1.2, 0.08, 4500); if (s.n === "El trueno") ruido(0.9, 0.35, 300);
+    b.classList.remove("tiembla"); void b.offsetWidth; b.classList.add("tiembla"); decir(s.n, { rate: 0.8, pitch: 1.3 });
+    n++; if (n % 6 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); }
+  }));
+}
+
+/* Suave y fuerte */
+function juegoFuerza(area) {
+  sentIni("fuerza", area, "linear-gradient(#C3F0CA, #7FD1AE)");
+  const NOM = ["Muy suave", "Suave", "Medio", "Fuerte", "Muy fuerte"], DUR = [15, 35, 70, 140, 280], VOL = [0.06, 0.12, 0.2, 0.3, 0.42], FR = [330, 392, 440, 523, 587];
+  area.insertAdjacentHTML("beforeend", `<p class="pista-p">Toca de suave a fuerte 🎚️</p><div class="barras">${NOM.map((n, i) => `<button type="button" class="barra" data-i="${i}" style="height:${28 + i * 15}%" aria-label="${n}"><b>${n}</b></button>`).join("")}</div>`);
+  const hechas = new Set();
+  area.querySelectorAll(".barra").forEach(b => b.addEventListener("pointerdown", ev => {
+    ev.preventDefault(); const i = +b.dataset.i;
+    vibra(DUR[i]); tono(FR[i], 0.3, "triangle", VOL[i]); b.classList.add("on"); decir(NOM[i], { rate: 0.8, pitch: 1.3 });
+    hechas.add(i);
+    if (hechas.size === 5) { hechas.clear(); Tj(() => { SFX.fanfarria(); celebrar(); darEstrella(); area.querySelectorAll(".barra").forEach(x => x.classList.remove("on")); }, 700, () => true); }
+  }));
+}
+
+/* La caja que tiembla */
+function juegoCaja(area) {
+  sentIni("caja", area, "linear-gradient(#FFD6A5, #FF9AA2)");
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p" id="cj-m">¿Cuál caja tiembla? 🎁</p><div class="cajas">${[0, 1, 2].map(i => `<button type="button" class="caja" data-i="${i}" aria-label="Caja ${i + 1}">🎁</button>`).join("")}</div>`);
+  const cajas = [...area.querySelectorAll(".caja")], marc = document.getElementById("marc");
+  let vivo = true, r = 0, act = false, ok = 0, iv = 0;
+  limpiezas.push(() => { vivo = false; clearInterval(iv); });
+  const T = (fn, ms) => Tj(fn, ms, () => vivo);
+  function ronda() {
+    cajas.forEach(c => { c.classList.remove("tiembla", "abierta"); c.textContent = "🎁"; }); r = Math.floor(Math.random() * 3);
+    T(() => { act = true; cajas[r].classList.add("tiembla"); vibra([60, 60, 60, 60, 60, 60]); iv = setInterval(() => { if (act && vivo) vibra([60, 60, 60, 60, 60, 60]); }, 900); }, 1200);
+  }
+  cajas.forEach((c, i) => c.addEventListener("pointerdown", ev => {
+    ev.preventDefault(); if (!act) return;
+    if (i === r) {
+      act = false; clearInterval(iv); c.classList.remove("tiembla"); c.classList.add("abierta"); c.textContent = ["🐣", "🧸", "🎈", "🍭", "🐞", "🦋"][Math.floor(Math.random() * 6)];
+      ok++; marc.textContent = ok; SFX.ding(ok % 6); celebrar(); vibra([120]); decir("¡Era esa!", { rate: 0.85, pitch: 1.4 });
+      if (ok % 3 === 0) { SFX.fanfarria(); darEstrella(); }
+      T(ronda, 2200);
+    } else { SFX.pop(); decir("Esa no tiembla", { rate: 0.85, pitch: 1.3 }); }
+  }));
+  ronda();
+}
+
+/* Campanas */
+function juegoCampanas(area) {
+  sentIni("campanas", area, "linear-gradient(#FFF1A8, #FFB36B)");
+  const F = [523, 587, 659, 784, 880];
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">Toca o pasa el dedo por las campanas 🔔</p><div class="campanas">${F.map((f, i) => `<button type="button" class="campana" data-i="${i}" aria-label="Campana ${i + 1}">🔔</button>`).join("")}</div>`);
+  const marc = document.getElementById("marc"); let n = 0, ultima = -1, down = false;
+  function suena(b) {
+    const i = +b.dataset.i; if (i === ultima) return; ultima = i;
+    tono(F[i], 1.0, "sine", 0.28); tono(F[i] * 2, 0.5, "sine", 0.1); vibra([30, 40, 20]);
+    b.classList.remove("suena"); void b.offsetWidth; b.classList.add("suena"); n++; marc.textContent = n;
+    if (n % 15 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); }
+  }
+  const sobre = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY); const b = el && el.closest && el.closest(".campana"); if (b) suena(b); else ultima = -1; };
+  area.addEventListener("pointerdown", ev => { down = true; sobre(ev); });
+  area.addEventListener("pointermove", ev => { if (down) sobre(ev); });
+  ["pointerup", "pointercancel"].forEach(e => area.addEventListener(e, () => { down = false; ultima = -1; }));
+}
+
+/* Arena mágica */
+function juegoArena(area) {
+  sentIni("arena", area, "#F2D7A0");
+  const cv = document.createElement("canvas"); cv.className = "arena"; cv.width = area.clientWidth; cv.height = area.clientHeight; area.appendChild(cv);
+  const g = cv.getContext("2d");
+  function arenar() { g.fillStyle = "#F2D7A0"; g.fillRect(0, 0, cv.width, cv.height); for (let i = 0; i < 2200; i++) { g.fillStyle = Math.random() < 0.5 ? "rgba(200,160,100,.35)" : "rgba(255,245,220,.35)"; g.fillRect(Math.random() * cv.width, Math.random() * cv.height, 2, 2); } }
+  arenar();
+  area.insertAdjacentHTML("beforeend", `<p class="pista-p" style="color:#7a5a2a;text-shadow:none">Dibuja con el dedo en la arena 🏖️</p><button class="tr-go" id="ar-limpia" type="button">🧹 Alisar</button>`);
+  let dib = false, x0 = 0, y0 = 0, acc = 0, tv = 0, ts = 0, total = 0;
+  const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; };
+  cv.addEventListener("pointerdown", ev => { ev.preventDefault(); dib = true; [x0, y0] = pos(ev); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} });
+  cv.addEventListener("pointermove", ev => {
+    if (!dib) return; const [x, y] = pos(ev), d = Math.hypot(x - x0, y - y0); if (d < 2) return;
+    g.lineCap = "round"; g.strokeStyle = "rgba(160,118,58,.6)"; g.lineWidth = 22; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x, y); g.stroke();
+    g.strokeStyle = "rgba(255,240,205,.4)"; g.lineWidth = 7; g.beginPath(); g.moveTo(x0 - 3, y0 - 3); g.lineTo(x - 3, y - 3); g.stroke();
+    x0 = x; y0 = y; acc += d; total += d; const ahora = performance.now();
+    if (acc > 30 && ahora - tv > 60) { acc = 0; tv = ahora; vibra(12); }
+    if (ahora - ts > 100) { ts = ahora; ruido(0.06, 0.05, 2800); }
+    if (total > 2500) { total = 0; SFX.fanfarria(); celebrar(); darEstrella(); }
+  });
+  ["pointerup", "pointercancel"].forEach(e => cv.addEventListener(e, () => { dib = false; }));
+  document.getElementById("ar-limpia").onclick = () => { arenar(); ruido(0.6, 0.15, 800); vibra([40, 30, 60, 30, 90, 30, 140]); };
+}
+
+/* Respira con Wichi */
+function juegoRespira(area) {
+  sentIni("respira", area, "linear-gradient(#A8E6CF, #8EC5FC 60%, #B8A9FF)");
+  area.insertAdjacentHTML("beforeend", `<p class="pista-p" id="rs-m">Respira con Wichi 🌬️</p><div class="resp-w"><div class="resp" id="rs">🫧</div></div><div class="resp-gato">${chispa()}</div>`);
+  const rs = document.getElementById("rs"), m = document.getElementById("rs-m"); let vivo = true, ciclos = 0;
+  limpiezas.push(() => { vivo = false; });
+  const T = (fn, ms) => Tj(fn, ms, () => vivo);
+  function ciclo() {
+    rs.classList.add("in"); m.textContent = "Aire adentro… 🌬️"; vibra([25, 375, 25, 375, 25, 375, 25]); decir("Aire adentro", { rate: 0.55, pitch: 1.1 });
+    tono(220, 3.8, "sine", 0.05, 0, 330);
+    T(() => { rs.classList.remove("in"); m.textContent = "Suelta el aire… 😮‍💨"; vibra(140); decir("Aire afuera", { rate: 0.55, pitch: 1.1 }); tono(330, 3.8, "sine", 0.05, 0, 220); }, 4200);
+    T(() => { ciclos++; if (ciclos % 5 === 0) { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Qué tranquilo!", { rate: 0.8, pitch: 1.3 }); } ciclo(); }, 8400);
+  }
+  T(ciclo, 600);
+}
+
+/* Linterna */
+function juegoLinterna(area) {
+  sentIni("linterna", area, "#0B1030");
+  const W = area.clientWidth, H = area.clientHeight, EM = ["⭐", "🐣", "🧸", "🎈", "🍎", "🐞", "🦋", "🍭", "🐟", "🌙"];
+  area.insertAdjacentHTML("beforeend", `<div class="lin-ov" id="lin-ov"></div><p class="pista-p" style="z-index:6">Mueve la luz y encuentra 🔦</p>`);
+  const ov = document.getElementById("lin-ov"); let items = [], hallados = 0, vivo = true, ultV = 0, rondas = 0;
+  limpiezas.push(() => { vivo = false; });
+  function nueva() {
+    area.querySelectorAll(".lin-it").forEach(e => e.remove()); items = []; hallados = 0;
+    barajar(EM).slice(0, 5).forEach(e => {
+      let x, y, intentos = 0;
+      do { x = 40 + Math.random() * (W - 80); y = 90 + Math.random() * (H - 150); intentos++; } while (items.some(o => Math.hypot(o.x - x, o.y - y) < 100) && intentos < 40);
+      const el = document.createElement("span"); el.className = "lin-it"; el.textContent = e; el.style.left = x + "px"; el.style.top = y + "px"; area.appendChild(el); items.push({ x, y, e, el, ok: false });
+    });
+  }
+  function luz(px, py) {
+    ov.style.setProperty("--x", px + "px"); ov.style.setProperty("--y", py + "px");
+    let cerca = 1e9;
+    items.forEach(o => {
+      const d = Math.hypot(o.x - px, o.y - py);
+      if (!o.ok) { cerca = Math.min(cerca, d); if (d < 55) { o.ok = true; o.el.classList.add("vista"); hallados++; SFX.ding(hallados); vibra([80]); const r = o.el.getBoundingClientRect(); celebrar(r.left + 20, r.top, ["✨"], 4); if (hallados === items.length) { rondas++; Tj(() => { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Los encontraste todos!", { rate: 0.85, pitch: 1.4 }); Tj(nueva, 1800, () => vivo); }, 600, () => vivo); } } }
+    });
+    const ahora = performance.now(); if (cerca < 110 && ahora - ultV > 140 + cerca * 3) { ultV = ahora; vibra(14); }
+  }
+  const rel = ev => { const r = area.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  let down = false;
+  area.addEventListener("pointerdown", ev => { down = true; luz(...rel(ev)); });
+  area.addEventListener("pointermove", ev => { if (down) luz(...rel(ev)); });
+  ["pointerup", "pointercancel"].forEach(e => area.addEventListener(e, () => { down = false; }));
+  nueva(); luz(W / 2, H / 2);
+}
+
+/* Las dos manos */
+function juegoManos(area) {
+  sentIni("manos", area, "linear-gradient(#FFE29F, #FF719A)");
+  area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc">0</div><p class="pista-p">Toca los dos al mismo tiempo 🙌</p><div class="estrella-m" id="em">⭐</div><div class="manos-f"><div class="pad-m" id="pl">👈</div><div class="pad-m" id="pr">👉</div></div>`);
+  const pl = document.getElementById("pl"), pr = document.getElementById("pr"), em = document.getElementById("em"), marc = document.getElementById("marc");
+  let l = false, r = false, vivo = true, n = 0, tm = 0, iv = 0;
+  limpiezas.push(() => { vivo = false; clearTimeout(tm); clearInterval(iv); });
+  function est() {
+    clearTimeout(tm); clearInterval(iv); em.style.setProperty("--k", 0);
+    if (l && r) {
+      let k = 0; em.classList.add("crece");
+      iv = setInterval(() => { k += 0.1; em.style.setProperty("--k", Math.min(1, k / 1.2)); vibra(25); }, 100);
+      tm = setTimeout(() => { clearInterval(iv); n++; marc.textContent = n; SFX.ding(3); celebrar(); vibra([200]); decir("¡Con las dos manos!", { rate: 0.85, pitch: 1.4 }); if (n % 2 === 0) { SFX.fanfarria(); darEstrella(); } em.classList.remove("crece"); em.style.setProperty("--k", 0); }, 1200);
+    } else em.classList.remove("crece");
+  }
+  const aj = (el, side) => { el.addEventListener("pointerdown", ev => { ev.preventDefault(); if (side) l = true; else r = true; el.classList.add("on"); tono(side ? 330 : 440, 0.2, "triangle", 0.25); vibra(30); est(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(e => el.addEventListener(e, () => { if (side) l = false; else r = false; el.classList.remove("on"); est(); })); };
+  aj(pl, true); aj(pr, false);
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -4480,7 +4759,7 @@ document.addEventListener("pointerdown", ev => {
 });
 setInterval(() => { if (!document.querySelector(".chispa.habla")) saltarWichi(); }, 9000);
 
-const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo", palabra: "a buscar la palabra de la semana", soplar: "a soplar las velas" };
+const NOMBRE_JUEGO = { globos: "a los globos", estrellas: "a las estrellas", fuegos: "a los fuegos artificiales", contar: "a contar", asociar: "a asociar", memoria: "a la memoria", encuentra: "a encontrar el dibujo", formas: "a encajar formas", voz: "a hacer ruido", sombras: "a las sombras", puzle: "al rompecabezas", techos: "a saltar de techo en techo", piano: "al piano", donde: "a buscar a Wichi", comer: "a darle de comer a Wichi", tambores: "a los tambores", atrapa: "a atrapar pescados", burbujas: "a las burbujas", luces: "a prender las luces", tren: "al tren", ritmo: "a seguir el ritmo", palabra: "a buscar la palabra de la semana", soplar: "a soplar las velas", latido: "a sentir el latido", ronroneo: "a acariciar a Wichi", siente: "a sentir y escuchar", fuerza: "a sentir suave y fuerte", caja: "a buscar la caja que tiembla", campanas: "a tocar las campanas", arena: "a dibujar en la arena", respira: "a respirar tranquilos", linterna: "a buscar con la linterna", manos: "con las dos manos" };
 function frasePantalla(t, partes) {
   switch (t) {
     case "m": return "¡Este es el menú! ¿Qué quieres hacer?";
@@ -4489,6 +4768,7 @@ function frasePantalla(t, partes) {
     case "r": return partes[1] ? null : "Vamos a ver nuestro día";
     case "d": return "Vamos a dibujar. Elige un color.";
     case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "palabra" ? "Esta es la palabra de la semana" : partes[1] === "sonidos" ? "¿Quién hace así?" : partes[1] === "caritas" ? "Hacemos caritas" : partes[1] === "completa" ? "Completa la rima conmigo" : partes[1] === "senas" ? "Vamos a hacer gestos" : partes[1] === "dos" ? "Juntamos dos palabras" : partes[1] === "consejo" ? "Un consejo para los adultos" : partes[1] === "metas" ? "Mira las metas de la semana" : partes[1] === "animo" ? "¿Cómo te sientes hoy?" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
+    case "z": return "Vamos a sentir y a jugar. Toca un dibujo.";
     case "o": return partes[2] !== undefined ? "Elige un color y toca el dibujo" : "Vamos a colorear";
     case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
     case "j": return partes[1] ? null : "Vamos a jugar. Elige un juego.";
@@ -4514,6 +4794,7 @@ function ruta() {
   else if (t === "d") fondo = "dibujo";
   else if (t === "o") fondo = "colorear";
   else if (t === "f") fondo = "frases";
+  else if (t === "z") fondo = "juegos";
   else if (t === "s") fondo = "canciones";
   else if (t === "m" || t === "i" || t === "b") fondo = "menu";
   document.body.dataset.fondo = fondo;
@@ -4522,6 +4803,7 @@ function ruta() {
   else if (t === "w") vistaPalabra(partes[1], parseInt(partes[2], 10));
   else if (t === "j") { if (partes[1]) vistaJuego(partes[1]); else vistaJuegos(); }
   else if (t === "k") { if (partes[1]) vistaCuento(partes[1], parseInt(partes[2] || "0", 10)); else vistaCuentos(); }
+  else if (t === "z") vistaSentidos();
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
@@ -4534,7 +4816,7 @@ function ruta() {
   else if (t === "s") { if (partes[1]) vistaCancion(partes[1]); else vistaCanciones(); }
   else if (t === "m") vistaInicio();
   else vistaPortada();
-  const tab = (t === "m" || t === "c" || t === "a" || (t === "k" && !partes[1])) ? "m" : t === "d" ? "d" : t === "f" ? "m" : t === "o" ? "o" : t === "s" ? "s" : t === "t" ? "t" : t === "r" ? "r" : (t === "j" && !partes[1]) ? "j" : t === "p" ? "m" : null;
+  const tab = (t === "m" || t === "c" || t === "a" || (t === "k" && !partes[1])) ? "m" : t === "d" ? "d" : (t === "f" || t === "z") ? "m" : t === "o" ? "o" : t === "s" ? "s" : t === "t" ? "t" : t === "r" ? "r" : (t === "j" && !partes[1]) ? "j" : t === "p" ? "m" : null;
   const barra = document.getElementById("tabs");
   barra.hidden = !tab; document.body.classList.toggle("con-tabs", !!tab);
   barra.querySelectorAll("a").forEach(x => x.classList.toggle("on", x.dataset.t === tab));
@@ -4575,6 +4857,7 @@ if (location.search.indexOf("test") >= 0) window.__ev = s => eval(s);
 iniciarRenombre();
 iniciarPerfiles();
 iniciarLimite();
+iniciarVib();
 setTimeout(() => revisarActualizacion(false), 4000);
   setTimeout(() => { if (leerNube()) nubeBajar(true).then(r => { if (r.nuevos) { const t = location.hash.replace(/^#\/?/, "").split("/")[0]; if (!t || t === "m" || t === "t" || t === "r") { sinAnuncio = true; ruta(); sinAnuncio = false; } } }).catch(() => {}); }, 3000);
 }
