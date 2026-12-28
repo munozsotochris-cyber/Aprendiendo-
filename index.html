@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 16;
+window.HABLEMOS_V = 17;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -2593,16 +2593,71 @@ function notaSuave(f, t0, dur, vol = 0.22, tipo = "triangle") {
 }
 function silenciarMusica() {
   if (maestro) { try { maestro.gain.cancelScheduledValues(0); maestro.gain.value = 0; maestro.disconnect(); } catch (e) {} maestro = null; }
+  ecoNodos.forEach(n => { try { n.disconnect(); } catch (e) {} }); ecoNodos = [];
+}
+const TRIADA = { 0: [0, 4, 7], 2: [0, 3, 7], 4: [0, 3, 7], 5: [0, 4, 7], 7: [0, 4, 7], 9: [0, 3, 7], 11: [0, 3, 6] };
+const ESC_C = [0, 2, 4, 5, 7, 9, 11];
+function terceraAbajo(mm) {
+  const i = ESC_C.indexOf(((mm % 12) + 12) % 12); if (i < 0) return null;
+  const oct = Math.floor(mm / 12), j = i - 2;
+  return j >= 0 ? oct * 12 + ESC_C[j] : (oct - 1) * 12 + ESC_C[j + 7];
+}
+let ecoNodos = [];
+function armarEco(a) {
+  if (!maestro) return;
+  const d = a.createDelay(1), fb = a.createGain(), wet = a.createGain(), lp = a.createBiquadFilter();
+  d.delayTime.value = 0.21; fb.gain.value = 0.3; wet.gain.value = 0.28; lp.type = "lowpass"; lp.frequency.value = 3200;
+  maestro.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(a.destination);
+  ecoNodos = [d, fb, wet, lp];
+}
+function percBombo(t0, vol) {
+  const a = audio(); if (!a || !maestro) return;
+  const o = a.createOscillator(), g = a.createGain(); o.type = "sine";
+  o.frequency.setValueAtTime(130, t0); o.frequency.exponentialRampToValueAtTime(48, t0 + 0.16);
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+  o.connect(g); g.connect(maestro); o.start(t0); o.stop(t0 + 0.25);
+}
+function percShaker(t0, vol) {
+  const a = audio(); if (!a || !maestro) return;
+  const n = Math.floor(a.sampleRate * 0.06), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = "highpass"; f.frequency.value = 6000; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(maestro); s.start(t0);
+}
+function percMadera(t0, vol) {
+  const a = audio(); if (!a || !maestro) return;
+  [900, 1350].forEach((f, k) => { const o = a.createOscillator(), g = a.createGain(); o.type = k ? "triangle" : "sine"; o.frequency.value = f; g.gain.setValueAtTime(vol * (k ? 0.5 : 1), t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(maestro); o.start(t0); o.stop(t0 + 0.1); });
 }
 function tocarLinea(lin, t0, beat) {
-  const toks = lin.m.split(" ");
+  const toks = lin.m.split(" "), calma = beat >= 0.75;
   for (let i = 0; i < toks.length;) {
     let len = 1; while (i + len < toks.length && toks[i + len] === "-") len++;
-    const mm = midi(toks[i]); if (mm != null) notaSuave(hz(mm), t0 + i * beat, len * beat * 0.95);
+    const mm = midi(toks[i]);
+    if (mm != null) {
+      const t = t0 + i * beat, d = len * beat * 0.95;
+      notaSuave(hz(mm), t, d);
+      notaSuave(hz(mm) * 2, t, Math.min(d, beat * 1.2), 0.035, "sine");
+      const h3 = terceraAbajo(mm); if (h3 != null) notaSuave(hz(h3), t, d, 0.1, "sine");
+    }
     i += len;
   }
   const bb = midi(lin.b);
-  if (bb != null) { notaSuave(hz(bb), t0, beat * 3.8, 0.16, "sine"); notaSuave(hz(bb), t0 + beat * 4, beat * 3.8, 0.16, "sine"); }
+  if (bb != null) {
+    const tri = TRIADA[((bb % 12) + 12) % 12];
+    [0, 4].forEach(k => {
+      notaSuave(hz(bb), t0 + beat * k, beat * 3.8, 0.17, "sine");
+      if (tri) {
+        tri.forEach(s => notaSuave(hz(bb + 12 + s), t0 + beat * k, beat * 3.9, 0.05, "sine"));
+        const pasos = calma ? 4 : 8, dt = beat * 4 / pasos, orden = [0, 1, 2, 1];
+        for (let q = 0; q < pasos; q++) notaSuave(hz(bb + 24 + tri[orden[q % 4]]), t0 + beat * k + q * dt, calma ? beat * 1.1 : 0.4, 0.04, "sine");
+      }
+    });
+  }
+  for (let k = 0; k < 8; k++) {
+    if (!calma) { percShaker(t0 + k * beat + beat / 2, 0.035); percShaker(t0 + k * beat, 0.02); }
+    if (k % 4 === 0) percBombo(t0 + k * beat, calma ? 0.16 : 0.3);
+    else if (!calma && k % 2 === 0) percMadera(t0 + k * beat, 0.05);
+  }
 }
 
 function vistaCanciones() {
@@ -2635,7 +2690,7 @@ function vistaCancion(id) {
   function cantar() {
     const a = audio(); if (!a) return;
     parar(); sonando = true; boton.textContent = "⏹ Parar";
-    maestro = a.createGain(); maestro.gain.value = 1; maestro.connect(a.destination);
+    maestro = a.createGain(); maestro.gain.value = 0.8; maestro.connect(a.destination); armarEco(a);
     const beat = c.beat, linea = beat * 8, t0 = a.currentTime + 0.4;
     c.lineas.forEach((lin, k) => {
       tocarLinea(lin, t0 + k * linea, beat);
