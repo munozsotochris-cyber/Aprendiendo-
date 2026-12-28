@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 12;
+window.HABLEMOS_V = 13;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -735,6 +735,54 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .hel-s { position: absolute; left: 0; right: 0; bottom: 100px; display: flex; gap: 10px; justify-content: center; } .sab { width: 54px; height: 54px; border-radius: 50%; border: 5px solid #fff; background: var(--k); box-shadow: 0 5px 0 rgba(0,0,0,.25); touch-action: manipulation; }
 .chip-pal.on { background: #FFD23F; }
 .barra-r { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.ord-g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 4px; }
+.ord-g.tres .ord-b:last-child { grid-column: 1 / -1; }
+.ord-b { border-radius: 26px; border: 5px solid #fff; background: var(--c); color: #fff; padding: 10px 6px 12px; box-shadow: 0 7px 0 rgba(0,0,0,.25); display: grid; justify-items: center; gap: 4px; font: inherit; font-weight: 800; font-size: 1.1rem; }
+.ord-b .im { font-size: 3.4rem; line-height: 1.1; }
+.ord-b .im img { width: 84px; height: 84px; object-fit: cover; border-radius: 16px; }
+.ord-b.hecho { opacity: .45; transform: scale(.94); }
+.ord-b.tomado { outline: 6px solid #FFD400; transform: scale(1.06); }
+.ord-b.mal { animation: ordmal .4s; }
+.ord-b.pista, .ord-w.pista { animation: ordpista .7s infinite alternate; }
+@keyframes ordmal { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes ordpista { to { box-shadow: 0 0 0 8px #FFD400; transform: scale(1.05); } }
+.ord-w { display: block; margin: 6px auto; width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fff; background: #BFE6FF; padding: 0; overflow: hidden; box-shadow: 0 7px 0 rgba(0,0,0,.25); }
+.ord-w img { width: 100%; height: 100%; object-fit: contain; }
+.ord-w.feliz { animation: ordsalto .6s; }
+@keyframes ordsalto { 40% { transform: translateY(-20px) scale(1.1); } }
+.ord-nv { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); align-self: center; }
+.ag-lista { display: grid; gap: 12px; margin: 8px 4px; }
+.ag-c { position: relative; border-radius: 28px; background: var(--c); border: 5px solid #fff; box-shadow: 0 7px 0 rgba(0,0,0,.25); padding: 8px; display: grid; gap: 6px; }
+.ag-t { display: flex; align-items: center; gap: 12px; background: transparent; border: 0; color: #fff; font: inherit; font-weight: 800; font-size: 1.4rem; text-align: left; padding: 0; position: relative; }
+.ag-t .im { font-size: 3rem; line-height: 1; }
+.ag-t .im img { width: 74px; height: 74px; object-fit: cover; border-radius: 16px; }
+.ag-c.hecho { opacity: .5; }
+.ag-ok { position: absolute; right: 6px; font-size: 2rem; }
+.ag-c.ahora { transform: scale(1.03); outline: 6px solid #FFD400; animation: agpulso 1.4s infinite alternate; }
+@keyframes agpulso { to { transform: scale(1.06); } }
+.ag-listo { border: 0; border-radius: 20px; background: #fff; color: #1b7a14; font: inherit; font-weight: 900; font-size: 1.3rem; padding: 12px; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.ag-ahora { position: absolute; top: -12px; left: 18px; background: #FFD400; color: #3b2a00; font-weight: 900; font-size: .8rem; border-radius: 12px; padding: 2px 10px; letter-spacing: .08em; }
+.ag-fin { text-align: center; font-weight: 900; font-size: 1.5rem; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); padding: 12px; }
+.ag-sel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 46vh; overflow-y: auto; }
+.ag-op { position: relative; }
+.ag-pick { width: 100%; border-radius: 16px; border: 3px solid #ddd; background: #fff; padding: 6px 2px; display: grid; justify-items: center; font: inherit; font-size: .8rem; font-weight: 700; position: relative; }
+.ag-pick .im { font-size: 1.8rem; } .ag-pick .im img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+.ag-op.on .ag-pick { border-color: #37B92B; background: #E6F9E2; }
+.ag-num { position: absolute; top: -6px; left: -6px; background: #37B92B; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-size: .85rem; }
+.ag-ed { position: absolute; top: -6px; right: -6px; border: 0; background: #fff; border-radius: 50%; width: 26px; height: 26px; box-shadow: 0 1px 4px rgba(0,0,0,.3); padding: 0; font-size: .8rem; }
+.tn-quien { text-align: center; font-weight: 900; font-size: 1.5rem; color: #fff; border-radius: 22px; padding: 10px; margin: 6px 4px; border: 4px solid #fff; }
+.tn-quien.nino, .tn-b.nino, .tn-l.nino { background: #1E9DE8; } .tn-quien.adulto, .tn-b.adulto, .tn-l.adulto { background: #FF8A0A; }
+.tn-cara { font-size: 2rem; }
+.tn-torre { height: 300px; display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; margin: 6px 0; padding-bottom: 6px; border-bottom: 8px solid #7a4a1c; }
+.tn-l { width: var(--w, 80%); height: 26px; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); animation: tnentra .35s; }
+@keyframes tnentra { from { transform: translateY(-60px); opacity: 0; } }
+.tn-b { display: block; width: calc(100% - 8px); margin: 8px 4px; border: 5px solid #fff; border-radius: 26px; color: #fff; font: inherit; font-weight: 900; font-size: 1.6rem; padding: 16px; box-shadow: 0 7px 0 rgba(0,0,0,.25); }
+.rl-ops { display: flex; gap: 8px; justify-content: center; margin: 6px 0; }
+.rl-wrap { display: grid; place-items: center; margin: 10px 0; }
+.rl { width: 240px; height: 240px; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 8px 0 rgba(0,0,0,.25); display: grid; place-items: center; background: #3c3; }
+.rl-e { font-size: 5rem; background: #fff; border-radius: 50%; width: 120px; height: 120px; display: grid; place-items: center; }
+.rl.fin { animation: ordsalto .6s 3; }
+.rl-t { text-align: center; font-weight: 900; font-size: 1.6rem; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); min-height: 2rem; margin: 0; }
 </style>
 
 </head>
@@ -3695,7 +3743,7 @@ const LB_BASE = [
   { id: "lb-comida", e: "🍽️", n: "Mi comida favorita", f: "Esta es mi comida favorita" }, { id: "lb-juguete", e: "🧸", n: "Mi juguete favorito", f: "Este es mi juguete favorito" }
 ];
 function vistaHablar() {
-  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"], ["#/f/palabra", "Palabra de la semana", "⭐", "--naranja"], ["#/f/animo", "¿Cómo me siento?", "😊", "--rosa"], ["#/f/sonidos", "¿Quién hace así?", "🐮", "--pasto"], ["#/j/soplar", "Sopla velas", "🎂", "--coral"], ["#/f/caritas", "Caritas", "😛", "--mar"], ["#/f/completa", "Completa la rima", "🎵", "--uva"], ["#/f/senas", "Gestos", "🙌", "--naranja"], ["#/f/dos", "Dos palabras", "➕", "--rosa"], ["#/f/consejo", "Consejo del día", "💡", "--pasto"], ["#/f/metas", "Metas de la semana", "🏅", "--mar"]];
+  const t = [["#/f/frase", "Armar frases", "💬", "--mar"], ["#/f/elige", "Elige uno", "🤔", "--naranja"], ["#/f/libro", "Mi libro", "📖", "--rosa"], ["#/f/imita", "Imita a Wichi", "🗣️", "--pasto"], ["#/f/cuentos", "Mis cuentos", "📚", "--uva"], ["#/f/palabra", "Palabra de la semana", "⭐", "--naranja"], ["#/f/animo", "¿Cómo me siento?", "😊", "--rosa"], ["#/f/sonidos", "¿Quién hace así?", "🐮", "--pasto"], ["#/j/soplar", "Sopla velas", "🎂", "--coral"], ["#/f/caritas", "Caritas", "😛", "--mar"], ["#/f/completa", "Completa la rima", "🎵", "--uva"], ["#/f/senas", "Gestos", "🙌", "--naranja"], ["#/f/dos", "Dos palabras", "➕", "--rosa"], ["#/f/consejo", "Consejo del día", "💡", "--pasto"], ["#/f/metas", "Metas de la semana", "🏅", "--mar"], ["#/f/ordenes", "Sigue la orden", "🫡", "--naranja"], ["#/f/agenda", "Mi día de hoy", "🗓️", "--uva"], ["#/f/turnos", "Turnos", "🧱", "--coral"], ["#/f/reloj", "Cuánto falta", "⏳", "--pasto"]];
   app.innerHTML = `
     ${barraSuperior("#/m")}
     <h1 class="titulo logo">${arcoiris("Hablar juntos")}</h1>
@@ -4945,6 +4993,222 @@ function nuevaRutina() {
     const a = leerRutX(), id = "x" + Date.now().toString(36); a.push({ id, n, e: em, color: ["--mar", "--rosa", "--naranja", "--pasto", "--uva", "--coral"][a.length % 6] }); guardarRutX(a); div.remove(); location.hash = "#/r/" + id; };
 }
 
+/* ---------- v13: Sigue la orden, Mi agenda, Turnos, Reloj de colores ---------- */
+const ORD_BASE = [
+  { id: "or-perro", e: "🐶", n: "Perro", f: "el perro" }, { id: "or-gato", e: "🐱", n: "Gato", f: "el gato" },
+  { id: "or-manzana", e: "🍎", n: "Manzana", f: "la manzana" }, { id: "or-pan", e: "🍞", n: "Pan", f: "el pan" },
+  { id: "or-pelota", e: "⚽", n: "Pelota", f: "la pelota" }, { id: "or-auto", e: "🚗", n: "Auto", f: "el auto" },
+  { id: "or-zapato", e: "👟", n: "Zapato", f: "el zapato" }, { id: "or-vaso", e: "🥛", n: "Vaso", f: "el vaso" },
+  { id: "or-libro", e: "📖", n: "Libro", f: "el libro" }, { id: "or-osito", e: "🧸", n: "Osito", f: "el osito" },
+  { id: "or-flor", e: "🌸", n: "Flor", f: "la flor" }, { id: "or-gorro", e: "🧢", n: "Gorro", f: "el gorro" }
+];
+function vistaOrdenes() {
+  let nivel = 1, aciertos = 0, bloq = false;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Sigue la orden")}</h1>
+    <div id="zona"></div>`;
+  const zona = document.getElementById("zona");
+  const vivo = () => !!document.getElementById("zona");
+  function ronda() {
+    if (!vivo()) return;
+    bloq = false;
+    const lista = itemsDe("orden", ORD_BASE);
+    const op = barajar(lista).slice(0, nivel === 1 ? 3 : 4);
+    const metas = barajar(op).slice(0, nivel === 2 ? 2 : 1);
+    const texto = nivel === 1 ? "Toca " + metas[0].f : nivel === 2 ? "Toca " + metas[0].f + " y luego " + metas[1].f : "Dale " + metas[0].f + " a Wichi";
+    let paso = 0, tomado = false, fallos = 0;
+    zona.innerHTML = `
+      <div class="pregunta" id="preg">${esc(texto)}</div>
+      <div class="ord-g${op.length === 3 ? " tres" : ""}">${op.map((it, i) => `<button type="button" class="ord-b" data-i="${i}" style="--c:${COL_T[i % COL_T.length]}" aria-label="${esc(it.n)}">${imagenDe(it)}<span>${esc(it.n)}</span></button>`).join("")}</div>
+      ${nivel === 3 ? `<button type="button" class="ord-w" id="ord-w" aria-label="Wichi"><img src="${MASCOTA}" alt="Wichi"></button>` : ""}
+      <div class="fila-n"><button type="button" class="btn-ed" id="rep">🔁 Repetir</button><b class="ord-nv">Nivel ${nivel}</b></div>`;
+    const decirOrden = () => decir(texto, { rate: 0.75, pitch: 1.2 });
+    Tj(decirOrden, 500, vivo);
+    document.getElementById("rep").onclick = decirOrden;
+    const botones = [...zona.querySelectorAll(".ord-b")];
+    function exito() {
+      bloq = true; SFX.fanfarria(); celebrar();
+      decir("¡Muy bien!", { rate: 0.8, pitch: 1.3 });
+      registrar("orden", texto);
+      aciertos++;
+      if (aciertos % 3 === 0) { darEstrella(); if (nivel < 3) nivel++; }
+      Tj(ronda, 2300, vivo);
+    }
+    function fallo(btn) {
+      fallos++; if (btn) { btn.classList.add("mal"); setTimeout(() => btn.classList.remove("mal"), 500); }
+      decir("Casi. ¡Otra vez!", { rate: 0.8, pitch: 1.2 });
+      if (fallos >= 2) {
+        const objetivo = nivel === 3 && tomado ? null : metas[Math.min(paso, metas.length - 1)];
+        const b = objetivo && botones[op.indexOf(objetivo)]; if (b) b.classList.add("pista");
+        if (nivel === 3 && tomado) document.getElementById("ord-w").classList.add("pista");
+      }
+    }
+    botones.forEach(btn => btn.onclick = () => {
+      if (bloq) return;
+      const it = op[+btn.dataset.i];
+      if (nivel === 3) {
+        if (it === metas[0]) { tomado = true; botones.forEach(b => b.classList.remove("tomado")); btn.classList.add("tomado"); SFX.pop(); }
+        else fallo(btn);
+        return;
+      }
+      if (it === metas[paso]) {
+        btn.classList.add("hecho"); SFX.ding(paso); paso++;
+        if (paso >= metas.length) exito();
+      } else fallo(btn);
+    });
+    const w = document.getElementById("ord-w");
+    if (w) w.onclick = () => {
+      if (bloq) return;
+      if (tomado) { w.classList.add("feliz"); exito(); decir("¡Gracias!", { rate: 0.8, pitch: 1.4 }); } else decirOrden();
+    };
+  }
+  ronda();
+}
+
+/* Mi agenda visual */
+const AG_BASE = [
+  { id: "ag-des", e: "🥣", n: "Desayuno", f: "desayunar" }, { id: "ag-cole", e: "🏫", n: "Colegio", f: "ir al colegio" },
+  { id: "ag-parque", e: "🛝", n: "Parque", f: "ir al parque" }, { id: "ag-com", e: "🍽️", n: "Comida", f: "comer" },
+  { id: "ag-sie", e: "😴", n: "Siesta", f: "dormir la siesta" }, { id: "ag-ban", e: "🚽", n: "Baño", f: "ir al baño" },
+  { id: "ag-abu", e: "👵", n: "Abuela", f: "ir donde la abuela" }, { id: "ag-doc", e: "🩺", n: "Doctor", f: "ir al doctor" },
+  { id: "ag-super", e: "🛒", n: "Supermercado", f: "ir al supermercado" }, { id: "ag-bano", e: "🛁", n: "Bañarse", f: "bañarse" },
+  { id: "ag-cena", e: "🍝", n: "Cena", f: "cenar" }, { id: "ag-dor", e: "🛌", n: "Dormir", f: "dormir" },
+  { id: "ag-jug", e: "🧸", n: "Jugar", f: "jugar" }, { id: "ag-auto", e: "🚗", n: "Paseo", f: "salir a pasear" }
+];
+const CLAVE_AG = "hablemos.agenda" + SUF;
+const AG_DEF = ["ag-des", "ag-parque", "ag-com", "ag-sie", "ag-bano", "ag-dor"];
+function leerAg() {
+  let a = null; try { a = JSON.parse(localStorage.getItem(CLAVE_AG) || "null"); } catch (e) {}
+  if (!a || !Array.isArray(a.ids)) a = { ids: AG_DEF.slice(), dia: "", hechos: [] };
+  const hoy = claveDia(Date.now());
+  if (a.dia !== hoy) { a.dia = hoy; a.hechos = []; }
+  return a;
+}
+function guardarAg(a) { try { localStorage.setItem(CLAVE_AG, JSON.stringify(a)); } catch (e) {} }
+function vistaAgenda() {
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Mi día de hoy")}</h1>
+    <div id="ag-lista" class="ag-lista"></div>
+    <div class="barra-ed" id="barra-ed"><button class="btn-ed" id="b-armar" type="button" aria-label="Armar el día (mantener presionado)">✏️ Armar el día</button></div>
+    <p class="ayuda-ad">Para adultos: mantenga presionado «Armar el día» para elegir qué haremos hoy y poner fotos.</p>`;
+  const cont = document.getElementById("ag-lista");
+  function pintar() {
+    const a = leerAg(), todos = itemsDe("agenda", AG_BASE);
+    const pasos = a.ids.map(id => todos.find(x => x.id === id)).filter(Boolean);
+    const ahoraI = pasos.findIndex(p => !a.hechos.includes(p.id));
+    if (!pasos.length) { cont.innerHTML = `<p class="ayuda-ad">Todavía no hay nada en el día. Presione «Armar el día».</p>`; return; }
+    cont.innerHTML = pasos.map((p, i) => {
+      const hecho = a.hechos.includes(p.id), ahora = i === ahoraI;
+      return `<div class="ag-c${hecho ? " hecho" : ""}${ahora ? " ahora" : ""}" style="--c:${COL_T[i % COL_T.length]}">
+        <button type="button" class="ag-t" data-i="${i}" aria-label="${esc(p.n)}">${imagenDe(p)}<span class="ag-n">${esc(p.n)}</span>${hecho ? `<span class="ag-ok" aria-hidden="true">✅</span>` : ""}</button>
+        ${ahora ? `<button type="button" class="ag-listo" data-i="${i}">¡Listo! ✔</button><span class="ag-ahora">AHORA</span>` : ""}</div>`;
+    }).join("") + (ahoraI < 0 ? `<div class="ag-fin">🎉 ¡Terminamos el día!</div>` : "");
+    cont.querySelectorAll(".ag-t").forEach(b => b.onclick = () => { const p = pasos[+b.dataset.i]; SFX.pop(); hablarItem(p, "Vamos a " + p.f, { rate: 0.78, pitch: 1.2 }); });
+    cont.querySelectorAll(".ag-listo").forEach(b => b.onclick = () => {
+      const p = pasos[+b.dataset.i], a2 = leerAg();
+      if (!a2.hechos.includes(p.id)) a2.hechos.push(p.id);
+      guardarAg(a2); SFX.ding(2); registrar("agenda", p.n);
+      const fin = a2.ids.every(id => !todos.find(x => x.id === id) || a2.hechos.includes(id));
+      if (fin) { SFX.fanfarria(); celebrar(); darEstrella(); decir("¡Terminamos el día! ¡Muy bien!", { rate: 0.8, pitch: 1.3 }); }
+      else decir("¡Listo!", { rate: 0.85, pitch: 1.3 });
+      pintar();
+      const nx = cont.querySelector(".ag-c.ahora"); if (nx && nx.scrollIntoView) nx.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+    if (ahoraI >= 0) Tj(() => { const p = pasos[ahoraI]; hablarItem(p, "Ahora vamos a " + p.f, { rate: 0.78, pitch: 1.2 }); }, 700, () => !!document.getElementById("ag-lista"));
+  }
+  function armar() {
+    const div = document.createElement("div"); div.className = "hoja editor";
+    const a = leerAg();
+    function pintarA() {
+      const todos = itemsDe("agenda", AG_BASE);
+      div.innerHTML = `<div class="panel" role="dialog" aria-label="Armar el día">
+        <h2>Armar el día</h2>
+        <p class="ayuda-ad">Toque en el orden en que harán las cosas. Toque otra vez para quitar.</p>
+        <div class="ag-sel">${todos.map(p => { const k = a.ids.indexOf(p.id); return `<div class="ag-op${k >= 0 ? " on" : ""}"><button type="button" class="ag-pick" data-id="${p.id}" aria-label="${esc(p.n)}">${imagenDe(p)}<span>${esc(p.n)}</span>${k >= 0 ? `<b class="ag-num">${k + 1}</b>` : ""}</button><button type="button" class="ag-ed" data-id="${p.id}" aria-label="Cambiar foto de ${esc(p.n)}">✏️</button></div>`; }).join("")}</div>
+        <div class="fila"><button type="button" id="ag-mas">➕ Agregar</button><button type="button" id="ag-rei">Empezar de nuevo hoy</button></div>
+        <div class="fila"><button class="ok" id="ag-ok" type="button">Guardar</button></div></div>`;
+      div.querySelectorAll(".ag-pick").forEach(b => b.onclick = () => { const k = a.ids.indexOf(b.dataset.id); if (k >= 0) a.ids.splice(k, 1); else a.ids.push(b.dataset.id); pintarA(); });
+      div.querySelectorAll(".ag-ed").forEach(b => b.onclick = () => abrirEditor({ item: todos.find(x => x.id === b.dataset.id), clave: "agenda", conFrase: true, alGuardar: pintarA }));
+      div.querySelector("#ag-mas").onclick = () => abrirEditor({ item: null, clave: "agenda", conFrase: true, alGuardar: pintarA });
+      div.querySelector("#ag-rei").onclick = () => { a.hechos = []; pintarA(); };
+      div.querySelector("#ag-ok").onclick = () => { guardarAg(a); div.remove(); pintar(); };
+    }
+    pintarA(); document.body.appendChild(div);
+  }
+  mantener(document.getElementById("b-armar"), () => pedirPin(armar));
+  pintar();
+}
+
+/* Turnos: la torre de a dos */
+function vistaTurnos() {
+  const TOTAL = 10;
+  let n = 0, fin = false;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Turnos")}</h1>
+    <div class="tn-quien" id="tn-q"></div>
+    <div class="tn-torre" id="tn-t" aria-label="Torre"></div>
+    <button type="button" class="tn-b" id="tn-b"></button>`;
+  const vivo = () => !!document.getElementById("tn-b");
+  const q = document.getElementById("tn-q"), t = document.getElementById("tn-t"), b = document.getElementById("tn-b");
+  function turno() {
+    if (fin) return;
+    const nino = n % 2 === 0;
+    q.innerHTML = nino ? `<span class="tn-cara">🧒</span> Te toca a ti, ${esc(NOMBRE)}` : `<span class="tn-cara">🧑</span> Me toca a mí`;
+    q.className = "tn-quien " + (nino ? "nino" : "adulto");
+    b.className = "tn-b " + (nino ? "nino" : "adulto");
+    b.textContent = nino ? "🧱 ¡Pongo yo!" : "🧱 Turno del adulto";
+    decir(nino ? "Te toca a ti, " + NOMBRE : "Ahora le toca al adulto", { rate: 0.8, pitch: 1.25 });
+  }
+  b.onclick = () => {
+    if (fin) { n = 0; fin = false; t.innerHTML = ""; turno(); return; }
+    const nino = n % 2 === 0;
+    const l = document.createElement("div"); l.className = "tn-l " + (nino ? "nino" : "adulto"); l.style.setProperty("--w", (86 - (n % 3) * 6) + "%");
+    t.appendChild(l); SFX.pop(); n++;
+    if (n >= TOTAL) {
+      fin = true; SFX.fanfarria(); celebrar(); darEstrella(); registrar("turnos", String(n));
+      q.textContent = "🎉 ¡Torre lista entre los dos!"; b.className = "tn-b nino"; b.textContent = "🔁 Otra torre";
+      decir("¡Lo hicimos juntos!", { rate: 0.8, pitch: 1.3 }); return;
+    }
+    Tj(turno, 600, vivo);
+  };
+  turno();
+}
+
+/* Reloj de colores */
+function vistaReloj() {
+  let iv = null, min = 3, ini = 0, dur = 0;
+  app.innerHTML = `
+    ${barraSuperior("#/f")}
+    <h1 class="titulo logo">${arcoiris("Cuánto falta")}</h1>
+    <div class="rl-ops" id="rl-ops">${[1, 3, 5, 10].map(m => `<button type="button" class="chip-pal${m === min ? " on" : ""}" data-m="${m}">${m} min</button>`).join("")}</div>
+    <div class="rl-wrap"><div class="rl" id="rl"><span class="rl-e" id="rl-e">⏳</span></div></div>
+    <p class="rl-t" id="rl-t"></p>
+    <div class="fila-n"><button type="button" class="btn-ed on" id="rl-go">▶ Empezar</button></div>`;
+  const rl = document.getElementById("rl"), tx = document.getElementById("rl-t"), em = document.getElementById("rl-e");
+  const parar = () => { if (iv) { clearInterval(iv); iv = null; } };
+  limpiezas.push(parar);
+  function pintar(f) {
+    const h = Math.round(120 * f);
+    rl.style.background = `conic-gradient(hsl(${h} 80% 50%) ${f * 360}deg, #fff 0)`;
+  }
+  pintar(1);
+  document.querySelectorAll("#rl-ops .chip-pal").forEach(c => c.onclick = () => {
+    min = +c.dataset.m; parar(); document.querySelectorAll("#rl-ops .chip-pal").forEach(x => x.classList.toggle("on", x === c)); pintar(1); tx.textContent = ""; em.textContent = "⏳";
+  });
+  document.getElementById("rl-go").onclick = () => {
+    parar(); dur = (window.__relojRapido ? 3 : min * 60) * 1000; ini = Date.now(); em.textContent = "⏳"; SFX.pop();
+    decir(min === 1 ? "Falta un minuto" : "Faltan " + min + " minutos", { rate: 0.8, pitch: 1.2 });
+    iv = setInterval(() => {
+      const r = Math.max(0, dur - (Date.now() - ini)), f = r / dur;
+      pintar(f); const s = Math.ceil(r / 1000); tx.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      if (r <= 0) { parar(); em.textContent = "🔔"; rl.classList.add("fin"); setTimeout(() => rl.classList.remove("fin"), 2500); SFX.fanfarria(); celebrar(); decir("¡Se acabó el tiempo!", { rate: 0.8, pitch: 1.3 }); registrar("reloj", String(min)); }
+    }, 250);
+  };
+}
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -4971,7 +5235,7 @@ function frasePantalla(t, partes) {
     case "t": return ({ parque: "Estamos en el parque. Toca un dibujo.", doctor: "Vamos al doctor. Toca un dibujo.", super: "Vamos al supermercado. Toca un dibujo.", abuelos: "Vamos a la casa de los abuelos. Toca un dibujo." })[partes[1]] || "Vamos a pedir cosas. Toca un dibujo.";
     case "r": return partes[1] ? null : "Vamos a ver nuestro día";
     case "d": return "Vamos a dibujar. Elige un color.";
-    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "palabra" ? "Esta es la palabra de la semana" : partes[1] === "sonidos" ? "¿Quién hace así?" : partes[1] === "caritas" ? "Hacemos caritas" : partes[1] === "completa" ? "Completa la rima conmigo" : partes[1] === "senas" ? "Vamos a hacer gestos" : partes[1] === "dos" ? "Juntamos dos palabras" : partes[1] === "consejo" ? "Un consejo para los adultos" : partes[1] === "metas" ? "Mira las metas de la semana" : partes[1] === "animo" ? "¿Cómo te sientes hoy?" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
+    case "f": return partes[1] === "frase" ? "Armamos una frase" : partes[1] === "elige" ? "Elige lo que quieres" : partes[1] === "libro" ? "Mira nuestro libro" : partes[1] === "imita" ? "Imita a Wichi" : partes[1] === "palabra" ? "Esta es la palabra de la semana" : partes[1] === "sonidos" ? "¿Quién hace así?" : partes[1] === "caritas" ? "Hacemos caritas" : partes[1] === "completa" ? "Completa la rima conmigo" : partes[1] === "senas" ? "Vamos a hacer gestos" : partes[1] === "dos" ? "Juntamos dos palabras" : partes[1] === "consejo" ? "Un consejo para los adultos" : partes[1] === "metas" ? "Mira las metas de la semana" : partes[1] === "ordenes" ? "Sigue la orden" : partes[1] === "agenda" ? "Mira lo que haremos hoy" : partes[1] === "turnos" ? "Jugamos por turnos" : partes[1] === "reloj" ? "Mira cuánto falta" : partes[1] === "animo" ? "¿Cómo te sientes hoy?" : partes[1] === "cuentos" ? (partes[2] ? "Vamos a leer el cuento" : "Elige un cuento") : "Vamos a hablar juntos";
     case "z": return "Vamos a sentir y a jugar. Toca un dibujo.";
     case "o": return partes[2] !== undefined ? "Elige un color y toca el dibujo" : "Vamos a colorear";
     case "s": { if (!partes[1]) return "Vamos a cantar canciones"; const c = CANCIONES.find(x => x.id === partes[1]); return c ? "Vamos a cantar " + c.titulo : null; }
@@ -5011,7 +5275,7 @@ function ruta() {
   else if (t === "a") vistaAprender();
   else if (t === "p") vistaPremios();
   else if (t === "d") vistaDibujo();
-  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "sonidos") vistaSonidos(); else if (partes[1] === "caritas") vistaCaritas(); else if (partes[1] === "completa") vistaCompleta(); else if (partes[1] === "senas") vistaSenas(); else if (partes[1] === "dos") vistaDos(); else if (partes[1] === "consejo") vistaConsejo(); else if (partes[1] === "metas") vistaMetas(); else if (partes[1] === "palabra") vistaPalabraSem(); else if (partes[1] === "animo") vistaAnimo(); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
+  else if (t === "f") { if (partes[1] === "frase") vistaFrases(); else if (partes[1] === "elige") vistaElige(); else if (partes[1] === "libro") vistaLibroFotos(parseInt(partes[2] || "0", 10)); else if (partes[1] === "sonidos") vistaSonidos(); else if (partes[1] === "caritas") vistaCaritas(); else if (partes[1] === "completa") vistaCompleta(); else if (partes[1] === "senas") vistaSenas(); else if (partes[1] === "dos") vistaDos(); else if (partes[1] === "consejo") vistaConsejo(); else if (partes[1] === "metas") vistaMetas(); else if (partes[1] === "ordenes") vistaOrdenes(); else if (partes[1] === "agenda") vistaAgenda(); else if (partes[1] === "turnos") vistaTurnos(); else if (partes[1] === "reloj") vistaReloj(); else if (partes[1] === "palabra") vistaPalabraSem(); else if (partes[1] === "animo") vistaAnimo(); else if (partes[1] === "imita") vistaImita(); else if (partes[1] === "cuentos") { if (partes[2]) vistaCuentoSocial(partes[2], parseInt(partes[3] || "0", 10)); else vistaCuentosSoc(); } else vistaHablar(); }
   else if (t === "o") { if (partes[2] !== undefined) vistaPaginaCol(partes[1], parseInt(partes[2], 10)); else if (partes[1]) vistaLibro(partes[1]); else vistaColorear(); }
   else if (t === "i") vistaInforme();
   else if (t === "b") vistaCopia();
