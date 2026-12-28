@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 15;
+window.HABLEMOS_V = 16;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -830,6 +830,14 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
 .im { background: radial-gradient(circle at 50% 28%, #EAF4FF 0%, #C4DDF6 60%, #9FC3E8 100%); }
 .im > span[aria-hidden] { filter: none; }
 .im .em3, .cat .e .em3 { filter: drop-shadow(0 6px 4px rgba(20,48,122,.35)) drop-shadow(0 0 1.5px rgba(20,48,122,.5)); }
+.aj-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.sw { width: 140px; height: 46px; border-radius: 16px; border: 3px solid #FF8A0A; background: linear-gradient(#8BE21F, #37B92B); display: flex; align-items: center; padding: 0; overflow: hidden; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.sw i { flex: 1; font-style: normal; color: #fff; font-weight: 900; font-size: 1.2rem; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.sw u { width: 55%; height: 100%; background: linear-gradient(#6AA8FF, #2F5FD8); border-radius: 12px; box-shadow: inset 0 3px 0 rgba(255,255,255,.4); }
+.sw[aria-checked="false"] { background: linear-gradient(#B9BFCB, #8A93A6); flex-direction: row-reverse; }
+.voces button.sw { width: 140px; min-height: 46px; height: 46px; padding: 0; border: 3px solid #FF8A0A; border-radius: 16px; background: linear-gradient(#8BE21F, #37B92B); color: #fff; display: flex; align-items: center; overflow: hidden; flex-direction: row; }
+.voces button.sw[aria-checked="false"] { background: linear-gradient(#B9BFCB, #8A93A6); flex-direction: row-reverse; }
+.voces button.sw u { flex: none; }
 </style>
 
 </head>
@@ -864,6 +872,11 @@ body[data-fondo="frases"] { --f1: #FFE9A8; --f2: #BDEBFF; --h1: #7ED08A; --h2: #
       <li>Si le preocupa cómo avanza el lenguaje, consulte con su pediatra o con un fonoaudiólogo.</li>
       <li>La app funciona sin internet y no envía nada a ningún lado. El micrófono solo se usa en el juego «Hazme ruido» y al grabar voces; no se guarda nada salvo las voces que usted grabe.</li>
     </ul>
+    <div class="voces" id="musica-aj">
+      <b>🎵 Música de fondo</b> (una distinta en cada sección; baja sola cuando Wichi habla)
+      <div class="aj-fila"><span>Música</span><button type="button" class="sw" id="sw-mus" role="switch" aria-checked="true" aria-label="Música de fondo"><i>sí</i><u></u></button></div>
+      <div class="aj-fila"><span>Volumen</span><select id="sel-musvol"><option value="1">Bajo</option><option value="2">Medio</option><option value="3">Alto</option></select></div>
+    </div>
     <div class="voces" id="vibracion">
       <label><input type="checkbox" id="chk-vib" checked> <b>📳 Vibración</b> en los juegos de sentidos</label>
     </div>
@@ -1402,6 +1415,7 @@ function decir(texto, { rate = 0.7, pitch = 1.2, lang = null } = {}) {
   texto = String(texto).replace(/Wichi/g, NM === "Wichi" ? "Güichi" : NM).replace(/([!?])\s*/g, "$1 ").replace(/\.\s*/g, ". ");
   [rate, pitch] = suavizar(rate, pitch);
   moverBoca(texto, rate);
+  try { fondoBaja(Math.min(8000, 700 + String(texto).length * 80 / Math.max(rate, 0.4))); } catch (e) {}
   if (NATIVA) {
     Promise.resolve()
       .then(() => NATIVA.stop())
@@ -1618,6 +1632,7 @@ function vistaInicio() {
       <span class="pill" aria-label="Estrellas">⭐ <b id="n-est">${leerEstrellas()}</b></span>
       ${chispa()}
       <div class="bts">
+        <button class="small-btn" id="musica-m" type="button" aria-label="Apagar la música">🎵</button>
         <button class="small-btn" id="guardar-m" type="button" aria-label="Guardar">💾</button>
         <button class="small-btn" id="abrir-hoja" type="button" aria-label="Para adultos">${GEAR}</button>
       </div>
@@ -2722,6 +2737,7 @@ function tocarBlob(b) {
     if (audioAct) audioAct.pause();
     const u = URL.createObjectURL(b), a = new Audio(u); audioAct = a;
     a.onended = () => URL.revokeObjectURL(u);
+    try { fondoBaja(5000); } catch (e) {}
     const p = a.play(); if (p && p.catch) p.catch(() => {});
     return a;
   } catch (e) { return null; }
@@ -2737,11 +2753,12 @@ async function hablarItem(it, texto, opts) {
 }
 async function grabarVoz() {
   const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  try { fondoPausaMic(Infinity); } catch (e) {}
   const mr = new MediaRecorder(st), partes = [];
   mr.ondataavailable = e => { if (e.data && e.data.size) partes.push(e.data); };
   const fin = new Promise(ok => { mr.onstop = () => { st.getTracks().forEach(t => t.stop()); ok(new Blob(partes, { type: mr.mimeType || "audio/webm" })); }; });
   mr.start();
-  return { parar: () => { try { mr.stop(); } catch (e) {} return fin; } };
+  return { parar: () => { try { fondoPausaMic(1500); } catch (e) {} try { mr.stop(); } catch (e) {} return fin; } };
 }
 const errorMic = e => (e && (e.name === "NotAllowedError" || e.name === "SecurityError"))
   ? "Falta el permiso del micrófono. Actívelo en Ajustes de Android > Aplicaciones > Hablemos > Permisos."
@@ -3978,6 +3995,7 @@ const IM_ETAPAS = [
 ];
 // Escucha el micrófono hasta `ms` milisegundos; devuelve true si oyó un sonido.
 async function oirSonido(ms) {
+  try { fondoPausaMic(ms + 1500); } catch (e) {}
   const a = audio(); if (!a) throw new Error("sin audio");
   const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
   if (a.resume) a.resume();
@@ -5306,6 +5324,143 @@ function vistaReloj() {
   };
 }
 
+/* ---------- v16: música de fondo distinta en cada sección (melodías originales, WebAudio) ---------- */
+const CLAVE_MUS = "hablemos.musica", CLAVE_MUSV = "hablemos.musvol";
+const musOn = () => { try { return localStorage.getItem(CLAVE_MUS) !== "0"; } catch (e) { return true; } };
+const musVol = () => { try { const v = parseInt(localStorage.getItem(CLAVE_MUSV) || "2", 10); return [1, 2, 3].includes(v) ? v : 2; } catch (e) { return 2; } };
+const FONDOS = {
+  inicio:  { n: "Mañana feliz",   bpm: 104, raiz: 60, esc: [0, 2, 4, 7, 9], ins: "caja",
+    mel: "1 . 3 . 5 . 3 . 2 . 4 . 6 . 4 . 3 . 5 . 6 . 5 . 3 . 2 . 3 . 1 . . .",
+    bajo: "0 . . . 7 . . . 5 . . . 7 . . . 0 . . . 7 . . . 5 . . . 7 . . .", tic: "" },
+  pedir:   { n: "Charla suave",   bpm: 78,  raiz: 65, esc: [0, 2, 4, 7, 9], ins: "suave",
+    mel: "3 . . . 5 . 4 . 3 . . . 1 . . . 2 . . . 4 . 3 . 2 . . . 1 . . .",
+    bajo: "0 . . . . . . . 5 . . . . . . . 7 . . . . . . . 0 . . . . . . .", tic: "" },
+  rutinas: { n: "Marcha del día", bpm: 112, raiz: 67, esc: [0, 2, 4, 5, 7, 9, 11], ins: "pizz",
+    mel: "1 3 5 3 1 3 5 . 2 4 6 4 2 4 6 . 3 5 7 5 3 5 7 . 5 . 3 . 1 . . .",
+    bajo: "0 . 0 . 7 . 7 . 5 . 5 . 7 . 7 . 0 . 0 . 7 . 7 . 5 . 5 . 0 . . .", tic: "x . x . x . x ." },
+  dibujar: { n: "Sueño de colores", bpm: 70, raiz: 62, esc: [0, 2, 4, 6, 7, 9, 11], ins: "campana",
+    mel: "1 3 5 7 5 3 . . 2 4 6 8 6 4 . . 3 5 7 9 7 5 . . 5 3 1 . . . . .",
+    bajo: "0 . . . . . . . 2 . . . . . . . 4 . . . . . . . 0 . . . . . . .", tic: "" },
+  colorear:{ n: "Pinceles saltarines", bpm: 96, raiz: 64, esc: [0, 2, 4, 7, 9], ins: "pizz",
+    mel: "5 . 3 5 . 6 5 . 3 . 2 3 . 1 . . 2 . 3 2 . 5 3 . 1 . 2 . 1 . . .",
+    bajo: "0 . . . 5 . . . 7 . . . 5 . . . 0 . . . 5 . . . 7 . . . 0 . . .", tic: ". . x . . . x ." },
+  juegos:  { n: "¡A jugar!",      bpm: 124, raiz: 60, esc: [0, 2, 4, 5, 7, 9, 11], ins: "marimba",
+    mel: "1 . 5 . 3 . 5 . 4 . 6 . 5 . 3 . 2 . 4 . 6 . 5 . 4 . 2 . 3 . 1 . 5 .",
+    bajo: "0 . 0 . 5 . 5 . 7 . 7 . 5 . 5 . 0 . 0 . 5 . 5 . 7 . 7 . 0 . 0 .", tic: "x . x . x . x ." },
+  hablar:  { n: "Cuna de palabras", bpm: 92, raiz: 69, esc: [0, 2, 4, 7, 9], ins: "caja",
+    mel: "1 . 3 5 . 3 2 . 3 1 . . 3 . 5 6 . 5 3 . 2 1 . . 2 . 3 5 . 3 1 . . .",
+    bajo: "0 . . 7 . . 5 . . 7 . . 0 . . 7 . . 5 . . 7 . . 0 . . . . . . .", tic: "" },
+  sentidos:{ n: "Calma y brillo", bpm: 56,  raiz: 57, esc: [0, 3, 5, 7, 10], ins: "pad",
+    mel: "1 . . . . . 3 . . . . . 5 . . . . . 3 . . . . . 2 . . . . . . . . .",
+    bajo: "0 . . . . . . . . . . . 5 . . . . . . . . . . . 0 . . . . . . . . .", tic: "" },
+  cuentos: { n: "Bosque de cuentos", bpm: 74, raiz: 62, esc: [0, 2, 4, 7, 9], ins: "caja",
+    mel: "5 . 3 . 5 . 6 . 5 . . . 3 . 2 . 3 . 5 . 3 . 2 . 1 . . . . . . .",
+    bajo: "0 . . . . . . . 7 . . . . . . . 5 . . . . . . . 0 . . . . . . .", tic: "" }
+};
+const fondo = { ctx: null, master: null, cur: null, id: null, duckHasta: 0, micHasta: 0, timer: null };
+function fondoIdDe(p) {
+  const t = p[0] || "", s = p[1] || "";
+  if (t === "s") return null;
+  if (t === "j") return ["soplar", "voz", "piano", "tambores", "ritmo"].includes(s) ? null : "juegos";
+  if (t === "f") return s === "imita" ? null : "hablar";
+  if (t === "z") return s ? null : "sentidos";
+  if (t === "t") return "pedir";
+  if (t === "r") return "rutinas";
+  if (t === "d") return "dibujar";
+  if (t === "o") return "colorear";
+  if (t === "k" || t === "c" || t === "a" || t === "p" || t === "w") return "cuentos";
+  return "inicio";
+}
+function fondoPausaMic(ms) { fondo.micHasta = ms === Infinity ? Infinity : Date.now() + ms; }
+function fondoBaja(ms) { fondo.duckHasta = Date.now() + ms; }
+function fondoNivel() { return musOn() ? 0.2 * [0, 0.55, 1, 1.7][musVol()] : 0; }
+function fondoDebe() {
+  return musOn() && !document.hidden && fondo.id && (Date.now() > fondo.micHasta || (fondo.micHasta === Infinity && !document.querySelector(".editor"))) && !document.querySelector(".pausa-ov");
+}
+function fondoNota(c, bus, f, t, dur, vol, ins) {
+  const o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(bus);
+  const env = (att, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + att + dec); };
+  const extra = (mult, v, dec) => { const o2 = c.createOscillator(), g2 = c.createGain(); o2.frequency.value = f * mult; o2.connect(g2); g2.connect(bus); g2.gain.setValueAtTime(vol * v, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + dec); o2.start(t); o2.stop(t + dec + 0.05); };
+  let fin = dur;
+  if (ins === "caja") { o.type = "sine"; env(0.005, 0.9); extra(2, 0.35, 0.5); fin = 0.95; }
+  else if (ins === "pizz") { o.type = "triangle"; env(0.004, 0.22); fin = 0.26; }
+  else if (ins === "marimba") { o.type = "sine"; env(0.003, 0.32); extra(4, 0.4, 0.08); fin = 0.36; }
+  else if (ins === "campana") { o.type = "sine"; env(0.005, 1.4); extra(2.76, 0.22, 0.9); fin = 1.5; }
+  else if (ins === "pad") { o.type = "sine"; env(0.5, 2.2); extra(1.005, 0.7, 2.6); fin = 2.8; }
+  else if (ins === "bajo") { o.type = "sine"; env(0.02, dur); fin = dur + 0.05; }
+  else { o.type = "sine"; env(0.05, 0.9); extra(0.5, 0.35, 0.8); fin = 1; }
+  o.frequency.value = f; o.start(t); o.stop(t + fin + 0.05);
+}
+function fondoTic(c, bus, t, vol) {
+  const n = Math.floor(c.sampleRate * 0.03), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = b; f.type = "highpass"; f.frequency.value = 3500; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(bus); s.start(t);
+}
+function fondoFrec(tr, deg) {
+  const e = tr.esc, i = deg - 1; return 440 * Math.pow(2, (tr.raiz + e[i % e.length] + 12 * Math.floor(i / e.length) - 69) / 12);
+}
+function fondoCambiar(id) {
+  if (id === fondo.id && fondo.cur) return;
+  fondo.id = id;
+  const c = fondo.ctx; if (!c) return;
+  const ahora = c.currentTime;
+  if (fondo.cur) { const v = fondo.cur; v.bus.gain.cancelScheduledValues(ahora); v.bus.gain.setTargetAtTime(0, ahora, 0.25); setTimeout(() => { try { v.bus.disconnect(); } catch (e) {} }, 1500); fondo.cur = null; }
+  if (!id) return;
+  const tr = FONDOS[id], bus = c.createGain(); bus.gain.value = 0; bus.connect(fondo.master); bus.gain.setTargetAtTime(1, ahora + 0.1, 0.5);
+  fondo.cur = { id, tr, bus, i: 0, sig: ahora + 0.25, mel: tr.mel.split(" "), bajo: tr.bajo.split(" "), tic: tr.tic ? tr.tic.split(" ") : [] };
+}
+function fondoTick() {
+  const c = fondo.ctx; if (!c) return;
+  const ahora = c.currentTime, debe = fondoDebe();
+  const objetivo = !debe ? 0 : fondoNivel() * (Date.now() < fondo.duckHasta ? 0.3 : 1);
+  fondo.master.gain.setTargetAtTime(objetivo, ahora, 0.25);
+  const v = fondo.cur; if (!v) return;
+  if (!debe) { v.sig = Math.max(v.sig, ahora + 0.2); return; }
+  const paso = 30 / v.tr.bpm;
+  if (v.sig < ahora - 0.5) v.sig = ahora + 0.1;
+  while (v.sig < ahora + 0.4) {
+    const k = v.i % v.mel.length, m = v.mel[k], b = v.bajo[v.i % v.bajo.length], tk = v.tic.length ? v.tic[v.i % v.tic.length] : ".";
+    if (m !== ".") fondoNota(c, v.bus, fondoFrec(v.tr, +m), v.sig, paso * 2, 0.5, v.tr.ins);
+    if (b !== ".") fondoNota(c, v.bus, 440 * Math.pow(2, (v.tr.raiz - 24 + (+b) - 69) / 12), v.sig, paso * 3, 0.45, "bajo");
+    if (tk === "x") fondoTic(c, v.bus, v.sig, 0.05);
+    v.sig += paso; v.i++;
+  }
+}
+function fondoArrancar() {
+  const c = audio(); if (!c) return;
+  if (!fondo.ctx) {
+    fondo.ctx = c; fondo.master = c.createGain(); fondo.master.gain.value = 0; fondo.master.connect(c.destination);
+    fondo.timer = setInterval(fondoTick, 100);
+    document.addEventListener("visibilitychange", () => { try { if (document.hidden) c.suspend(); else c.resume(); } catch (e) {} });
+  }
+  const id = fondo.pend !== undefined ? fondo.pend : fondo.id;
+  fondo.id = null; fondoCambiar(id || null);
+}
+function fondoRuta(partes) {
+  const id = fondoIdDe(partes);
+  fondo.pend = id;
+  if (fondo.ctx) fondoCambiar(id);
+  setTimeout(fondoRefrescar, 0);
+}
+function fondoRefrescar() {
+  const on = musOn();
+  const sw = document.getElementById("sw-mus"); if (sw) { sw.setAttribute("aria-checked", on ? "true" : "false"); sw.querySelector("i").textContent = on ? "sí" : "no"; }
+  const sel = document.getElementById("sel-musvol"); if (sel) sel.value = String(musVol());
+  const b = document.getElementById("musica-m"); if (b) { b.textContent = on ? "🎵" : "🔇"; b.setAttribute("aria-label", on ? "Apagar la música" : "Encender la música"); }
+}
+function fondoAlternar() {
+  try { localStorage.setItem(CLAVE_MUS, musOn() ? "0" : "1"); } catch (e) {}
+  fondoRefrescar(); if (musOn()) { fondoArrancar(); SFX.pop(); }
+}
+document.addEventListener("pointerdown", function primero() { document.removeEventListener("pointerdown", primero, true); if (musOn()) fondoArrancar(); }, true);
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("#sw-mus, #musica-m"); if (t) fondoAlternar();
+});
+document.addEventListener("change", e => {
+  if (e.target && e.target.id === "sel-musvol") { try { localStorage.setItem(CLAVE_MUSV, e.target.value); } catch (x) {} fondoBaja(0); }
+});
+
 function irInicio() { if (location.hash !== "#/m") location.hash = "#/m"; else vistaInicio(); }
 
 /* ---------- Rutas ---------- */
@@ -5350,6 +5505,7 @@ function ruta() {
   callarVoz();
   const partes = location.hash.replace(/^#\/?/, "").split("/");
   const t = partes[0];
+  try { fondoRuta(partes); } catch (e) {}
   let fondo = "portada";
   if (t === "c" || t === "w") fondo = partes[1] || "menu";
   else if (t === "j") fondo = (partes[1] === "contar" || partes[1] === "asociar") ? "aprender" : "juegos";
