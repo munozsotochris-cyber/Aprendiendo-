@@ -7,7 +7,7 @@
 <title>Hablemos</title>
 <script>
 /* Cargador de actualizaciones: usa la versión más nueva guardada en el teléfono; si esa falla, vuelve a la de fábrica. */
-window.HABLEMOS_V = 21;
+window.HABLEMOS_V = 22;
 (function () {
   try {
     var s = localStorage.getItem("hablemos.app");
@@ -463,11 +463,11 @@ canvas.lienzo { position: absolute; inset: 0; display: block; touch-action: none
 .paso .im { width: 92px; }
 .paso .nm { font-size: 1.35rem; font-weight: 800; color: var(--azulo); line-height: 1.1; }
 .paso .ahora-t { display: none; font-size: .8rem; font-weight: 800; background: var(--coral); color: #fff; border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; width: max-content; }
-.paso.ahora { background: linear-gradient(180deg, #FFF3B0, #FFD23F); border-color: #fff; animation: late 1.4s ease-in-out infinite; }
+.paso.ahora { background: linear-gradient(180deg, #FFF3B0, #FFD23F); border-color: #fff; animation: pasolate 1.4s ease-in-out infinite; }
 .paso.ahora .ahora-t { display: block; }
 .paso.hecho { opacity: .55; }
 .paso.hecho::after { content: "✅"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 2.2rem; }
-@keyframes late { 50% { transform: scale(1.02); } }
+@keyframes pasolate { 50% { transform: scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .paso.ahora { animation: none; } }
 .editor .panel { display: grid; gap: 10px; max-height: 92vh; overflow: auto; }
 .editor .im { width: 140px; margin: 0 auto; border: 3px solid var(--azulo); }
@@ -876,6 +876,7 @@ button, a, .cat, .tp { touch-action: manipulation; }
 /* v21: Wichi recorre las opciones */
 .top .chispa { display: none; }
 #wichi-vag { position: fixed; left: 0; top: 0; width: 84px; height: 88px; z-index: 22; pointer-events: none; will-change: transform; }
+#wichi-vag.fijo { width: 56px; height: 58px; }
 #wichi-vag .vag-in { width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
 #wichi-vag canvas.chispa { display: block; width: 100%; height: 100%; animation: none !important; filter: drop-shadow(0 5px 4px rgba(20,48,122,.3)); }
 .fx-i { position: fixed; z-index: 24; pointer-events: none; font-style: normal; font-size: 2.2rem; will-change: transform, opacity; }
@@ -5932,7 +5933,7 @@ function juegoAsociar(area) {
 /* ---------- Memoria y reconocimiento de imágenes ---------- */
 function juegoMemoria(area) {
   const nivel = leerNivel();
-  const pares = [2, 4, 6][nivel - 1], cols = [2, 2, 3][nivel - 1];
+  const pares = [2, 4, 6][nivel - 1], cols = [2, 3, 4][nivel - 1];
   area.insertAdjacentHTML("beforeend", `<div class="marcador" id="marc" aria-live="polite">0 / ${pares}</div><div class="escenario" id="esc2"></div>`);
   const esc = document.getElementById("esc2"), marc = document.getElementById("marc");
 
@@ -9389,6 +9390,10 @@ function vagCrear() {
   document.body.appendChild(d); VAG.el = d; VAG.in = d.firstChild; VAG.cv = d.querySelector("canvas");
   VAG.x = (innerWidth - VAG_W) / 2; VAG.y = 6; d.style.transform = `translate(${VAG.x}px,${VAG.y}px)`;
 }
+function vagFijo(dur) {
+  VAG.modo = "fijo"; VAG.ancla = null; VAG.el.classList.add("fijo");
+  vagSaltar((innerWidth - 56) / 2, -2, dur);
+}
 function vagSaltar(x1, y1, dur, fin) {
   const e = VAG.el, x0 = VAG.x, y0 = VAG.y; VAG.x = x1; VAG.y = y1;
   e.style.transform = `translate(${x1}px,${y1}px)`;
@@ -9415,14 +9420,14 @@ function vagRuta() {
   if (hola) { VAG.el.style.display = "none"; VAG.modo = "oculto"; return; }
   VAG.el.style.display = "";
   const an = vagAnclas();
-  if (an.length >= 2 && !reducida()) { VAG.modo = "recorre"; vagIr(an[Math.floor(Math.random() * an.length)], 900); }
-  else { VAG.modo = "fijo"; VAG.ancla = null; vagSaltar((innerWidth - VAG_W) / 2, 6, 700); }
+  if (an.length >= 2 && !reducida()) { VAG.modo = "recorre"; VAG.el.classList.remove("fijo"); vagIr(an[Math.floor(Math.random() * an.length)], 900); }
+  else vagFijo(700);
 }
 function vagTick() {
   if (!VAG.el || VAG.celeb || VAG.modo !== "recorre" || document.hidden) return;
   const ok = VAG.ancla && document.contains(VAG.ancla) && vagAnclas().includes(VAG.ancla);
   if (ok && Date.now() < VAG.prox) return;
-  const an = vagAnclas(); if (an.length < 2) { VAG.modo = "fijo"; vagSaltar((innerWidth - VAG_W) / 2, 6, 700); return; }
+  const an = vagAnclas(); if (an.length < 2) { vagFijo(700); return; }
   const otros = an.filter(e => e !== VAG.ancla); vagIr(otros[Math.floor(Math.random() * otros.length)], 850);
 }
 setInterval(vagTick, 1200);
@@ -9430,7 +9435,7 @@ document.addEventListener("pointerdown", e => {
   if (VAG.modo !== "recorre" || VAG.celeb) return;
   const t = e.target.closest && e.target.closest(ANCLAS); if (t && vagAnclas().includes(t)) vagIr(t, 380);
 }, true);
-window.addEventListener("resize", () => { if (VAG.el && VAG.modo === "fijo") vagSaltar((innerWidth - VAG_W) / 2, 6, 10); });
+window.addEventListener("resize", () => { if (VAG.el && VAG.modo === "fijo") vagSaltar((innerWidth - 56) / 2, -2, 10); });
 
 /* --- celebración por etapas: una cosa a la vez --- */
 const CEL = { hasta: 0, mini: 0 };
